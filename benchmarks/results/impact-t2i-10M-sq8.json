@@ -1,0 +1,155 @@
+{
+ "dataset": "t2i-10M",
+ "index": "IVF16384,SQ8 (inner product) + exact float rerank",
+ "k_factor": 2,
+ "patience_chunk": 8,
+ "rows": [
+  {
+   "arm": "faiss",
+   "target": 0.9,
+   "sec_per_batch": 0.990257366815198,
+   "work": 43919.2772084926,
+   "qps": 10098.384859444526,
+   "time_change": 0.0,
+   "work_change": 0.0,
+   "usd_per_billion_queries": 14.721826186652613
+  },
+  {
+   "arm": "faiss",
+   "target": 0.95,
+   "sec_per_batch": 2.089575800421648,
+   "work": 77246.8257263157,
+   "qps": 4785.660323010123,
+   "time_change": 0.0,
+   "work_change": 0.0,
+   "usd_per_billion_queries": 31.065026899601833
+  },
+  {
+   "arm": "faiss",
+   "target": 0.99,
+   "sec_per_batch": 8.067384876802496,
+   "work": 259368.72517906755,
+   "qps": 1239.5590581967492,
+   "time_change": 0.0,
+   "work_change": 0.0,
+   "usd_per_billion_queries": 119.93512183513045
+  },
+  {
+   "arm": "bias",
+   "target": 0.9,
+   "sec_per_batch": 0.9354590427814511,
+   "work": 40377.882958373215,
+   "qps": 10689.93888846962,
+   "time_change": -0.055337456574532484,
+   "work_change": -0.0806341651140513,
+   "usd_per_billion_queries": 13.907157769350908
+  },
+  {
+   "arm": "bias",
+   "target": 0.95,
+   "sec_per_batch": 1.9623965349999182,
+   "work": 70662.49476093728,
+   "qps": 5095.810057573515,
+   "time_change": -0.06086367644383461,
+   "work_change": -0.08523756029414864,
+   "usd_per_billion_queries": 29.174295153665447
+  },
+  {
+   "arm": "bias",
+   "target": 0.99,
+   "sec_per_batch": 7.886710271464955,
+   "work": 244646.6266636364,
+   "qps": 1267.9557959902718,
+   "time_change": -0.022395684363227142,
+   "work_change": -0.05676127106406936,
+   "usd_per_billion_queries": 117.24909270244568
+  },
+  {
+   "arm": "patience",
+   "target": 0.9,
+   "sec_per_batch": 1.071218843397176,
+   "work": 40642.35380042608,
+   "qps": 9335.160655209178,
+   "time_change": 0.08175801493137191,
+   "work_change": -0.0746124166049087,
+   "usd_per_billion_queries": 15.925453471838017
+  },
+  {
+   "arm": "patience",
+   "target": 0.95,
+   "sec_per_batch": 1.8881075402895324,
+   "work": 65551.34396842076,
+   "qps": 5296.308492294113,
+   "time_change": -0.0964158658860148,
+   "work_change": -0.1514040434403331,
+   "usd_per_billion_queries": 28.06986543230438
+  },
+  {
+   "arm": "patience",
+   "target": 0.99,
+   "sec_per_batch": 6.908533945967675,
+   "work": 213734.81877869126,
+   "qps": 1447.4851072906329,
+   "time_change": -0.14364641684160373,
+   "work_change": -0.17594220879510725,
+   "usd_per_billion_queries": 102.70687133005276
+  },
+  {
+   "arm": "both",
+   "target": 0.9,
+   "sec_per_batch": 1.0137781390087324,
+   "work": 37758.06837513893,
+   "qps": 9864.091180519985,
+   "time_change": 0.023752180980163073,
+   "work_change": -0.14028484130340568,
+   "usd_per_billion_queries": 15.07150166659649
+  },
+  {
+   "arm": "both",
+   "target": 0.95,
+   "sec_per_batch": 1.8430466276067359,
+   "work": 60794.703938499064,
+   "qps": 5425.798702111714,
+   "time_change": -0.11798048808048311,
+   "work_change": -0.21298120192156822,
+   "usd_per_billion_queries": 27.399959863753473
+  },
+  {
+   "arm": "both",
+   "target": 0.99,
+   "sec_per_batch": 6.743501866040826,
+   "work": 200194.46516878557,
+   "qps": 1482.9090580308678,
+   "time_change": -0.16410311779824127,
+   "work_change": -0.22814724469740222,
+   "usd_per_billion_queries": 100.25339440847361
+  }
+ ],
+ "zero_bias_time_overhead": {
+  "zero_bias@64": 0.019078548024279218,
+  "zero_bias@256": 0.008946500725785622
+ },
+ "usd_per_vcpu_hour": 0.0446,
+ "timing_env": {
+  "cpu": "AMD Ryzen 5 7600X 6-Core Processor",
+  "threads": 12,
+  "governor": "performance",
+  "boost": "1",
+  "kernel": "7.3.6-cachyos",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "ivf_tune": "0.2.0"
+ },
+ "load_before_after": [
+  [
+   0.4384765625,
+   0.35009765625,
+   2.28759765625
+  ],
+  [
+   14.65625,
+   11.49267578125,
+   7.0859375
+  ]
+ ]
+}

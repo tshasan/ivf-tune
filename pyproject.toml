@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ivf-tune"
+version = "0.2.0"
+description = "Learn one bias per list so an existing IVF vector index reaches the same recall with less work."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Taimur Hasan" }]
+keywords = ["vector search", "ann", "ivf", "faiss", "nearest neighbor", "routing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+faiss = ["faiss-cpu>=1.8"]
+
+[project.scripts]
+ivf-tune = "ivf_tune.cli:main"
+
+[project.urls]
+Source = "https://github.com/tshasan/ivf-tune"
+Documentation = "https://github.com/tshasan/ivf-tune/tree/main/docs"
+Issues = "https://github.com/tshasan/ivf-tune/issues"
+Paper = "https://github.com/tshasan/centroid-gap"
+
+[dependency-groups]
+dev = ["faiss-cpu>=1.8", "mypy>=1.13", "pytest>=8", "ruff>=0.8"]
+bench = ["faiss-cpu>=1.8", "h5py>=3.10", "matplotlib>=3.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ivf_tune"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "NPY", "RUF", "PT"]
+ignore = ["E741"]  # D, I follow the Faiss / numpy naming for search results
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["src", "tests"]
+exclude = ["benchmarks/"]
+
+[[tool.mypy.overrides]]
+module = ["faiss", "faiss.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

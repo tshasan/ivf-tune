@@ -1,0 +1,13 @@
+{
+ "cpu": "AMD Ryzen 5 7600X 6-Core Processor",
+ "logical_cpus": 12,
+ "kernel": "7.3.6-cachyos",
+ "governor": "performance",
+ "boost": "1",
+ "python": "3.12.16",
+ "numpy": "2.5.5",
+ "faiss": "1.16.0",
+ "ivf_tune": "0.2.0",
+ "threads": 12,
+ "pinned_cpus": ""
+}
