@@ -1,0 +1,8 @@
+[13:22:12] config pq4, stages ['sweep'], 12 threads, load (12.33642578125, 11.0009765625, 9.29052734375)
+[13:22:16] pipeline loaded in 4s
+[13:22:19] k_factor 10: None
+[13:22:22] k_factor 25: None
+[13:22:25] k_factor 50: None
+[13:22:29] k_factor 100: 0.31612980613347574
+[13:25:44] sweep done: k_factor 100, 208s
+[13:25:44] all done in 212s, peak RSS 19.4 GB

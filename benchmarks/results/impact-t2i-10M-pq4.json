@@ -1,0 +1,361 @@
+{
+ "dataset": "t2i-10M",
+ "index": "IVF16384,PQ100x4fs (inner product) + exact float rerank",
+ "k_factor": 100,
+ "patience_chunk": 8,
+ "pmax": 768,
+ "rows": [
+  {
+   "arm": "faiss",
+   "target": 0.9,
+   "sec_per_batch": 0.6088334636432201,
+   "work": 52949.87850714287,
+   "session_sec": [
+    0.6088334636432201
+   ],
+   "qps": 16424.852767061533,
+   "time_change": 0.0,
+   "time_change_sessions": [
+    0.0
+   ],
+   "time_change_session_min_max": [
+    0.0,
+    0.0
+   ],
+   "work_change": 0.0,
+   "usd_per_billion_queries": 9.051324159495872
+  },
+  {
+   "arm": "faiss",
+   "target": 0.95,
+   "sec_per_batch": 0.8423468548594268,
+   "work": 174255.8207448273,
+   "session_sec": [
+    0.8423468548594268
+   ],
+   "qps": 11871.594156624265,
+   "time_change": 0.0,
+   "time_change_sessions": [
+    0.0
+   ],
+   "time_change_session_min_max": [
+    0.0,
+    0.0
+   ],
+   "work_change": 0.0,
+   "usd_per_billion_queries": 12.522889908910145
+  },
+  {
+   "arm": "faiss",
+   "target": 0.99,
+   "sec_per_batch": null,
+   "work": null,
+   "session_sec": [
+    null
+   ],
+   "qps": null,
+   "time_change": null,
+   "time_change_sessions": [],
+   "time_change_session_min_max": null,
+   "work_change": null,
+   "usd_per_billion_queries": null
+  },
+  {
+   "arm": "zero_bias",
+   "target": 0.9,
+   "sec_per_batch": 0.648285244071823,
+   "work": 52949.87850714287,
+   "session_sec": [
+    0.648285244071823
+   ],
+   "qps": 15425.308676148286,
+   "time_change": 0.06479896849382416,
+   "time_change_sessions": [
+    0.06479896849382416
+   ],
+   "time_change_session_min_max": [
+    0.06479896849382416,
+    0.06479896849382416
+   ],
+   "work_change": 0.0,
+   "usd_per_billion_queries": 9.637840628534436
+  },
+  {
+   "arm": "zero_bias",
+   "target": 0.95,
+   "sec_per_batch": 0.9334057687211192,
+   "work": 174255.8207448273,
+   "session_sec": [
+    0.9334057687211192
+   ],
+   "qps": 10713.454250128785,
+   "time_change": 0.10810144697090207,
+   "time_change_sessions": [
+    0.10810144697090207
+   ],
+   "time_change_session_min_max": [
+    0.10810144697090207,
+    0.10810144697090207
+   ],
+   "work_change": 0.0,
+   "usd_per_billion_queries": 13.876632428320638
+  },
+  {
+   "arm": "zero_bias",
+   "target": 0.99,
+   "sec_per_batch": null,
+   "work": null,
+   "session_sec": [
+    null
+   ],
+   "qps": null,
+   "time_change": null,
+   "time_change_sessions": [],
+   "time_change_session_min_max": null,
+   "work_change": null,
+   "usd_per_billion_queries": null
+  },
+  {
+   "arm": "bias",
+   "target": 0.9,
+   "sec_per_batch": 0.6476874016412778,
+   "work": 48048.3993663044,
+   "session_sec": [
+    0.6476874016412778
+   ],
+   "qps": 15439.54687810727,
+   "time_change": 0.06381702110386356,
+   "time_change_sessions": [
+    0.06381702110386356
+   ],
+   "time_change_session_min_max": [
+    0.06381702110386356,
+    0.06381702110386356
+   ],
+   "work_change": -0.0925682792676713,
+   "usd_per_billion_queries": 9.628952704400332
+  },
+  {
+   "arm": "bias",
+   "target": 0.95,
+   "sec_per_batch": 1.022057480339561,
+   "work": 158770.31194395546,
+   "session_sec": [
+    1.022057480339561
+   ],
+   "qps": 9784.1855202485,
+   "time_change": 0.21334516113332525,
+   "time_change_sessions": [
+    0.21334516113332525
+   ],
+   "time_change_session_min_max": [
+    0.21334516113332525,
+    0.21334516113332525
+   ],
+   "work_change": -0.08886652241905968,
+   "usd_per_billion_queries": 15.194587874381472
+  },
+  {
+   "arm": "bias",
+   "target": 0.99,
+   "sec_per_batch": null,
+   "work": null,
+   "session_sec": [
+    null
+   ],
+   "qps": null,
+   "time_change": null,
+   "time_change_sessions": [],
+   "time_change_session_min_max": null,
+   "work_change": null,
+   "usd_per_billion_queries": null
+  },
+  {
+   "arm": "patience",
+   "target": 0.9,
+   "sec_per_batch": 1.7796690233432626,
+   "work": 48613.63081158237,
+   "session_sec": [
+    1.7796690233432626
+   ],
+   "qps": 5619.02234001586,
+   "time_change": 1.923080168251328,
+   "time_change_sessions": [
+    1.923080168251328
+   ],
+   "time_change_session_min_max": [
+    1.923080168251328,
+    1.923080168251328
+   ],
+   "work_change": -0.08189343994388099,
+   "usd_per_billion_queries": 26.457746147036502
+  },
+  {
+   "arm": "patience",
+   "target": 0.95,
+   "sec_per_batch": 5.394580883953447,
+   "work": 147309.3437081868,
+   "session_sec": [
+    5.394580883953447
+   ],
+   "qps": 1853.712126134894,
+   "time_change": 5.40422748993787,
+   "time_change_sessions": [
+    5.40422748993787
+   ],
+   "time_change_session_min_max": [
+    5.40422748993787,
+    5.40422748993787
+   ],
+   "work_change": -0.15463745728241562,
+   "usd_per_billion_queries": 80.19943580810792
+  },
+  {
+   "arm": "patience",
+   "target": 0.99,
+   "sec_per_batch": null,
+   "work": null,
+   "session_sec": [
+    null
+   ],
+   "qps": null,
+   "time_change": null,
+   "time_change_sessions": [],
+   "time_change_session_min_max": null,
+   "work_change": null,
+   "usd_per_billion_queries": null
+  },
+  {
+   "arm": "both",
+   "target": 0.9,
+   "sec_per_batch": 1.6307676615500983,
+   "work": 44905.40481124545,
+   "session_sec": [
+    1.6307676615500983
+   ],
+   "qps": 6132.081372336432,
+   "time_change": 1.6785118738245597,
+   "time_change_sessions": [
+    1.6785118738245597
+   ],
+   "time_change_session_min_max": [
+    1.6785118738245597,
+    1.6785118738245597
+   ],
+   "work_change": -0.15192619742861613,
+   "usd_per_billion_queries": 24.24407923504479
+  },
+  {
+   "arm": "both",
+   "target": 0.95,
+   "sec_per_batch": 4.912976681070442,
+   "work": 136320.11944462862,
+   "session_sec": [
+    4.912976681070442
+   ],
+   "qps": 2035.4259035117573,
+   "time_change": 4.832486525862714,
+   "time_change_sessions": [
+    4.832486525862714
+   ],
+   "time_change_session_min_max": [
+    4.832486525862714,
+    4.832486525862714
+   ],
+   "work_change": -0.21770120009793004,
+   "usd_per_billion_queries": 73.03958665858057
+  },
+  {
+   "arm": "both",
+   "target": 0.99,
+   "sec_per_batch": null,
+   "work": null,
+   "session_sec": [
+    null
+   ],
+   "qps": null,
+   "time_change": null,
+   "time_change_sessions": [],
+   "time_change_session_min_max": null,
+   "work_change": null,
+   "usd_per_billion_queries": null
+  }
+ ],
+ "sessions": [
+  {
+   "session": "1",
+   "repeats": 7,
+   "load_before": [
+    0.33251953125,
+    1.5888671875,
+    5.234375
+   ],
+   "load_after": [
+    10.04150390625,
+    8.8896484375,
+    8.025390625
+   ],
+   "flagged_repeats": 3,
+   "max_foreign_share": 0.07028013578702336,
+   "date": "2026-12-25T21:06:50-0800",
+   "guard_mode": "load+foreign"
+  }
+ ],
+ "zero_bias_time_overhead": {
+  "zero_bias@64": 0.05243442308410495,
+  "zero_bias@70": 0.08729565913414183,
+  "zero_bias@256": 0.05715007649788162,
+  "zero_bias@281": 0.07724879040220856,
+  "zero_bias@307": 0.18765330348150333
+ },
+ "usd_per_vcpu_hour": 0.0446,
+ "timing_env": {
+  "cpu": "AMD Ryzen 5 7600X 6-Core Processor",
+  "threads": 12,
+  "governor": "performance",
+  "boost": "1",
+  "kernel": "7.4.0-cachyos",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "ivf_tune": "0.2.0"
+ },
+ "latency": null,
+ "provenance": {
+  "git_commit": "7b6d369b05f2a7a7660305da1405a7b2267ec473",
+  "git_dirty": true,
+  "argv": [
+   "benchmarks/impact.py",
+   "--stages",
+   "report"
+  ],
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "faiss": "1.16.0",
+   "ivf_tune": "0.2.0",
+   "sklearn": null
+  },
+  "cpu": "AMD Ryzen 5 7600X 6-Core Processor",
+  "logical_cpus": 12,
+  "kernel": "7.4.0-cachyos",
+  "governor_all_policies": [
+   "performance"
+  ],
+  "boost": "1",
+  "smt": "1",
+  "affinity": "all",
+  "omp_threads": "12",
+  "loadavg_before": null,
+  "loadavg_after": [
+   9.21923828125,
+   9.24609375,
+   10.138671875
+  ],
+  "wall_seconds": 0.009879751996777486,
+  "peak_rss_gb_self": 0.06270980834960938,
+  "peak_rss_gb_children": 0.0546417236328125,
+  "peak_vram_mb": null,
+  "date": "2026-12-25T21:30:54-0800",
+  "config": "pq4"
+ }
+}

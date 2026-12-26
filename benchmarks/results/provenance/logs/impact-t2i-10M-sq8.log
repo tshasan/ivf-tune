@@ -1,0 +1,7 @@
+[13:15:59] config sq8, stages ['sweep'], 12 threads, load (3.97509765625, 8.43896484375, 7.9638671875)
+[13:16:04] pipeline loaded in 5s
+[13:16:24] k_factor 1: 1.2436409612959636
+[13:16:39] k_factor 2: 0.6797702573114562
+[13:16:54] k_factor 4: 0.6833222048294749
+[13:22:12] sweep done: k_factor 2, 368s
+[13:22:12] all done in 373s, peak RSS 20.7 GB

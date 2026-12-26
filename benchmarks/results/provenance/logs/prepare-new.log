@@ -1,0 +1,35 @@
+phase 1: 2 workers x 3 threads
+  spacev-1M: truth for 10,000 + 18,945 queries in 48s
+  nytimes-256-angular: truth for 10,000 + 50,000 queries in 45s
+  turing-1M: truth for 10,000 + 50,000 queries in 104s
+  turing-1M.seed0: biases (lower work on held-out queries); deployed nprobe 223->193, test recall 0.9487->0.9485, work -10.8%; coverage vs search max gap 0.0e+00
+  turing-1M.seed1: biases (lower work on held-out queries); deployed nprobe 245->216, test recall 0.9530->0.9531, work -12.3%; coverage vs search max gap 0.0e+00
+  spacev-1M.seed0: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 71->71, test recall 0.9523->0.9523, work +0.0%; coverage vs search max gap 3.0e-05
+  spacev-1M.seed1: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 69->69, test recall 0.9525->0.9525, work +0.0%; coverage vs search max gap 3.0e-05
+  spacev-1M.seed2: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 71->71, test recall 0.9541->0.9541, work +0.0%; coverage vs search max gap 4.0e-05
+  turing-1M.seed2: biases (lower work on held-out queries); deployed nprobe 232->207, test recall 0.9505->0.9508, work -11.4%; coverage vs search max gap 0.0e+00
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "~/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/dev/ivf_tune/benchmarks/prepare.py", line 164, in index_job
+    raise RuntimeError(f"{t}: coverage disagrees with real search: {row}")
+RuntimeError: nytimes-256-angular.seed0: coverage disagrees with real search: {'router': 'centroids', 'nprobe': 2, 'real_recall': 0.6280700000000001, 'coverage_recall': 0.62946, 'queries_differing': 86, 'real_work': 1682.279, 'coverage_work': 1682.279052734375}
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "~/dev/ivf_tune/benchmarks/prepare.py", line 240, in <module>
+    main()
+  File "~/dev/ivf_tune/benchmarks/prepare.py", line 234, in main
+    print(" ", f.result(), flush=True)
+               ^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+RuntimeError: nytimes-256-angular.seed0: coverage disagrees with real search: {'router': 'centroids', 'nprobe': 2, 'real_recall': 0.6280700000000001, 'coverage_recall': 0.62946, 'queries_differing': 86, 'real_work': 1682.279, 'coverage_work': 1682.279052734375}

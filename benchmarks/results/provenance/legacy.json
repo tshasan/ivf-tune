@@ -1,0 +1,171 @@
+{
+ "note": "Results produced before the provenance block existed. Versions are those recorded in the files themselves (meta.json faiss/ivf_tune fields, timing environment.json, stopping config).",
+ "git_commit": "7b6d369",
+ "ivf_tune": "0.2.0",
+ "versions": {
+  "faiss": "1.16.0",
+  "numpy": "2.5.5",
+  "python": "3.12.16",
+  "kernel": "7.3.6-cachyos"
+ },
+ "cpu": "AMD Ryzen 5 7600X 6-Core Processor",
+ "files": {
+  "results/<dataset>.json, results/summary.md": "summarize.py over cache sweeps and raw/timing-*t",
+  "results/stopping.{json,md}": "stopping.py, cache v8",
+  "results/ablations.{json,md}": "ablations.py summarize",
+  "results/impact-t2i-10M-sq8.{json,md}": "impact.py sq8, timing-sq8.json (one session)"
+ },
+ "measured_under_load": {
+  "raw/timing-1t/t2i-1M.seed0.json": "1-min load 6.14 (5-min 9.31) before the run",
+  "raw/timing-12t/t2i-1M.seed0.json": "1-min load 5.26 before the run",
+  "raw/timing-12t/{deep-1M,sift-128-euclidean}.seed0.json": "load 13.3 / 12.8 before, mostly left over from the same process's previous dataset (loadavg cannot tell); superseded by timing-*t-v2",
+  "t2i-10M/sweep-pq4.json": "sweep started at load (12.33642578125, 11.0009765625, 9.29052734375); its recall and work stand, its untimed seconds do not",
+  "t2i-10M/sweep-sq8.json": "sweep (k_factor choice by time) started at load (3.97509765625, 8.43896484375, 7.9638671875); kf 2 vs 4 differ by 0.4% in time, a tie",
+  "t2i-10M/timing-sq8.json": "load before [0.4384765625, 0.35009765625, 2.28759765625], after [14.65625, 11.49267578125, 7.0859375] (12 own threads plus about 2.6 more); one session, kept as session 'legacy'"
+ },
+ "timing_loads": {
+  "timing-12t/deep-1M.seed0.json": {
+   "loadavg_before": "13.30 8.35 8.53 12/1093 158630",
+   "loadavg_after": "12.73 9.28 8.84 12/1090 160067"
+  },
+  "timing-12t/sift-128-euclidean.seed0.json": {
+   "loadavg_before": "12.83 9.36 8.87 12/1091 160210",
+   "loadavg_after": "12.67 9.80 9.05 14/1091 161060"
+  },
+  "timing-12t/t2i-1M.seed0.json": {
+   "loadavg_before": "5.26 4.65 7.59 12/1096 155367",
+   "loadavg_after": "12.91 8.10 8.45 12/1092 158402"
+  },
+  "timing-1t/deep-1M.seed0.json": {
+   "loadavg_before": "1.51 5.30 8.33 1/1066 152253",
+   "loadavg_after": "1.44 4.42 7.79 1/1065 153742"
+  },
+  "timing-1t/sift-128-euclidean.seed0.json": {
+   "loadavg_before": "1.40 4.36 7.75 1/1075 153907",
+   "loadavg_after": "1.35 3.93 7.44 1/1070 154800"
+  },
+  "timing-1t/t2i-1M.seed0.json": {
+   "loadavg_before": "6.14 9.31 10.11 1/1072 147881",
+   "loadavg_after": "1.51 5.43 8.41 1/1067 152007"
+  }
+ },
+ "copied": {
+  "meta": [
+   "deep-1M.nlist4096.seed0.meta.json",
+   "deep-1M.nlist4096.seed1.meta.json",
+   "deep-1M.nlist4096.seed2.meta.json",
+   "deep-1M.seed0.meta.json",
+   "deep-1M.seed1.meta.json",
+   "deep-1M.seed2.meta.json",
+   "glove-100-angular.seed0.meta.json",
+   "glove-100-angular.seed1.meta.json",
+   "glove-100-angular.seed2.meta.json",
+   "nytimes-256-angular.nlist4096.seed0.meta.json",
+   "nytimes-256-angular.nlist4096.seed1.meta.json",
+   "nytimes-256-angular.nlist4096.seed2.meta.json",
+   "nytimes-256-angular.seed0.meta.json",
+   "nytimes-256-angular.seed1.meta.json",
+   "nytimes-256-angular.seed2.meta.json",
+   "sift-128-euclidean.seed0.meta.json",
+   "sift-128-euclidean.seed1.meta.json",
+   "sift-128-euclidean.seed2.meta.json",
+   "spacev-1M.seed0.meta.json",
+   "spacev-1M.seed1.meta.json",
+   "spacev-1M.seed2.meta.json",
+   "t2i-1M.nlist4096.seed0.meta.json",
+   "t2i-1M.nlist4096.seed1.meta.json",
+   "t2i-1M.nlist4096.seed2.meta.json",
+   "t2i-1M.seed0.meta.json",
+   "t2i-1M.seed1.meta.json",
+   "t2i-1M.seed2.meta.json",
+   "turing-1M.seed0.meta.json",
+   "turing-1M.seed1.meta.json",
+   "turing-1M.seed2.meta.json"
+  ],
+  "stopping": [
+   "v8.deep-1M.seed0.json",
+   "v8.deep-1M.seed1.json",
+   "v8.deep-1M.seed2.json",
+   "v8.glove-100-angular.seed0.json",
+   "v8.glove-100-angular.seed1.json",
+   "v8.glove-100-angular.seed2.json",
+   "v8.nytimes-256-angular.seed0.json",
+   "v8.nytimes-256-angular.seed1.json",
+   "v8.nytimes-256-angular.seed2.json",
+   "v8.sift-128-euclidean.seed0.json",
+   "v8.sift-128-euclidean.seed1.json",
+   "v8.sift-128-euclidean.seed2.json",
+   "v8.spacev-1M.seed0.json",
+   "v8.spacev-1M.seed1.json",
+   "v8.spacev-1M.seed2.json",
+   "v8.t2i-1M.seed0.json",
+   "v8.t2i-1M.seed1.json",
+   "v8.t2i-1M.seed2.json",
+   "v8.turing-1M.seed0.json",
+   "v8.turing-1M.seed1.json",
+   "v8.turing-1M.seed2.json"
+  ],
+  "t2i-10M": [
+   "build.json",
+   "fit.json",
+   "sweep-pq4.json",
+   "sweep-sq8.json",
+   "timing-sq8.json",
+   "truth.json"
+  ],
+  "logs": [
+   "ablations-summary.log",
+   "ablations.log",
+   "ablations2.log",
+   "impact-t2i-10M-pq4.log",
+   "impact-t2i-10M-sq8-time.log",
+   "impact-t2i-10M-sq8.log",
+   "impact-t2i-10M.log",
+   "prepare-4096.log",
+   "prepare-new.log",
+   "prepare-redo.log",
+   "prepare-redo2.log",
+   "prepare.log",
+   "stopping-v8.log",
+   "summarize.log",
+   "timing-12t.log",
+   "timing-1t.log"
+  ]
+ },
+ "provenance_of_this_file": {
+  "git_commit": "7b6d369b05f2a7a7660305da1405a7b2267ec473",
+  "git_dirty": true,
+  "argv": [
+   "benchmarks/reanalyse.py",
+   "adopt"
+  ],
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "faiss": null,
+   "ivf_tune": null,
+   "sklearn": null
+  },
+  "cpu": "AMD Ryzen 5 7600X 6-Core Processor",
+  "logical_cpus": 12,
+  "kernel": "7.4.0-cachyos",
+  "governor_all_policies": [
+   "performance"
+  ],
+  "boost": "1",
+  "smt": "1",
+  "affinity": "all",
+  "omp_threads": null,
+  "loadavg_before": null,
+  "loadavg_after": [
+   1.03516,
+   0.693359,
+   0.558594
+  ],
+  "wall_seconds": 0.010735,
+  "peak_rss_gb_self": 0.045639,
+  "peak_rss_gb_children": 0.0388908,
+  "peak_vram_mb": null,
+  "date": "2026-12-25T18:08:14-0800"
+ }
+}

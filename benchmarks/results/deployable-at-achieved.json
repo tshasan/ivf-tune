@@ -1,0 +1,4907 @@
+{
+ "per_seed": {
+  "t2i-1M": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.90493,
+      "work": 16575.1,
+      "change_vs_fixed_at_target": -0.07262,
+      "fixed_centroids_at_achieved": 18831.0,
+      "fixed_ivf_tune_at_achieved": 16757.4,
+      "change_vs_fixed_centroids_at_achieved": -0.119796,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0108776,
+      "boot_mean_work_vs_point": -6.9464e-05
+     },
+     "1": {
+      "recall": 0.90563,
+      "work": 16488.1,
+      "change_vs_fixed_at_target": -0.0703889,
+      "fixed_centroids_at_achieved": 18823.9,
+      "fixed_ivf_tune_at_achieved": 17101.7,
+      "change_vs_fixed_centroids_at_achieved": -0.124088,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.035879,
+      "boot_mean_work_vs_point": -1.35711e-05
+     },
+     "2": {
+      "recall": 0.90446,
+      "work": 16514.9,
+      "change_vs_fixed_at_target": -0.0771457,
+      "fixed_centroids_at_achieved": 18729.8,
+      "fixed_ivf_tune_at_achieved": 16825.2,
+      "change_vs_fixed_centroids_at_achieved": -0.118256,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0184449,
+      "boot_mean_work_vs_point": -1.04477e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.9047,
+      "work": 14766.5,
+      "change_vs_fixed_at_target": -0.173815,
+      "fixed_centroids_at_achieved": 18784.3,
+      "fixed_ivf_tune_at_achieved": 16716.7,
+      "change_vs_fixed_centroids_at_achieved": -0.213892,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.116664,
+      "boot_mean_work_vs_point": -1.59164e-05
+     },
+     "1": {
+      "recall": 0.90336,
+      "work": 14889.2,
+      "change_vs_fixed_at_target": -0.160537,
+      "fixed_centroids_at_achieved": 18370.9,
+      "fixed_ivf_tune_at_achieved": 16668.1,
+      "change_vs_fixed_centroids_at_achieved": -0.189523,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.106727,
+      "boot_mean_work_vs_point": -2.61741e-05
+     },
+     "2": {
+      "recall": 0.90401,
+      "work": 14940.3,
+      "change_vs_fixed_at_target": -0.16513,
+      "fixed_centroids_at_achieved": 18646.3,
+      "fixed_ivf_tune_at_achieved": 16745.4,
+      "change_vs_fixed_centroids_at_achieved": -0.198752,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.107799,
+      "boot_mean_work_vs_point": 1.53206e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.89964,
+      "work": 16620.1,
+      "change_vs_fixed_at_target": -0.0701044,
+      "fixed_centroids_at_achieved": 17806.5,
+      "fixed_ivf_tune_at_achieved": 15829.1,
+      "change_vs_fixed_centroids_at_achieved": -0.0666251,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0499729,
+      "boot_mean_work_vs_point": -2.71504e-05
+     },
+     "1": {
+      "recall": 0.89958,
+      "work": 16417.7,
+      "change_vs_fixed_at_target": -0.0743605,
+      "fixed_centroids_at_achieved": 17659.7,
+      "fixed_ivf_tune_at_achieved": 16049.1,
+      "change_vs_fixed_centroids_at_achieved": -0.0703295,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0229643,
+      "boot_mean_work_vs_point": 7.68751e-05
+     },
+     "2": {
+      "recall": 0.89717,
+      "work": 16133.2,
+      "change_vs_fixed_at_target": -0.0984707,
+      "fixed_centroids_at_achieved": 17359.1,
+      "fixed_ivf_tune_at_achieved": 15638.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0706201,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0316632,
+      "boot_mean_work_vs_point": -1.96976e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.90293,
+      "work": 40967.4,
+      "change_vs_fixed_at_target": 1.29213,
+      "fixed_centroids_at_achieved": 18425.3,
+      "fixed_ivf_tune_at_achieved": 16404.0,
+      "change_vs_fixed_centroids_at_achieved": 1.22344,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.4974,
+      "boot_mean_work_vs_point": -0.000193648
+     },
+     "1": {
+      "recall": 0.90277,
+      "work": 41469.0,
+      "change_vs_fixed_at_target": 1.33805,
+      "fixed_centroids_at_achieved": 18253.2,
+      "fixed_ivf_tune_at_achieved": 16555.5,
+      "change_vs_fixed_centroids_at_achieved": 1.27188,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.50485,
+      "boot_mean_work_vs_point": -0.000199439
+     },
+     "2": {
+      "recall": 0.90158,
+      "work": 41170.3,
+      "change_vs_fixed_at_target": 1.3006,
+      "fixed_centroids_at_achieved": 18194.8,
+      "fixed_ivf_tune_at_achieved": 16326.9,
+      "change_vs_fixed_centroids_at_achieved": 1.26274,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.52162,
+      "boot_mean_work_vs_point": -0.000242438
+     }
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.95054,
+      "work": 29095.3,
+      "change_vs_fixed_at_target": -0.131887,
+      "fixed_centroids_at_achieved": 33779.1,
+      "fixed_ivf_tune_at_achieved": 31260.7,
+      "change_vs_fixed_centroids_at_achieved": -0.138659,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0692698,
+      "boot_mean_work_vs_point": -2.561e-05
+     },
+     "1": {
+      "recall": 0.95206,
+      "work": 30124.7,
+      "change_vs_fixed_at_target": -0.107411,
+      "fixed_centroids_at_achieved": 35041.0,
+      "fixed_ivf_tune_at_achieved": 32745.1,
+      "change_vs_fixed_centroids_at_achieved": -0.140301,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.080025,
+      "boot_mean_work_vs_point": 2.2694e-05
+     },
+     "2": {
+      "recall": 0.94935,
+      "work": 28875.5,
+      "change_vs_fixed_at_target": -0.157995,
+      "fixed_centroids_at_achieved": 33904.8,
+      "fixed_ivf_tune_at_achieved": 31435.1,
+      "change_vs_fixed_centroids_at_achieved": -0.148336,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0814256,
+      "boot_mean_work_vs_point": -4.52886e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.95077,
+      "work": 27023.6,
+      "change_vs_fixed_at_target": -0.193701,
+      "fixed_centroids_at_achieved": 33891.3,
+      "fixed_ivf_tune_at_achieved": 31379.6,
+      "change_vs_fixed_centroids_at_achieved": -0.202639,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.138815,
+      "boot_mean_work_vs_point": -5.15951e-05
+     },
+     "1": {
+      "recall": 0.94998,
+      "work": 27344.8,
+      "change_vs_fixed_at_target": -0.189779,
+      "fixed_centroids_at_achieved": 33738.8,
+      "fixed_ivf_tune_at_achieved": 31491.3,
+      "change_vs_fixed_centroids_at_achieved": -0.189514,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.13167,
+      "boot_mean_work_vs_point": -0.000100301
+     },
+     "2": {
+      "recall": 0.94963,
+      "work": 27217.2,
+      "change_vs_fixed_at_target": -0.20635,
+      "fixed_centroids_at_achieved": 34081.9,
+      "fixed_ivf_tune_at_achieved": 31586.3,
+      "change_vs_fixed_centroids_at_achieved": -0.201417,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.138322,
+      "boot_mean_work_vs_point": 2.85092e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.9514,
+      "work": 34990.0,
+      "change_vs_fixed_at_target": 0.0439945,
+      "fixed_centroids_at_achieved": 34198.7,
+      "fixed_ivf_tune_at_achieved": 31778.8,
+      "change_vs_fixed_centroids_at_achieved": 0.0231375,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.101048,
+      "boot_mean_work_vs_point": -2.21637e-05
+     },
+     "1": {
+      "recall": 0.94976,
+      "work": 34087.9,
+      "change_vs_fixed_at_target": 0.010018,
+      "fixed_centroids_at_achieved": 33617.7,
+      "fixed_ivf_tune_at_achieved": 31358.5,
+      "change_vs_fixed_centroids_at_achieved": 0.0139869,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0870398,
+      "boot_mean_work_vs_point": -1.33891e-05
+     },
+     "2": {
+      "recall": 0.94901,
+      "work": 34090.5,
+      "change_vs_fixed_at_target": -0.00592834,
+      "fixed_centroids_at_achieved": 33689.8,
+      "fixed_ivf_tune_at_achieved": 31259.3,
+      "change_vs_fixed_centroids_at_achieved": 0.0118939,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0905699,
+      "boot_mean_work_vs_point": 1.2431e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.95075,
+      "work": 73152.2,
+      "change_vs_fixed_at_target": 1.18263,
+      "fixed_centroids_at_achieved": 33881.5,
+      "fixed_ivf_tune_at_achieved": 31366.9,
+      "change_vs_fixed_centroids_at_achieved": 1.15906,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.33215,
+      "boot_mean_work_vs_point": -9.06635e-05
+     },
+     "1": {
+      "recall": 0.95058,
+      "work": 72985.6,
+      "change_vs_fixed_at_target": 1.16255,
+      "fixed_centroids_at_achieved": 34068.9,
+      "fixed_ivf_tune_at_achieved": 31853.3,
+      "change_vs_fixed_centroids_at_achieved": 1.14229,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.2913,
+      "boot_mean_work_vs_point": -0.000104171
+     },
+     "2": {
+      "recall": 0.94764,
+      "work": 71519.2,
+      "change_vs_fixed_at_target": 1.08549,
+      "fixed_centroids_at_achieved": 32880.4,
+      "fixed_ivf_tune_at_achieved": 30544.7,
+      "change_vs_fixed_centroids_at_achieved": 1.17513,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.34146,
+      "boot_mean_work_vs_point": -0.000112825
+     }
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.99091,
+      "work": 92464.4,
+      "change_vs_fixed_at_target": -0.12354,
+      "fixed_centroids_at_achieved": 111263.0,
+      "fixed_ivf_tune_at_achieved": 106553.0,
+      "change_vs_fixed_centroids_at_achieved": -0.168958,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.132221,
+      "boot_mean_work_vs_point": 4.17699e-05
+     },
+     "1": {
+      "recall": 0.99018,
+      "work": 90218.7,
+      "change_vs_fixed_at_target": -0.160109,
+      "fixed_centroids_at_achieved": 108318.0,
+      "fixed_ivf_tune_at_achieved": 106623.0,
+      "change_vs_fixed_centroids_at_achieved": -0.16709,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.153856,
+      "boot_mean_work_vs_point": 2.78878e-05
+     },
+     "2": {
+      "recall": 0.98977,
+      "work": 85691.8,
+      "change_vs_fixed_at_target": -0.192089,
+      "fixed_centroids_at_achieved": 104717.0,
+      "fixed_ivf_tune_at_achieved": 102973.0,
+      "change_vs_fixed_centroids_at_achieved": -0.18168,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.167826,
+      "boot_mean_work_vs_point": -1.89809e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.99181,
+      "work": 93843.7,
+      "change_vs_fixed_at_target": -0.110466,
+      "fixed_centroids_at_achieved": 117346.0,
+      "fixed_ivf_tune_at_achieved": 113428.0,
+      "change_vs_fixed_centroids_at_achieved": -0.200283,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.172655,
+      "boot_mean_work_vs_point": 1.97528e-05
+     },
+     "1": {
+      "recall": 0.99037,
+      "work": 91265.4,
+      "change_vs_fixed_at_target": -0.150364,
+      "fixed_centroids_at_achieved": 109297.0,
+      "fixed_ivf_tune_at_achieved": 107614.0,
+      "change_vs_fixed_centroids_at_achieved": -0.164978,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.151921,
+      "boot_mean_work_vs_point": 7.79573e-06
+     },
+     "2": {
+      "recall": 0.98834,
+      "work": 78283.2,
+      "change_vs_fixed_at_target": -0.261938,
+      "fixed_centroids_at_achieved": 97651.3,
+      "fixed_ivf_tune_at_achieved": 94124.8,
+      "change_vs_fixed_centroids_at_achieved": -0.198339,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.168304,
+      "boot_mean_work_vs_point": -2.06409e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.99133,
+      "work": 200980.0,
+      "change_vs_fixed_at_target": 0.905072,
+      "fixed_centroids_at_achieved": 114630.0,
+      "fixed_ivf_tune_at_achieved": 110096.0,
+      "change_vs_fixed_centroids_at_achieved": 0.753295,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.825506,
+      "boot_mean_work_vs_point": -9.90839e-05
+     },
+     "1": {
+      "recall": 0.99032,
+      "work": 187525.0,
+      "change_vs_fixed_at_target": 0.745761,
+      "fixed_centroids_at_achieved": 108992.0,
+      "fixed_ivf_tune_at_achieved": 107420.0,
+      "change_vs_fixed_centroids_at_achieved": 0.720536,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.745724,
+      "boot_mean_work_vs_point": 1.26469e-05
+     },
+     "2": {
+      "recall": 0.9897,
+      "work": 177824.0,
+      "change_vs_fixed_at_target": 0.676542,
+      "fixed_centroids_at_achieved": 104359.0,
+      "fixed_ivf_tune_at_achieved": 102499.0,
+      "change_vs_fixed_centroids_at_achieved": 0.703962,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.734882,
+      "boot_mean_work_vs_point": 4.70546e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.98994,
+      "work": 183087.0,
+      "change_vs_fixed_at_target": 0.73546,
+      "fixed_centroids_at_achieved": 105159.0,
+      "fixed_ivf_tune_at_achieved": 100497.0,
+      "change_vs_fixed_centroids_at_achieved": 0.741047,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.821824,
+      "boot_mean_work_vs_point": -8.645e-05
+     },
+     "1": {
+      "recall": 0.98921,
+      "work": 174279.0,
+      "change_vs_fixed_at_target": 0.622447,
+      "fixed_centroids_at_achieved": 102630.0,
+      "fixed_ivf_tune_at_achieved": 100760.0,
+      "change_vs_fixed_centroids_at_achieved": 0.698131,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.72964,
+      "boot_mean_work_vs_point": -7.93644e-05
+     },
+     "2": {
+      "recall": 0.99032,
+      "work": 186936.0,
+      "change_vs_fixed_at_target": 0.762453,
+      "fixed_centroids_at_achieved": 108129.0,
+      "fixed_ivf_tune_at_achieved": 106485.0,
+      "change_vs_fixed_centroids_at_achieved": 0.728828,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.755516,
+      "boot_mean_work_vs_point": -0.000111998
+     }
+    }
+   }
+  },
+  "deep-1M": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.91093,
+      "work": 11205.1,
+      "change_vs_fixed_at_target": -0.0380532,
+      "fixed_centroids_at_achieved": 12707.4,
+      "fixed_ivf_tune_at_achieved": 12052.6,
+      "change_vs_fixed_centroids_at_achieved": -0.118221,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0703187,
+      "boot_mean_work_vs_point": -0.000112474
+     },
+     "1": {
+      "recall": 0.91049,
+      "work": 11256.7,
+      "change_vs_fixed_at_target": -0.038497,
+      "fixed_centroids_at_achieved": 12765.7,
+      "fixed_ivf_tune_at_achieved": 12079.5,
+      "change_vs_fixed_centroids_at_achieved": -0.118209,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0681149,
+      "boot_mean_work_vs_point": -8.44596e-05
+     },
+     "2": {
+      "recall": 0.91222,
+      "work": 11302.6,
+      "change_vs_fixed_at_target": -0.0289169,
+      "fixed_centroids_at_achieved": 12941.4,
+      "fixed_ivf_tune_at_achieved": 12323.3,
+      "change_vs_fixed_centroids_at_achieved": -0.126629,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0828234,
+      "boot_mean_work_vs_point": -0.000160012
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.89982,
+      "work": 9776.29,
+      "change_vs_fixed_at_target": -0.160713,
+      "fixed_centroids_at_achieved": 11631.4,
+      "fixed_ivf_tune_at_achieved": 11036.1,
+      "change_vs_fixed_centroids_at_achieved": -0.159491,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.114155,
+      "boot_mean_work_vs_point": -0.000117235
+     },
+     "1": {
+      "recall": 0.8992,
+      "work": 9815.05,
+      "change_vs_fixed_at_target": -0.161639,
+      "fixed_centroids_at_achieved": 11630.8,
+      "fixed_ivf_tune_at_achieved": 10959.4,
+      "change_vs_fixed_centroids_at_achieved": -0.156115,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.104418,
+      "boot_mean_work_vs_point": -0.000108295
+     },
+     "2": {
+      "recall": 0.90037,
+      "work": 9872.68,
+      "change_vs_fixed_at_target": -0.151768,
+      "fixed_centroids_at_achieved": 11677.0,
+      "fixed_ivf_tune_at_achieved": 11180.0,
+      "change_vs_fixed_centroids_at_achieved": -0.154519,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.116936,
+      "boot_mean_work_vs_point": -8.2369e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.89273,
+      "work": 11115.2,
+      "change_vs_fixed_at_target": -0.0457712,
+      "fixed_centroids_at_achieved": 11013.2,
+      "fixed_ivf_tune_at_achieved": 10462.0,
+      "change_vs_fixed_centroids_at_achieved": 0.00926021,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0624391,
+      "boot_mean_work_vs_point": -9.86288e-05
+     },
+     "1": {
+      "recall": 0.89635,
+      "work": 11453.2,
+      "change_vs_fixed_at_target": -0.0217131,
+      "fixed_centroids_at_achieved": 11378.3,
+      "fixed_ivf_tune_at_achieved": 10726.6,
+      "change_vs_fixed_centroids_at_achieved": 0.00658272,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0677425,
+      "boot_mean_work_vs_point": -8.19231e-05
+     },
+     "2": {
+      "recall": 0.89639,
+      "work": 11477.6,
+      "change_vs_fixed_at_target": -0.0138809,
+      "fixed_centroids_at_achieved": 11326.0,
+      "fixed_ivf_tune_at_achieved": 10834.7,
+      "change_vs_fixed_centroids_at_achieved": 0.0133885,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0593357,
+      "boot_mean_work_vs_point": -0.000127677
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.89673,
+      "work": 11412.9,
+      "change_vs_fixed_at_target": -0.0202124,
+      "fixed_centroids_at_achieved": 11356.7,
+      "fixed_ivf_tune_at_achieved": 10772.2,
+      "change_vs_fixed_centroids_at_achieved": 0.00495288,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0594805,
+      "boot_mean_work_vs_point": -0.000426753
+     },
+     "1": {
+      "recall": 0.89756,
+      "work": 11677.2,
+      "change_vs_fixed_at_target": -0.00258095,
+      "fixed_centroids_at_achieved": 11479.9,
+      "fixed_ivf_tune_at_achieved": 10817.6,
+      "change_vs_fixed_centroids_at_achieved": 0.0171889,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0794652,
+      "boot_mean_work_vs_point": -0.000403044
+     },
+     "2": {
+      "recall": 0.8989,
+      "work": 11687.8,
+      "change_vs_fixed_at_target": 0.00418502,
+      "fixed_centroids_at_achieved": 11535.1,
+      "fixed_ivf_tune_at_achieved": 11047.7,
+      "change_vs_fixed_centroids_at_achieved": 0.0132379,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0579381,
+      "boot_mean_work_vs_point": -0.000441168
+     }
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.95347,
+      "work": 17276.1,
+      "change_vs_fixed_at_target": -0.121468,
+      "fixed_centroids_at_achieved": 20620.0,
+      "fixed_ivf_tune_at_achieved": 19318.6,
+      "change_vs_fixed_centroids_at_achieved": -0.162167,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.105727,
+      "boot_mean_work_vs_point": -0.000131198
+     },
+     "1": {
+      "recall": 0.9537,
+      "work": 17329.4,
+      "change_vs_fixed_at_target": -0.128091,
+      "fixed_centroids_at_achieved": 20909.0,
+      "fixed_ivf_tune_at_achieved": 19616.8,
+      "change_vs_fixed_centroids_at_achieved": -0.171198,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.116603,
+      "boot_mean_work_vs_point": -8.51807e-05
+     },
+     "2": {
+      "recall": 0.94689,
+      "work": 15896.5,
+      "change_vs_fixed_at_target": -0.198755,
+      "fixed_centroids_at_achieved": 19007.4,
+      "fixed_ivf_tune_at_achieved": 17780.6,
+      "change_vs_fixed_centroids_at_achieved": -0.163669,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.105961,
+      "boot_mean_work_vs_point": -0.000119789
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.94561,
+      "work": 14725.1,
+      "change_vs_fixed_at_target": -0.251193,
+      "fixed_centroids_at_achieved": 18538.2,
+      "fixed_ivf_tune_at_achieved": 17239.5,
+      "change_vs_fixed_centroids_at_achieved": -0.205688,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.145849,
+      "boot_mean_work_vs_point": -9.30427e-05
+     },
+     "1": {
+      "recall": 0.95303,
+      "work": 16285.0,
+      "change_vs_fixed_at_target": -0.180637,
+      "fixed_centroids_at_achieved": 20704.7,
+      "fixed_ivf_tune_at_achieved": 19404.6,
+      "change_vs_fixed_centroids_at_achieved": -0.213463,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.160768,
+      "boot_mean_work_vs_point": -0.000107061
+     },
+     "2": {
+      "recall": 0.9453,
+      "work": 14778.3,
+      "change_vs_fixed_at_target": -0.255117,
+      "fixed_centroids_at_achieved": 18593.3,
+      "fixed_ivf_tune_at_achieved": 17459.2,
+      "change_vs_fixed_centroids_at_achieved": -0.205183,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.153554,
+      "boot_mean_work_vs_point": -0.000151787
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.94609,
+      "work": 18487.8,
+      "change_vs_fixed_at_target": -0.0598495,
+      "fixed_centroids_at_achieved": 18660.5,
+      "fixed_ivf_tune_at_achieved": 17354.4,
+      "change_vs_fixed_centroids_at_achieved": -0.00925732,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0653114,
+      "boot_mean_work_vs_point": -0.000141221
+     },
+     "1": {
+      "recall": 0.94595,
+      "work": 18719.6,
+      "change_vs_fixed_at_target": -0.0581436,
+      "fixed_centroids_at_achieved": 18863.9,
+      "fixed_ivf_tune_at_achieved": 17513.8,
+      "change_vs_fixed_centroids_at_achieved": -0.00765131,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0688494,
+      "boot_mean_work_vs_point": -7.22359e-05
+     },
+     "2": {
+      "recall": 0.94508,
+      "work": 18408.4,
+      "change_vs_fixed_at_target": -0.0721452,
+      "fixed_centroids_at_achieved": 18537.7,
+      "fixed_ivf_tune_at_achieved": 17414.8,
+      "change_vs_fixed_centroids_at_achieved": -0.00697281,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0570569,
+      "boot_mean_work_vs_point": -0.00010575
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.94813,
+      "work": 18450.1,
+      "change_vs_fixed_at_target": -0.061767,
+      "fixed_centroids_at_achieved": 19180.6,
+      "fixed_ivf_tune_at_achieved": 17842.7,
+      "change_vs_fixed_centroids_at_achieved": -0.0380831,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0340436,
+      "boot_mean_work_vs_point": -0.000488376
+     },
+     "1": {
+      "recall": 0.94818,
+      "work": 18909.1,
+      "change_vs_fixed_at_target": -0.0486075,
+      "fixed_centroids_at_achieved": 19403.7,
+      "fixed_ivf_tune_at_achieved": 18034.3,
+      "change_vs_fixed_centroids_at_achieved": -0.0254875,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0485102,
+      "boot_mean_work_vs_point": -0.000513714
+     },
+     "2": {
+      "recall": 0.94883,
+      "work": 18803.6,
+      "change_vs_fixed_at_target": -0.0522262,
+      "fixed_centroids_at_achieved": 19512.7,
+      "fixed_ivf_tune_at_achieved": 18175.7,
+      "change_vs_fixed_centroids_at_achieved": -0.0363383,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0345457,
+      "boot_mean_work_vs_point": -0.000506221
+     }
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.98936,
+      "work": 39786.5,
+      "change_vs_fixed_at_target": -0.218742,
+      "fixed_centroids_at_achieved": 49427.5,
+      "fixed_ivf_tune_at_achieved": 46008.4,
+      "change_vs_fixed_centroids_at_achieved": -0.195054,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.135234,
+      "boot_mean_work_vs_point": -0.00014429
+     },
+     "1": {
+      "recall": 0.9884,
+      "work": 37639.3,
+      "change_vs_fixed_at_target": -0.268773,
+      "fixed_centroids_at_achieved": 47443.8,
+      "fixed_ivf_tune_at_achieved": 45178.3,
+      "change_vs_fixed_centroids_at_achieved": -0.206655,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.166871,
+      "boot_mean_work_vs_point": -0.000116015
+     },
+     "2": {
+      "recall": 0.98889,
+      "work": 38639.8,
+      "change_vs_fixed_at_target": -0.237704,
+      "fixed_centroids_at_achieved": 48456.4,
+      "fixed_ivf_tune_at_achieved": 44172.4,
+      "change_vs_fixed_centroids_at_achieved": -0.202586,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.125251,
+      "boot_mean_work_vs_point": -0.000145748
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.99034,
+      "work": 38331.7,
+      "change_vs_fixed_at_target": -0.247309,
+      "fixed_centroids_at_achieved": 51732.8,
+      "fixed_ivf_tune_at_achieved": 48662.3,
+      "change_vs_fixed_centroids_at_achieved": -0.259045,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.212291,
+      "boot_mean_work_vs_point": -0.000117575
+     },
+     "1": {
+      "recall": 0.98905,
+      "work": 37058.1,
+      "change_vs_fixed_at_target": -0.280065,
+      "fixed_centroids_at_achieved": 49022.6,
+      "fixed_ivf_tune_at_achieved": 46610.5,
+      "change_vs_fixed_centroids_at_achieved": -0.24406,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.204942,
+      "boot_mean_work_vs_point": -0.000130846
+     },
+     "2": {
+      "recall": 0.98998,
+      "work": 37148.4,
+      "change_vs_fixed_at_target": -0.267126,
+      "fixed_centroids_at_achieved": 50645.0,
+      "fixed_ivf_tune_at_achieved": 46848.7,
+      "change_vs_fixed_centroids_at_achieved": -0.266494,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.207056,
+      "boot_mean_work_vs_point": -0.000135995
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.98859,
+      "work": 49474.6,
+      "change_vs_fixed_at_target": -0.0285035,
+      "fixed_centroids_at_achieved": 47876.4,
+      "fixed_ivf_tune_at_achieved": 44662.4,
+      "change_vs_fixed_centroids_at_achieved": 0.0333828,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.107747,
+      "boot_mean_work_vs_point": 3.03143e-05
+     },
+     "1": {
+      "recall": 0.98774,
+      "work": 47552.2,
+      "change_vs_fixed_at_target": -0.0761936,
+      "fixed_centroids_at_achieved": 45631.6,
+      "fixed_ivf_tune_at_achieved": 43878.2,
+      "change_vs_fixed_centroids_at_achieved": 0.0420902,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0837308,
+      "boot_mean_work_vs_point": 3.06195e-06
+     },
+     "2": {
+      "recall": 0.98804,
+      "work": 48455.6,
+      "change_vs_fixed_at_target": -0.0440571,
+      "fixed_centroids_at_achieved": 46542.8,
+      "fixed_ivf_tune_at_achieved": 42605.8,
+      "change_vs_fixed_centroids_at_achieved": 0.0410982,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.1373,
+      "boot_mean_work_vs_point": 1.5773e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.98884,
+      "work": 43334.1,
+      "change_vs_fixed_at_target": -0.14908,
+      "fixed_centroids_at_achieved": 48374.2,
+      "fixed_ivf_tune_at_achieved": 45076.6,
+      "change_vs_fixed_centroids_at_achieved": -0.104191,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0386561,
+      "boot_mean_work_vs_point": -0.000538098
+     },
+     "1": {
+      "recall": 0.99027,
+      "work": 47426.0,
+      "change_vs_fixed_at_target": -0.078645,
+      "fixed_centroids_at_achieved": 52188.3,
+      "fixed_ivf_tune_at_achieved": 49163.0,
+      "change_vs_fixed_centroids_at_achieved": -0.091252,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.035331,
+      "boot_mean_work_vs_point": -0.00055394
+     },
+     "2": {
+      "recall": 0.98952,
+      "work": 46058.7,
+      "change_vs_fixed_at_target": -0.0913423,
+      "fixed_centroids_at_achieved": 49664.6,
+      "fixed_ivf_tune_at_achieved": 45607.9,
+      "change_vs_fixed_centroids_at_achieved": -0.0726056,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.00988394,
+      "boot_mean_work_vs_point": -0.000548379
+     }
+    }
+   }
+  },
+  "turing-1M": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.89877,
+      "work": 115284.0,
+      "change_vs_fixed_at_target": -0.0807393,
+      "fixed_centroids_at_achieved": 123869.0,
+      "fixed_ivf_tune_at_achieved": 109823.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0693077,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0497253,
+      "boot_mean_work_vs_point": 6.33957e-05
+     },
+     "1": {
+      "recall": 0.90098,
+      "work": 119269.0,
+      "change_vs_fixed_at_target": -0.0574052,
+      "fixed_centroids_at_achieved": 127760.0,
+      "fixed_ivf_tune_at_achieved": 111721.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0664584,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0675639,
+      "boot_mean_work_vs_point": 0.000150583
+     },
+     "2": {
+      "recall": 0.89963,
+      "work": 116316.0,
+      "change_vs_fixed_at_target": -0.0686154,
+      "fixed_centroids_at_achieved": 124375.0,
+      "fixed_ivf_tune_at_achieved": 110019.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0647977,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0572338,
+      "boot_mean_work_vs_point": 0.000177625
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.9036,
+      "work": 107181.0,
+      "change_vs_fixed_at_target": -0.145358,
+      "fixed_centroids_at_achieved": 129944.0,
+      "fixed_ivf_tune_at_achieved": 115480.0,
+      "change_vs_fixed_centroids_at_achieved": -0.175179,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0718672,
+      "boot_mean_work_vs_point": 0.000117209
+     },
+     "1": {
+      "recall": 0.90114,
+      "work": 104767.0,
+      "change_vs_fixed_at_target": -0.17202,
+      "fixed_centroids_at_achieved": 127956.0,
+      "fixed_ivf_tune_at_achieved": 111892.0,
+      "change_vs_fixed_centroids_at_achieved": -0.181223,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0636785,
+      "boot_mean_work_vs_point": 0.000127063
+     },
+     "2": {
+      "recall": 0.90102,
+      "work": 103629.0,
+      "change_vs_fixed_at_target": -0.170206,
+      "fixed_centroids_at_achieved": 126343.0,
+      "fixed_ivf_tune_at_achieved": 111533.0,
+      "change_vs_fixed_centroids_at_achieved": -0.179783,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0708642,
+      "boot_mean_work_vs_point": 0.000138346
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.89777,
+      "work": 163654.0,
+      "change_vs_fixed_at_target": 0.304954,
+      "fixed_centroids_at_achieved": 122566.0,
+      "fixed_ivf_tune_at_achieved": 108635.0,
+      "change_vs_fixed_centroids_at_achieved": 0.335232,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.506454,
+      "boot_mean_work_vs_point": -0.000201135
+     },
+     "1": {
+      "recall": 0.90054,
+      "work": 175219.0,
+      "change_vs_fixed_at_target": 0.384768,
+      "fixed_centroids_at_achieved": 127210.0,
+      "fixed_ivf_tune_at_achieved": 111249.0,
+      "change_vs_fixed_centroids_at_achieved": 0.3774,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.575012,
+      "boot_mean_work_vs_point": -1.73596e-05
+     },
+     "2": {
+      "recall": 0.89924,
+      "work": 166289.0,
+      "change_vs_fixed_at_target": 0.331538,
+      "fixed_centroids_at_achieved": 123837.0,
+      "fixed_ivf_tune_at_achieved": 109584.0,
+      "change_vs_fixed_centroids_at_achieved": 0.342803,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.517464,
+      "boot_mean_work_vs_point": -0.000126091
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.89819,
+      "work": 162013.0,
+      "change_vs_fixed_at_target": 0.29187,
+      "fixed_centroids_at_achieved": 123107.0,
+      "fixed_ivf_tune_at_achieved": 109128.0,
+      "change_vs_fixed_centroids_at_achieved": 0.316038,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.484611,
+      "boot_mean_work_vs_point": 0.000275868
+     },
+     "1": {
+      "recall": 0.90129,
+      "work": 168590.0,
+      "change_vs_fixed_at_target": 0.332376,
+      "fixed_centroids_at_achieved": 128139.0,
+      "fixed_ivf_tune_at_achieved": 112053.0,
+      "change_vs_fixed_centroids_at_achieved": 0.31568,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.504558,
+      "boot_mean_work_vs_point": 0.000238124
+     },
+     "2": {
+      "recall": 0.90016,
+      "work": 164093.0,
+      "change_vs_fixed_at_target": 0.31395,
+      "fixed_centroids_at_achieved": 125106.0,
+      "fixed_ivf_tune_at_achieved": 110607.0,
+      "change_vs_fixed_centroids_at_achieved": 0.311634,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.483561,
+      "boot_mean_work_vs_point": 0.000291358
+     }
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.94805,
+      "work": 211182.0,
+      "change_vs_fixed_at_target": -0.0865406,
+      "fixed_centroids_at_achieved": 223579.0,
+      "fixed_ivf_tune_at_achieved": 200877.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0554462,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0513,
+      "boot_mean_work_vs_point": 0.000103609
+     },
+     "1": {
+      "recall": 0.95053,
+      "work": 220527.0,
+      "change_vs_fixed_at_target": -0.0571454,
+      "fixed_centroids_at_achieved": 235911.0,
+      "fixed_ivf_tune_at_achieved": 205999.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0652119,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0705234,
+      "boot_mean_work_vs_point": 5.89385e-05
+     },
+     "2": {
+      "recall": 0.95136,
+      "work": 221771.0,
+      "change_vs_fixed_at_target": -0.042335,
+      "fixed_centroids_at_achieved": 236336.0,
+      "fixed_ivf_tune_at_achieved": 208149.0,
+      "change_vs_fixed_centroids_at_achieved": -0.061628,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0654429,
+      "boot_mean_work_vs_point": 0.000162452
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.94854,
+      "work": 188864.0,
+      "change_vs_fixed_at_target": -0.183078,
+      "fixed_centroids_at_achieved": 225328.0,
+      "fixed_ivf_tune_at_achieved": 201956.0,
+      "change_vs_fixed_centroids_at_achieved": -0.161827,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0648271,
+      "boot_mean_work_vs_point": 0.000127323
+     },
+     "1": {
+      "recall": 0.95062,
+      "work": 191108.0,
+      "change_vs_fixed_at_target": -0.182926,
+      "fixed_centroids_at_achieved": 236208.0,
+      "fixed_ivf_tune_at_achieved": 206220.0,
+      "change_vs_fixed_centroids_at_achieved": -0.190933,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0732797,
+      "boot_mean_work_vs_point": 0.000148939
+     },
+     "2": {
+      "recall": 0.95079,
+      "work": 191662.0,
+      "change_vs_fixed_at_target": -0.172357,
+      "fixed_centroids_at_achieved": 234418.0,
+      "fixed_ivf_tune_at_achieved": 206729.0,
+      "change_vs_fixed_centroids_at_achieved": -0.182391,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0728811,
+      "boot_mean_work_vs_point": 0.000154636
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.9475,
+      "work": 323520.0,
+      "change_vs_fixed_at_target": 0.399372,
+      "fixed_centroids_at_achieved": 221674.0,
+      "fixed_ivf_tune_at_achieved": 199249.0,
+      "change_vs_fixed_centroids_at_achieved": 0.459442,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.623695,
+      "boot_mean_work_vs_point": -0.000197174
+     },
+     "1": {
+      "recall": 0.95009,
+      "work": 348285.0,
+      "change_vs_fixed_at_target": 0.489077,
+      "fixed_centroids_at_achieved": 234306.0,
+      "fixed_ivf_tune_at_achieved": 204908.0,
+      "change_vs_fixed_centroids_at_achieved": 0.486455,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.699713,
+      "boot_mean_work_vs_point": -2.96441e-05
+     },
+     "2": {
+      "recall": 0.95142,
+      "work": 343193.0,
+      "change_vs_fixed_at_target": 0.481995,
+      "fixed_centroids_at_achieved": 236512.0,
+      "fixed_ivf_tune_at_achieved": 208296.0,
+      "change_vs_fixed_centroids_at_achieved": 0.451057,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.647622,
+      "boot_mean_work_vs_point": -0.00013135
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.94776,
+      "work": 310371.0,
+      "change_vs_fixed_at_target": 0.342496,
+      "fixed_centroids_at_achieved": 222625.0,
+      "fixed_ivf_tune_at_achieved": 200102.0,
+      "change_vs_fixed_centroids_at_achieved": 0.394141,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.55106,
+      "boot_mean_work_vs_point": 0.000199921
+     },
+     "1": {
+      "recall": 0.94985,
+      "work": 315745.0,
+      "change_vs_fixed_at_target": 0.349954,
+      "fixed_centroids_at_achieved": 233414.0,
+      "fixed_ivf_tune_at_achieved": 204025.0,
+      "change_vs_fixed_centroids_at_achieved": 0.352728,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.547581,
+      "boot_mean_work_vs_point": 0.000193859
+     },
+     "2": {
+      "recall": 0.94931,
+      "work": 316634.0,
+      "change_vs_fixed_at_target": 0.367304,
+      "fixed_centroids_at_achieved": 229013.0,
+      "fixed_ivf_tune_at_achieved": 202437.0,
+      "change_vs_fixed_centroids_at_achieved": 0.3826,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.564114,
+      "boot_mean_work_vs_point": 0.000180317
+     }
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.98922,
+      "work": 481152.0,
+      "change_vs_fixed_at_target": -0.0496228,
+      "fixed_centroids_at_achieved": 494594.0,
+      "fixed_ivf_tune_at_achieved": 452253.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0271774,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0638995,
+      "boot_mean_work_vs_point": 0.000132222
+     },
+     "1": {
+      "recall": 0.98938,
+      "work": 484853.0,
+      "change_vs_fixed_at_target": -0.0542996,
+      "fixed_centroids_at_achieved": 502596.0,
+      "fixed_ivf_tune_at_achieved": 458755.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0353032,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.056888,
+      "boot_mean_work_vs_point": 0.000175104
+     },
+     "2": {
+      "recall": 0.99091,
+      "work": 505461.0,
+      "change_vs_fixed_at_target": -0.00400434,
+      "fixed_centroids_at_achieved": 522884.0,
+      "fixed_ivf_tune_at_achieved": 479660.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0333217,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0537892,
+      "boot_mean_work_vs_point": 5.07032e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.98938,
+      "work": 429315.0,
+      "change_vs_fixed_at_target": -0.152013,
+      "fixed_centroids_at_achieved": 496638.0,
+      "fixed_ivf_tune_at_achieved": 455174.0,
+      "change_vs_fixed_centroids_at_achieved": -0.135558,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0568102,
+      "boot_mean_work_vs_point": 0.000150625
+     },
+     "1": {
+      "recall": 0.99046,
+      "work": 446168.0,
+      "change_vs_fixed_at_target": -0.129755,
+      "fixed_centroids_at_achieved": 520472.0,
+      "fixed_ivf_tune_at_achieved": 473457.0,
+      "change_vs_fixed_centroids_at_achieved": -0.142762,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0576369,
+      "boot_mean_work_vs_point": 0.000147465
+     },
+     "2": {
+      "recall": 0.99,
+      "work": 436510.0,
+      "change_vs_fixed_at_target": -0.139871,
+      "fixed_centroids_at_achieved": 507494.0,
+      "fixed_ivf_tune_at_achieved": 465092.0,
+      "change_vs_fixed_centroids_at_achieved": -0.139871,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.061455,
+      "boot_mean_work_vs_point": 8.96125e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.98967,
+      "work": 671786.0,
+      "change_vs_fixed_at_target": 0.32692,
+      "fixed_centroids_at_achieved": 500882.0,
+      "fixed_ivf_tune_at_achieved": 460634.0,
+      "change_vs_fixed_centroids_at_achieved": 0.341206,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.458393,
+      "boot_mean_work_vs_point": -7.88921e-05
+     },
+     "1": {
+      "recall": 0.99093,
+      "work": 704640.0,
+      "change_vs_fixed_at_target": 0.374392,
+      "fixed_centroids_at_achieved": 527983.0,
+      "fixed_ivf_tune_at_achieved": 482272.0,
+      "change_vs_fixed_centroids_at_achieved": 0.334588,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.461084,
+      "boot_mean_work_vs_point": -1.40139e-05
+     },
+     "2": {
+      "recall": 0.9908,
+      "work": 688378.0,
+      "change_vs_fixed_at_target": 0.356426,
+      "fixed_centroids_at_achieved": 521029.0,
+      "fixed_ivf_tune_at_achieved": 477343.0,
+      "change_vs_fixed_centroids_at_achieved": 0.32119,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.442104,
+      "boot_mean_work_vs_point": -2.3847e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.98883,
+      "work": 644380.0,
+      "change_vs_fixed_at_target": 0.272787,
+      "fixed_centroids_at_achieved": 486544.0,
+      "fixed_ivf_tune_at_achieved": 447736.0,
+      "change_vs_fixed_centroids_at_achieved": 0.324402,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.439195,
+      "boot_mean_work_vs_point": 5.21895e-05
+     },
+     "1": {
+      "recall": 0.99011,
+      "work": 666555.0,
+      "change_vs_fixed_at_target": 0.300109,
+      "fixed_centroids_at_achieved": 514158.0,
+      "fixed_ivf_tune_at_achieved": 468508.0,
+      "change_vs_fixed_centroids_at_achieved": 0.2964,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.42272,
+      "boot_mean_work_vs_point": 6.53904e-05
+     },
+     "2": {
+      "recall": 0.98954,
+      "work": 657368.0,
+      "change_vs_fixed_at_target": 0.295323,
+      "fixed_centroids_at_achieved": 499164.0,
+      "fixed_ivf_tune_at_achieved": 457296.0,
+      "change_vs_fixed_centroids_at_achieved": 0.316939,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.43751,
+      "boot_mean_work_vs_point": 6.55476e-05
+     }
+    }
+   }
+  },
+  "spacev-1M": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.89753,
+      "work": 26543.0,
+      "change_vs_fixed_at_target": -0.142111,
+      "fixed_centroids_at_achieved": 30057.7,
+      "fixed_ivf_tune_at_achieved": 30057.7,
+      "change_vs_fixed_centroids_at_achieved": -0.116932,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.116932,
+      "boot_mean_work_vs_point": 1.31071e-05
+     },
+     "1": {
+      "recall": 0.89925,
+      "work": 27012.1,
+      "change_vs_fixed_at_target": -0.116572,
+      "fixed_centroids_at_achieved": 30316.9,
+      "fixed_ivf_tune_at_achieved": 30316.9,
+      "change_vs_fixed_centroids_at_achieved": -0.10901,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.10901,
+      "boot_mean_work_vs_point": -0.000100607
+     },
+     "2": {
+      "recall": 0.90039,
+      "work": 26553.0,
+      "change_vs_fixed_at_target": -0.108381,
+      "fixed_centroids_at_achieved": 29930.9,
+      "fixed_ivf_tune_at_achieved": 29930.9,
+      "change_vs_fixed_centroids_at_achieved": -0.112855,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.112855,
+      "boot_mean_work_vs_point": -0.00017437
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.89753,
+      "work": 26543.0,
+      "change_vs_fixed_at_target": -0.142111,
+      "fixed_centroids_at_achieved": 30057.7,
+      "fixed_ivf_tune_at_achieved": 30057.7,
+      "change_vs_fixed_centroids_at_achieved": -0.116932,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.116932,
+      "boot_mean_work_vs_point": 1.31071e-05
+     },
+     "1": {
+      "recall": 0.89925,
+      "work": 27012.1,
+      "change_vs_fixed_at_target": -0.116572,
+      "fixed_centroids_at_achieved": 30316.9,
+      "fixed_ivf_tune_at_achieved": 30316.9,
+      "change_vs_fixed_centroids_at_achieved": -0.10901,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.10901,
+      "boot_mean_work_vs_point": -0.000100607
+     },
+     "2": {
+      "recall": 0.90039,
+      "work": 26553.0,
+      "change_vs_fixed_at_target": -0.108381,
+      "fixed_centroids_at_achieved": 29930.9,
+      "fixed_ivf_tune_at_achieved": 29930.9,
+      "change_vs_fixed_centroids_at_achieved": -0.112855,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.112855,
+      "boot_mean_work_vs_point": -0.00017437
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.8946,
+      "work": 28709.1,
+      "change_vs_fixed_at_target": -0.0721015,
+      "fixed_centroids_at_achieved": 29153.1,
+      "fixed_ivf_tune_at_achieved": 29153.1,
+      "change_vs_fixed_centroids_at_achieved": -0.0152314,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0152314,
+      "boot_mean_work_vs_point": -3.64984e-06
+     },
+     "1": {
+      "recall": 0.89753,
+      "work": 29263.5,
+      "change_vs_fixed_at_target": -0.0429411,
+      "fixed_centroids_at_achieved": 29675.9,
+      "fixed_ivf_tune_at_achieved": 29675.9,
+      "change_vs_fixed_centroids_at_achieved": -0.0138952,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0138952,
+      "boot_mean_work_vs_point": -4.00558e-05
+     },
+     "2": {
+      "recall": 0.90128,
+      "work": 29960.2,
+      "change_vs_fixed_at_target": 0.00602971,
+      "fixed_centroids_at_achieved": 30273.8,
+      "fixed_ivf_tune_at_achieved": 30273.8,
+      "change_vs_fixed_centroids_at_achieved": -0.0103574,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0103574,
+      "boot_mean_work_vs_point": -4.02019e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.89516,
+      "work": 34378.8,
+      "change_vs_fixed_at_target": 0.111147,
+      "fixed_centroids_at_achieved": 29317.5,
+      "fixed_ivf_tune_at_achieved": 29317.5,
+      "change_vs_fixed_centroids_at_achieved": 0.172637,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.172637,
+      "boot_mean_work_vs_point": -0.000430897
+     },
+     "1": {
+      "recall": 0.89808,
+      "work": 34635.1,
+      "change_vs_fixed_at_target": 0.132738,
+      "fixed_centroids_at_achieved": 29884.7,
+      "fixed_ivf_tune_at_achieved": 29884.7,
+      "change_vs_fixed_centroids_at_achieved": 0.158956,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.158956,
+      "boot_mean_work_vs_point": -0.000404548
+     },
+     "2": {
+      "recall": 0.89464,
+      "work": 33054.8,
+      "change_vs_fixed_at_target": 0.109943,
+      "fixed_centroids_at_achieved": 27961.3,
+      "fixed_ivf_tune_at_achieved": 27961.3,
+      "change_vs_fixed_centroids_at_achieved": 0.182161,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.182161,
+      "boot_mean_work_vs_point": -0.000434723
+     }
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.94704,
+      "work": 53436.5,
+      "change_vs_fixed_at_target": -0.197634,
+      "fixed_centroids_at_achieved": 62957.9,
+      "fixed_ivf_tune_at_achieved": 62957.9,
+      "change_vs_fixed_centroids_at_achieved": -0.151235,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.151235,
+      "boot_mean_work_vs_point": -0.000166074
+     },
+     "1": {
+      "recall": 0.94893,
+      "work": 55548.5,
+      "change_vs_fixed_at_target": -0.157598,
+      "fixed_centroids_at_achieved": 64456.0,
+      "fixed_ivf_tune_at_achieved": 64456.0,
+      "change_vs_fixed_centroids_at_achieved": -0.138196,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.138196,
+      "boot_mean_work_vs_point": -5.88462e-05
+     },
+     "2": {
+      "recall": 0.94949,
+      "work": 54525.1,
+      "change_vs_fixed_at_target": -0.148069,
+      "fixed_centroids_at_achieved": 63439.0,
+      "fixed_ivf_tune_at_achieved": 63439.0,
+      "change_vs_fixed_centroids_at_achieved": -0.140512,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.140512,
+      "boot_mean_work_vs_point": -0.000125495
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.94704,
+      "work": 53436.5,
+      "change_vs_fixed_at_target": -0.197634,
+      "fixed_centroids_at_achieved": 62957.9,
+      "fixed_ivf_tune_at_achieved": 62957.9,
+      "change_vs_fixed_centroids_at_achieved": -0.151235,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.151235,
+      "boot_mean_work_vs_point": -0.000166074
+     },
+     "1": {
+      "recall": 0.94893,
+      "work": 55548.5,
+      "change_vs_fixed_at_target": -0.157598,
+      "fixed_centroids_at_achieved": 64456.0,
+      "fixed_ivf_tune_at_achieved": 64456.0,
+      "change_vs_fixed_centroids_at_achieved": -0.138196,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.138196,
+      "boot_mean_work_vs_point": -5.88462e-05
+     },
+     "2": {
+      "recall": 0.94949,
+      "work": 54525.1,
+      "change_vs_fixed_at_target": -0.148069,
+      "fixed_centroids_at_achieved": 63439.0,
+      "fixed_ivf_tune_at_achieved": 63439.0,
+      "change_vs_fixed_centroids_at_achieved": -0.140512,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.140512,
+      "boot_mean_work_vs_point": -0.000125495
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.94752,
+      "work": 73932.9,
+      "change_vs_fixed_at_target": 0.110127,
+      "fixed_centroids_at_achieved": 63536.3,
+      "fixed_ivf_tune_at_achieved": 63536.3,
+      "change_vs_fixed_centroids_at_achieved": 0.163633,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.163633,
+      "boot_mean_work_vs_point": 3.98597e-05
+     },
+     "1": {
+      "recall": 0.94875,
+      "work": 75166.6,
+      "change_vs_fixed_at_target": 0.139914,
+      "fixed_centroids_at_achieved": 64223.4,
+      "fixed_ivf_tune_at_achieved": 64223.4,
+      "change_vs_fixed_centroids_at_achieved": 0.170393,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.170393,
+      "boot_mean_work_vs_point": -4.27061e-05
+     },
+     "2": {
+      "recall": 0.94862,
+      "work": 73553.5,
+      "change_vs_fixed_at_target": 0.149243,
+      "fixed_centroids_at_achieved": 62284.8,
+      "fixed_ivf_tune_at_achieved": 62284.8,
+      "change_vs_fixed_centroids_at_achieved": 0.180923,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.180923,
+      "boot_mean_work_vs_point": -2.83094e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.9461,
+      "work": 73718.2,
+      "change_vs_fixed_at_target": 0.106903,
+      "fixed_centroids_at_achieved": 61792.0,
+      "fixed_ivf_tune_at_achieved": 61792.0,
+      "change_vs_fixed_centroids_at_achieved": 0.193006,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.193006,
+      "boot_mean_work_vs_point": -0.000441478
+     },
+     "1": {
+      "recall": 0.94724,
+      "work": 74515.8,
+      "change_vs_fixed_at_target": 0.130044,
+      "fixed_centroids_at_achieved": 62339.5,
+      "fixed_ivf_tune_at_achieved": 62339.5,
+      "change_vs_fixed_centroids_at_achieved": 0.195322,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.195322,
+      "boot_mean_work_vs_point": -0.000452538
+     },
+     "2": {
+      "recall": 0.94305,
+      "work": 69660.1,
+      "change_vs_fixed_at_target": 0.0884102,
+      "fixed_centroids_at_achieved": 55905.4,
+      "fixed_ivf_tune_at_achieved": 55905.4,
+      "change_vs_fixed_centroids_at_achieved": 0.246035,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.246035,
+      "boot_mean_work_vs_point": -0.000490165
+     }
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.98929,
+      "work": 181456.0,
+      "change_vs_fixed_at_target": -0.221471,
+      "fixed_centroids_at_achieved": 223967.0,
+      "fixed_ivf_tune_at_achieved": 223967.0,
+      "change_vs_fixed_centroids_at_achieved": -0.189811,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.189811,
+      "boot_mean_work_vs_point": 1.04501e-05
+     },
+     "1": {
+      "recall": 0.98927,
+      "work": 183838.0,
+      "change_vs_fixed_at_target": -0.209732,
+      "fixed_centroids_at_achieved": 223176.0,
+      "fixed_ivf_tune_at_achieved": 223176.0,
+      "change_vs_fixed_centroids_at_achieved": -0.176266,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.176266,
+      "boot_mean_work_vs_point": -1.57911e-05
+     },
+     "2": {
+      "recall": 0.98928,
+      "work": 185227.0,
+      "change_vs_fixed_at_target": -0.224503,
+      "fixed_centroids_at_achieved": 229011.0,
+      "fixed_ivf_tune_at_achieved": 229011.0,
+      "change_vs_fixed_centroids_at_achieved": -0.191186,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.191186,
+      "boot_mean_work_vs_point": -8.50398e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.98929,
+      "work": 181456.0,
+      "change_vs_fixed_at_target": -0.221471,
+      "fixed_centroids_at_achieved": 223967.0,
+      "fixed_ivf_tune_at_achieved": 223967.0,
+      "change_vs_fixed_centroids_at_achieved": -0.189811,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.189811,
+      "boot_mean_work_vs_point": 1.04501e-05
+     },
+     "1": {
+      "recall": 0.98927,
+      "work": 183838.0,
+      "change_vs_fixed_at_target": -0.209732,
+      "fixed_centroids_at_achieved": 223176.0,
+      "fixed_ivf_tune_at_achieved": 223176.0,
+      "change_vs_fixed_centroids_at_achieved": -0.176266,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.176266,
+      "boot_mean_work_vs_point": -1.57911e-05
+     },
+     "2": {
+      "recall": 0.98928,
+      "work": 185227.0,
+      "change_vs_fixed_at_target": -0.224503,
+      "fixed_centroids_at_achieved": 229011.0,
+      "fixed_ivf_tune_at_achieved": 229011.0,
+      "change_vs_fixed_centroids_at_achieved": -0.191186,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.191186,
+      "boot_mean_work_vs_point": -8.50398e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.99063,
+      "work": 407895.0,
+      "change_vs_fixed_at_target": 0.750057,
+      "fixed_centroids_at_achieved": 242506.0,
+      "fixed_ivf_tune_at_achieved": 242506.0,
+      "change_vs_fixed_centroids_at_achieved": 0.681998,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.681998,
+      "boot_mean_work_vs_point": 3.20981e-05
+     },
+     "1": {
+      "recall": 0.98948,
+      "work": 384530.0,
+      "change_vs_fixed_at_target": 0.652986,
+      "fixed_centroids_at_achieved": 225078.0,
+      "fixed_ivf_tune_at_achieved": 225078.0,
+      "change_vs_fixed_centroids_at_achieved": 0.708433,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.708433,
+      "boot_mean_work_vs_point": -3.49587e-05
+     },
+     "2": {
+      "recall": 0.98912,
+      "work": 382002.0,
+      "change_vs_fixed_at_target": 0.599342,
+      "fixed_centroids_at_achieved": 226757.0,
+      "fixed_ivf_tune_at_achieved": 226757.0,
+      "change_vs_fixed_centroids_at_achieved": 0.684629,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.684629,
+      "boot_mean_work_vs_point": -2.34143e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.98838,
+      "work": 249172.0,
+      "change_vs_fixed_at_target": 0.0690638,
+      "fixed_centroids_at_achieved": 214244.0,
+      "fixed_ivf_tune_at_achieved": 214244.0,
+      "change_vs_fixed_centroids_at_achieved": 0.163029,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.163029,
+      "boot_mean_work_vs_point": -0.000345325
+     },
+     "1": {
+      "recall": 0.9882,
+      "work": 249646.0,
+      "change_vs_fixed_at_target": 0.0731595,
+      "fixed_centroids_at_achieved": 211867.0,
+      "fixed_ivf_tune_at_achieved": 211867.0,
+      "change_vs_fixed_centroids_at_achieved": 0.178316,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.178316,
+      "boot_mean_work_vs_point": -0.000352548
+     },
+     "2": {
+      "recall": 0.987,
+      "work": 233345.0,
+      "change_vs_fixed_at_target": -0.0230441,
+      "fixed_centroids_at_achieved": 206126.0,
+      "fixed_ivf_tune_at_achieved": 206126.0,
+      "change_vs_fixed_centroids_at_achieved": 0.132049,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.132049,
+      "boot_mean_work_vs_point": -0.000359629
+     }
+    }
+   }
+  },
+  "sift-128-euclidean": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.91473,
+      "work": 13741.6,
+      "change_vs_fixed_at_target": 0.0142381,
+      "fixed_centroids_at_achieved": 15088.2,
+      "fixed_ivf_tune_at_achieved": 15088.2,
+      "change_vs_fixed_centroids_at_achieved": -0.089248,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.089248,
+      "boot_mean_work_vs_point": 1.16189e-05
+     },
+     "1": {
+      "recall": 0.91384,
+      "work": 13697.9,
+      "change_vs_fixed_at_target": 0.0145993,
+      "fixed_centroids_at_achieved": 15003.5,
+      "fixed_ivf_tune_at_achieved": 15003.5,
+      "change_vs_fixed_centroids_at_achieved": -0.087018,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.087018,
+      "boot_mean_work_vs_point": -9.84924e-06
+     },
+     "2": {
+      "recall": 0.91369,
+      "work": 13596.3,
+      "change_vs_fixed_at_target": 0.0105462,
+      "fixed_centroids_at_achieved": 14890.9,
+      "fixed_ivf_tune_at_achieved": 14890.9,
+      "change_vs_fixed_centroids_at_achieved": -0.0869369,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0869369,
+      "boot_mean_work_vs_point": -2.77008e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.91473,
+      "work": 13741.6,
+      "change_vs_fixed_at_target": 0.0142381,
+      "fixed_centroids_at_achieved": 15088.2,
+      "fixed_ivf_tune_at_achieved": 15088.2,
+      "change_vs_fixed_centroids_at_achieved": -0.089248,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.089248,
+      "boot_mean_work_vs_point": 1.16189e-05
+     },
+     "1": {
+      "recall": 0.91384,
+      "work": 13697.9,
+      "change_vs_fixed_at_target": 0.0145993,
+      "fixed_centroids_at_achieved": 15003.5,
+      "fixed_ivf_tune_at_achieved": 15003.5,
+      "change_vs_fixed_centroids_at_achieved": -0.087018,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.087018,
+      "boot_mean_work_vs_point": -9.84924e-06
+     },
+     "2": {
+      "recall": 0.91369,
+      "work": 13596.3,
+      "change_vs_fixed_at_target": 0.0105462,
+      "fixed_centroids_at_achieved": 14890.9,
+      "fixed_ivf_tune_at_achieved": 14890.9,
+      "change_vs_fixed_centroids_at_achieved": -0.0869369,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0869369,
+      "boot_mean_work_vs_point": -2.77008e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.89039,
+      "work": 12463.9,
+      "change_vs_fixed_at_target": -0.0800611,
+      "fixed_centroids_at_achieved": 12693.0,
+      "fixed_ivf_tune_at_achieved": 12693.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0180489,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0180489,
+      "boot_mean_work_vs_point": 5.17318e-05
+     },
+     "1": {
+      "recall": 0.89067,
+      "work": 12491.3,
+      "change_vs_fixed_at_target": -0.0747728,
+      "fixed_centroids_at_achieved": 12650.9,
+      "fixed_ivf_tune_at_achieved": 12650.9,
+      "change_vs_fixed_centroids_at_achieved": -0.0126192,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0126192,
+      "boot_mean_work_vs_point": 4.43467e-05
+     },
+     "2": {
+      "recall": 0.89143,
+      "work": 12433.8,
+      "change_vs_fixed_at_target": -0.0758576,
+      "fixed_centroids_at_achieved": 12703.6,
+      "fixed_ivf_tune_at_achieved": 12703.6,
+      "change_vs_fixed_centroids_at_achieved": -0.0212365,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0212365,
+      "boot_mean_work_vs_point": -1.54041e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.90235,
+      "work": 16329.1,
+      "change_vs_fixed_at_target": 0.20522,
+      "fixed_centroids_at_achieved": 13778.6,
+      "fixed_ivf_tune_at_achieved": 13778.6,
+      "change_vs_fixed_centroids_at_achieved": 0.185103,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.185103,
+      "boot_mean_work_vs_point": 9.60254e-06
+     },
+     "1": {
+      "recall": 0.90434,
+      "work": 16801.3,
+      "change_vs_fixed_at_target": 0.244474,
+      "fixed_centroids_at_achieved": 13937.5,
+      "fixed_ivf_tune_at_achieved": 13937.5,
+      "change_vs_fixed_centroids_at_achieved": 0.205475,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.205475,
+      "boot_mean_work_vs_point": -2.76788e-05
+     },
+     "2": {
+      "recall": 0.90432,
+      "work": 16467.2,
+      "change_vs_fixed_at_target": 0.223922,
+      "fixed_centroids_at_achieved": 13880.8,
+      "fixed_ivf_tune_at_achieved": 13880.8,
+      "change_vs_fixed_centroids_at_achieved": 0.186327,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.186327,
+      "boot_mean_work_vs_point": 1.01528e-05
+     }
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.94929,
+      "work": 18544.8,
+      "change_vs_fixed_at_target": -0.128051,
+      "fixed_centroids_at_achieved": 21088.3,
+      "fixed_ivf_tune_at_achieved": 21088.3,
+      "change_vs_fixed_centroids_at_achieved": -0.120614,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.120614,
+      "boot_mean_work_vs_point": 2.38753e-06
+     },
+     "1": {
+      "recall": 0.94846,
+      "work": 18507.0,
+      "change_vs_fixed_at_target": -0.130222,
+      "fixed_centroids_at_achieved": 20916.1,
+      "fixed_ivf_tune_at_achieved": 20916.1,
+      "change_vs_fixed_centroids_at_achieved": -0.115177,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.115177,
+      "boot_mean_work_vs_point": -2.29975e-05
+     },
+     "2": {
+      "recall": 0.94847,
+      "work": 18398.7,
+      "change_vs_fixed_at_target": -0.119469,
+      "fixed_centroids_at_achieved": 20510.6,
+      "fixed_ivf_tune_at_achieved": 20510.6,
+      "change_vs_fixed_centroids_at_achieved": -0.102964,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.102964,
+      "boot_mean_work_vs_point": -6.02268e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.94929,
+      "work": 18544.8,
+      "change_vs_fixed_at_target": -0.128051,
+      "fixed_centroids_at_achieved": 21088.3,
+      "fixed_ivf_tune_at_achieved": 21088.3,
+      "change_vs_fixed_centroids_at_achieved": -0.120614,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.120614,
+      "boot_mean_work_vs_point": 2.38753e-06
+     },
+     "1": {
+      "recall": 0.94846,
+      "work": 18507.0,
+      "change_vs_fixed_at_target": -0.130222,
+      "fixed_centroids_at_achieved": 20916.1,
+      "fixed_ivf_tune_at_achieved": 20916.1,
+      "change_vs_fixed_centroids_at_achieved": -0.115177,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.115177,
+      "boot_mean_work_vs_point": -2.29975e-05
+     },
+     "2": {
+      "recall": 0.94847,
+      "work": 18398.7,
+      "change_vs_fixed_at_target": -0.119469,
+      "fixed_centroids_at_achieved": 20510.6,
+      "fixed_ivf_tune_at_achieved": 20510.6,
+      "change_vs_fixed_centroids_at_achieved": -0.102964,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.102964,
+      "boot_mean_work_vs_point": -6.02268e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.9462,
+      "work": 20079.6,
+      "change_vs_fixed_at_target": -0.055885,
+      "fixed_centroids_at_achieved": 20305.7,
+      "fixed_ivf_tune_at_achieved": 20305.7,
+      "change_vs_fixed_centroids_at_achieved": -0.0111365,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0111365,
+      "boot_mean_work_vs_point": 4.02961e-05
+     },
+     "1": {
+      "recall": 0.94672,
+      "work": 20201.8,
+      "change_vs_fixed_at_target": -0.0505717,
+      "fixed_centroids_at_achieved": 20522.3,
+      "fixed_ivf_tune_at_achieved": 20522.3,
+      "change_vs_fixed_centroids_at_achieved": -0.0156151,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0156151,
+      "boot_mean_work_vs_point": 4.14416e-05
+     },
+     "2": {
+      "recall": 0.94734,
+      "work": 20050.5,
+      "change_vs_fixed_at_target": -0.0404169,
+      "fixed_centroids_at_achieved": 20227.3,
+      "fixed_ivf_tune_at_achieved": 20227.3,
+      "change_vs_fixed_centroids_at_achieved": -0.0087427,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0087427,
+      "boot_mean_work_vs_point": 8.11294e-06
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.95307,
+      "work": 25942.3,
+      "change_vs_fixed_at_target": 0.219771,
+      "fixed_centroids_at_achieved": 22043.0,
+      "fixed_ivf_tune_at_achieved": 22043.0,
+      "change_vs_fixed_centroids_at_achieved": 0.176893,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.176893,
+      "boot_mean_work_vs_point": 2.06386e-05
+     },
+     "1": {
+      "recall": 0.95578,
+      "work": 27259.4,
+      "change_vs_fixed_at_target": 0.281113,
+      "fixed_centroids_at_achieved": 22808.8,
+      "fixed_ivf_tune_at_achieved": 22808.8,
+      "change_vs_fixed_centroids_at_achieved": 0.195125,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.195125,
+      "boot_mean_work_vs_point": -9.94343e-06
+     },
+     "2": {
+      "recall": 0.9544,
+      "work": 26383.1,
+      "change_vs_fixed_at_target": 0.262647,
+      "fixed_centroids_at_achieved": 22082.7,
+      "fixed_ivf_tune_at_achieved": 22082.7,
+      "change_vs_fixed_centroids_at_achieved": 0.19474,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.19474,
+      "boot_mean_work_vs_point": -1.75264e-05
+     }
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.98975,
+      "work": 38767.8,
+      "change_vs_fixed_at_target": -0.156179,
+      "fixed_centroids_at_achieved": 45535.0,
+      "fixed_ivf_tune_at_achieved": 45535.0,
+      "change_vs_fixed_centroids_at_achieved": -0.148616,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.148616,
+      "boot_mean_work_vs_point": 7.15992e-05
+     },
+     "1": {
+      "recall": 0.98936,
+      "work": 38704.2,
+      "change_vs_fixed_at_target": -0.160431,
+      "fixed_centroids_at_achieved": 45151.8,
+      "fixed_ivf_tune_at_achieved": 45151.8,
+      "change_vs_fixed_centroids_at_achieved": -0.142798,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.142798,
+      "boot_mean_work_vs_point": 5.56953e-05
+     },
+     "2": {
+      "recall": 0.98978,
+      "work": 38448.0,
+      "change_vs_fixed_at_target": -0.158677,
+      "fixed_centroids_at_achieved": 45335.0,
+      "fixed_ivf_tune_at_achieved": 45335.0,
+      "change_vs_fixed_centroids_at_achieved": -0.151914,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.151914,
+      "boot_mean_work_vs_point": 1.14557e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.98975,
+      "work": 38767.8,
+      "change_vs_fixed_at_target": -0.156179,
+      "fixed_centroids_at_achieved": 45535.0,
+      "fixed_ivf_tune_at_achieved": 45535.0,
+      "change_vs_fixed_centroids_at_achieved": -0.148616,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.148616,
+      "boot_mean_work_vs_point": 7.15992e-05
+     },
+     "1": {
+      "recall": 0.98936,
+      "work": 38704.2,
+      "change_vs_fixed_at_target": -0.160431,
+      "fixed_centroids_at_achieved": 45151.8,
+      "fixed_ivf_tune_at_achieved": 45151.8,
+      "change_vs_fixed_centroids_at_achieved": -0.142798,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.142798,
+      "boot_mean_work_vs_point": 5.56953e-05
+     },
+     "2": {
+      "recall": 0.98978,
+      "work": 38448.0,
+      "change_vs_fixed_at_target": -0.158677,
+      "fixed_centroids_at_achieved": 45335.0,
+      "fixed_ivf_tune_at_achieved": 45335.0,
+      "change_vs_fixed_centroids_at_achieved": -0.151914,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.151914,
+      "boot_mean_work_vs_point": 1.14557e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.98955,
+      "work": 45434.3,
+      "change_vs_fixed_at_target": -0.0110746,
+      "fixed_centroids_at_achieved": 45233.3,
+      "fixed_ivf_tune_at_achieved": 45233.3,
+      "change_vs_fixed_centroids_at_achieved": 0.00444408,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.00444408,
+      "boot_mean_work_vs_point": 1.87111e-05
+     },
+     "1": {
+      "recall": 0.98919,
+      "work": 45547.2,
+      "change_vs_fixed_at_target": -0.0119929,
+      "fixed_centroids_at_achieved": 44890.9,
+      "fixed_ivf_tune_at_achieved": 44890.9,
+      "change_vs_fixed_centroids_at_achieved": 0.014619,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.014619,
+      "boot_mean_work_vs_point": 4.32767e-05
+     },
+     "2": {
+      "recall": 0.98778,
+      "work": 42925.0,
+      "change_vs_fixed_at_target": -0.0607104,
+      "fixed_centroids_at_achieved": 42282.7,
+      "fixed_ivf_tune_at_achieved": 42282.7,
+      "change_vs_fixed_centroids_at_achieved": 0.0151917,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0151917,
+      "boot_mean_work_vs_point": 7.82072e-06
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.99182,
+      "work": 57366.4,
+      "change_vs_fixed_at_target": 0.248639,
+      "fixed_centroids_at_achieved": 49845.5,
+      "fixed_ivf_tune_at_achieved": 49845.5,
+      "change_vs_fixed_centroids_at_achieved": 0.150884,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.150884,
+      "boot_mean_work_vs_point": -3.81444e-05
+     },
+     "1": {
+      "recall": 0.99132,
+      "work": 55917.9,
+      "change_vs_fixed_at_target": 0.212967,
+      "fixed_centroids_at_achieved": 48942.4,
+      "fixed_ivf_tune_at_achieved": 48942.4,
+      "change_vs_fixed_centroids_at_achieved": 0.142526,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.142526,
+      "boot_mean_work_vs_point": 1.20662e-05
+     },
+     "2": {
+      "recall": 0.99079,
+      "work": 55087.5,
+      "change_vs_fixed_at_target": 0.205431,
+      "fixed_centroids_at_achieved": 47119.3,
+      "fixed_ivf_tune_at_achieved": 47119.3,
+      "change_vs_fixed_centroids_at_achieved": 0.169107,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.169107,
+      "boot_mean_work_vs_point": -1.43535e-05
+     }
+    }
+   }
+  },
+  "glove-100-angular": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.90166,
+      "work": 38738.5,
+      "change_vs_fixed_at_target": -0.207819,
+      "fixed_centroids_at_achieved": 49873.3,
+      "fixed_ivf_tune_at_achieved": 49873.3,
+      "change_vs_fixed_centroids_at_achieved": -0.223261,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.223261,
+      "boot_mean_work_vs_point": -0.000118316
+     },
+     "1": {
+      "recall": 0.90389,
+      "work": 38668.1,
+      "change_vs_fixed_at_target": -0.186405,
+      "fixed_centroids_at_achieved": 50204.2,
+      "fixed_ivf_tune_at_achieved": 50204.2,
+      "change_vs_fixed_centroids_at_achieved": -0.229784,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.229784,
+      "boot_mean_work_vs_point": -0.000148375
+     },
+     "2": {
+      "recall": 0.90161,
+      "work": 38853.6,
+      "change_vs_fixed_at_target": -0.212602,
+      "fixed_centroids_at_achieved": 50316.0,
+      "fixed_ivf_tune_at_achieved": 50316.0,
+      "change_vs_fixed_centroids_at_achieved": -0.227808,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.227808,
+      "boot_mean_work_vs_point": -0.000153505
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.90166,
+      "work": 38738.5,
+      "change_vs_fixed_at_target": -0.207819,
+      "fixed_centroids_at_achieved": 49873.3,
+      "fixed_ivf_tune_at_achieved": 49873.3,
+      "change_vs_fixed_centroids_at_achieved": -0.223261,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.223261,
+      "boot_mean_work_vs_point": -0.000118316
+     },
+     "1": {
+      "recall": 0.90389,
+      "work": 38668.1,
+      "change_vs_fixed_at_target": -0.186405,
+      "fixed_centroids_at_achieved": 50204.2,
+      "fixed_ivf_tune_at_achieved": 50204.2,
+      "change_vs_fixed_centroids_at_achieved": -0.229784,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.229784,
+      "boot_mean_work_vs_point": -0.000148375
+     },
+     "2": {
+      "recall": 0.90161,
+      "work": 38853.6,
+      "change_vs_fixed_at_target": -0.212602,
+      "fixed_centroids_at_achieved": 50316.0,
+      "fixed_ivf_tune_at_achieved": 50316.0,
+      "change_vs_fixed_centroids_at_achieved": -0.227808,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.227808,
+      "boot_mean_work_vs_point": -0.000153505
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.89413,
+      "work": 47700.4,
+      "change_vs_fixed_at_target": -0.0245549,
+      "fixed_centroids_at_achieved": 45402.8,
+      "fixed_ivf_tune_at_achieved": 45402.8,
+      "change_vs_fixed_centroids_at_achieved": 0.0506053,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0506053,
+      "boot_mean_work_vs_point": 3.07998e-05
+     },
+     "1": {
+      "recall": 0.89802,
+      "work": 48956.7,
+      "change_vs_fixed_at_target": 0.030071,
+      "fixed_centroids_at_achieved": 46394.1,
+      "fixed_ivf_tune_at_achieved": 46394.1,
+      "change_vs_fixed_centroids_at_achieved": 0.0552366,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0552366,
+      "boot_mean_work_vs_point": 5.92844e-05
+     },
+     "2": {
+      "recall": 0.89749,
+      "work": 50877.2,
+      "change_vs_fixed_at_target": 0.0310628,
+      "fixed_centroids_at_achieved": 47912.6,
+      "fixed_ivf_tune_at_achieved": 47912.6,
+      "change_vs_fixed_centroids_at_achieved": 0.0618762,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0618762,
+      "boot_mean_work_vs_point": 8.69821e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.89788,
+      "work": 49123.9,
+      "change_vs_fixed_at_target": 0.00455641,
+      "fixed_centroids_at_achieved": 47524.1,
+      "fixed_ivf_tune_at_achieved": 47524.1,
+      "change_vs_fixed_centroids_at_achieved": 0.0336622,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0336622,
+      "boot_mean_work_vs_point": -0.00023018
+     },
+     "1": {
+      "recall": 0.89898,
+      "work": 49573.4,
+      "change_vs_fixed_at_target": 0.0430486,
+      "fixed_centroids_at_achieved": 46932.8,
+      "fixed_ivf_tune_at_achieved": 46932.8,
+      "change_vs_fixed_centroids_at_achieved": 0.0562638,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0562638,
+      "boot_mean_work_vs_point": -0.000220496
+     },
+     "2": {
+      "recall": 0.89676,
+      "work": 49471.0,
+      "change_vs_fixed_at_target": 0.0025654,
+      "fixed_centroids_at_achieved": 47472.9,
+      "fixed_ivf_tune_at_achieved": 47472.9,
+      "change_vs_fixed_centroids_at_achieved": 0.0420898,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.0420898,
+      "boot_mean_work_vs_point": -0.000188012
+     }
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.94949,
+      "work": 77726.5,
+      "change_vs_fixed_at_target": -0.255066,
+      "fixed_centroids_at_achieved": 103436.0,
+      "fixed_ivf_tune_at_achieved": 103436.0,
+      "change_vs_fixed_centroids_at_achieved": -0.248553,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.248553,
+      "boot_mean_work_vs_point": -0.000203739
+     },
+     "1": {
+      "recall": 0.94937,
+      "work": 76886.2,
+      "change_vs_fixed_at_target": -0.265787,
+      "fixed_centroids_at_achieved": 103642.0,
+      "fixed_ivf_tune_at_achieved": 103642.0,
+      "change_vs_fixed_centroids_at_achieved": -0.258156,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.258156,
+      "boot_mean_work_vs_point": -1.02442e-05
+     },
+     "2": {
+      "recall": 0.95063,
+      "work": 79436.6,
+      "change_vs_fixed_at_target": -0.251337,
+      "fixed_centroids_at_achieved": 107124.0,
+      "fixed_ivf_tune_at_achieved": 107124.0,
+      "change_vs_fixed_centroids_at_achieved": -0.258465,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.258465,
+      "boot_mean_work_vs_point": -0.000195149
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.94949,
+      "work": 77726.5,
+      "change_vs_fixed_at_target": -0.255066,
+      "fixed_centroids_at_achieved": 103436.0,
+      "fixed_ivf_tune_at_achieved": 103436.0,
+      "change_vs_fixed_centroids_at_achieved": -0.248553,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.248553,
+      "boot_mean_work_vs_point": -0.000203739
+     },
+     "1": {
+      "recall": 0.94937,
+      "work": 76886.2,
+      "change_vs_fixed_at_target": -0.265787,
+      "fixed_centroids_at_achieved": 103642.0,
+      "fixed_ivf_tune_at_achieved": 103642.0,
+      "change_vs_fixed_centroids_at_achieved": -0.258156,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.258156,
+      "boot_mean_work_vs_point": -1.02442e-05
+     },
+     "2": {
+      "recall": 0.95063,
+      "work": 79436.6,
+      "change_vs_fixed_at_target": -0.251337,
+      "fixed_centroids_at_achieved": 107124.0,
+      "fixed_ivf_tune_at_achieved": 107124.0,
+      "change_vs_fixed_centroids_at_achieved": -0.258465,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.258465,
+      "boot_mean_work_vs_point": -0.000195149
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.94974,
+      "work": 164589.0,
+      "change_vs_fixed_at_target": 0.577428,
+      "fixed_centroids_at_achieved": 103875.0,
+      "fixed_ivf_tune_at_achieved": 103875.0,
+      "change_vs_fixed_centroids_at_achieved": 0.584494,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.584494,
+      "boot_mean_work_vs_point": 0.000182543
+     },
+     "1": {
+      "recall": 0.94934,
+      "work": 163335.0,
+      "change_vs_fixed_at_target": 0.559744,
+      "fixed_centroids_at_achieved": 103593.0,
+      "fixed_ivf_tune_at_achieved": 103593.0,
+      "change_vs_fixed_centroids_at_achieved": 0.576704,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.576704,
+      "boot_mean_work_vs_point": 9.07954e-05
+     },
+     "2": {
+      "recall": 0.95064,
+      "work": 168582.0,
+      "change_vs_fixed_at_target": 0.58883,
+      "fixed_centroids_at_achieved": 107140.0,
+      "fixed_ivf_tune_at_achieved": 107140.0,
+      "change_vs_fixed_centroids_at_achieved": 0.573471,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.573471,
+      "boot_mean_work_vs_point": 0.000263585
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.94859,
+      "work": 99965.5,
+      "change_vs_fixed_at_target": -0.0419263,
+      "fixed_centroids_at_achieved": 101697.0,
+      "fixed_ivf_tune_at_achieved": 101697.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0170233,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0170233,
+      "boot_mean_work_vs_point": -0.000165226
+     },
+     "1": {
+      "recall": 0.94944,
+      "work": 102098.0,
+      "change_vs_fixed_at_target": -0.0250262,
+      "fixed_centroids_at_achieved": 103757.0,
+      "fixed_ivf_tune_at_achieved": 103757.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0159892,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0159892,
+      "boot_mean_work_vs_point": -0.000186122
+     },
+     "2": {
+      "recall": 0.94614,
+      "work": 99696.6,
+      "change_vs_fixed_at_target": -0.0603926,
+      "fixed_centroids_at_achieved": 98840.1,
+      "fixed_ivf_tune_at_achieved": 98840.1,
+      "change_vs_fixed_centroids_at_achieved": 0.00866585,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.00866585,
+      "boot_mean_work_vs_point": -0.000209576
+     }
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.98987,
+      "work": 246135.0,
+      "change_vs_fixed_at_target": -0.23632,
+      "fixed_centroids_at_achieved": 320366.0,
+      "fixed_ivf_tune_at_achieved": 320366.0,
+      "change_vs_fixed_centroids_at_achieved": -0.231708,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.231708,
+      "boot_mean_work_vs_point": -0.000123766
+     },
+     "1": {
+      "recall": 0.99021,
+      "work": 247908.0,
+      "change_vs_fixed_at_target": -0.223648,
+      "fixed_centroids_at_achieved": 322436.0,
+      "fixed_ivf_tune_at_achieved": 322436.0,
+      "change_vs_fixed_centroids_at_achieved": -0.23114,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.23114,
+      "boot_mean_work_vs_point": -0.000146615
+     },
+     "2": {
+      "recall": 0.99004,
+      "work": 246415.0,
+      "change_vs_fixed_at_target": -0.2222,
+      "fixed_centroids_at_achieved": 317310.0,
+      "fixed_ivf_tune_at_achieved": 317310.0,
+      "change_vs_fixed_centroids_at_achieved": -0.223425,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.223425,
+      "boot_mean_work_vs_point": -9.03252e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.98987,
+      "work": 246135.0,
+      "change_vs_fixed_at_target": -0.23632,
+      "fixed_centroids_at_achieved": 320366.0,
+      "fixed_ivf_tune_at_achieved": 320366.0,
+      "change_vs_fixed_centroids_at_achieved": -0.231708,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.231708,
+      "boot_mean_work_vs_point": -0.000123766
+     },
+     "1": {
+      "recall": 0.99021,
+      "work": 247908.0,
+      "change_vs_fixed_at_target": -0.223648,
+      "fixed_centroids_at_achieved": 322436.0,
+      "fixed_ivf_tune_at_achieved": 322436.0,
+      "change_vs_fixed_centroids_at_achieved": -0.23114,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.23114,
+      "boot_mean_work_vs_point": -0.000146615
+     },
+     "2": {
+      "recall": 0.99004,
+      "work": 246415.0,
+      "change_vs_fixed_at_target": -0.2222,
+      "fixed_centroids_at_achieved": 317310.0,
+      "fixed_ivf_tune_at_achieved": 317310.0,
+      "change_vs_fixed_centroids_at_achieved": -0.223425,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.223425,
+      "boot_mean_work_vs_point": -9.03252e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.98884,
+      "work": 578936.0,
+      "change_vs_fixed_at_target": 0.796261,
+      "fixed_centroids_at_achieved": 304451.0,
+      "fixed_ivf_tune_at_achieved": 304451.0,
+      "change_vs_fixed_centroids_at_achieved": 0.901573,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.901573,
+      "boot_mean_work_vs_point": 7.06214e-05
+     },
+     "1": {
+      "recall": 0.99016,
+      "work": 600070.0,
+      "change_vs_fixed_at_target": 0.879187,
+      "fixed_centroids_at_achieved": 321652.0,
+      "fixed_ivf_tune_at_achieved": 321652.0,
+      "change_vs_fixed_centroids_at_achieved": 0.865587,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.865587,
+      "boot_mean_work_vs_point": -1.86165e-06
+     },
+     "2": {
+      "recall": 0.9892,
+      "work": 584219.0,
+      "change_vs_fixed_at_target": 0.844064,
+      "fixed_centroids_at_achieved": 305940.0,
+      "fixed_ivf_tune_at_achieved": 305940.0,
+      "change_vs_fixed_centroids_at_achieved": 0.909584,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.909584,
+      "boot_mean_work_vs_point": 6.55624e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.98959,
+      "work": 306608.0,
+      "change_vs_fixed_at_target": -0.04869,
+      "fixed_centroids_at_achieved": 316538.0,
+      "fixed_ivf_tune_at_achieved": 316538.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0313696,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0313696,
+      "boot_mean_work_vs_point": -0.000123733
+     },
+     "1": {
+      "recall": 0.99001,
+      "work": 309529.0,
+      "change_vs_fixed_at_target": -0.0306755,
+      "fixed_centroids_at_achieved": 319485.0,
+      "fixed_ivf_tune_at_achieved": 319485.0,
+      "change_vs_fixed_centroids_at_achieved": -0.0311631,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.0311631,
+      "boot_mean_work_vs_point": -0.000129736
+     },
+     "2": {
+      "recall": 0.98918,
+      "work": 303948.0,
+      "change_vs_fixed_at_target": -0.0406006,
+      "fixed_centroids_at_achieved": 305652.0,
+      "fixed_ivf_tune_at_achieved": 305652.0,
+      "change_vs_fixed_centroids_at_achieved": -0.00557581,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.00557581,
+      "boot_mean_work_vs_point": -0.000119395
+     }
+    }
+   }
+  },
+  "nytimes-256-angular": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.89819,
+      "work": 23294.3,
+      "change_vs_fixed_at_target": -0.287597,
+      "fixed_centroids_at_achieved": 31851.8,
+      "fixed_ivf_tune_at_achieved": 31851.8,
+      "change_vs_fixed_centroids_at_achieved": -0.268665,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.268665,
+      "boot_mean_work_vs_point": 4.6181e-05
+     },
+     "1": {
+      "recall": 0.89661,
+      "work": 23327.0,
+      "change_vs_fixed_at_target": -0.299525,
+      "fixed_centroids_at_achieved": 31660.5,
+      "fixed_ivf_tune_at_achieved": 31660.5,
+      "change_vs_fixed_centroids_at_achieved": -0.263215,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.263215,
+      "boot_mean_work_vs_point": 7.7227e-06
+     },
+     "2": {
+      "recall": 0.89443,
+      "work": 22166.9,
+      "change_vs_fixed_at_target": -0.326003,
+      "fixed_centroids_at_achieved": 30151.2,
+      "fixed_ivf_tune_at_achieved": 30151.2,
+      "change_vs_fixed_centroids_at_achieved": -0.264809,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.264809,
+      "boot_mean_work_vs_point": -3.50545e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.89819,
+      "work": 23294.3,
+      "change_vs_fixed_at_target": -0.287597,
+      "fixed_centroids_at_achieved": 31851.8,
+      "fixed_ivf_tune_at_achieved": 31851.8,
+      "change_vs_fixed_centroids_at_achieved": -0.268665,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.268665,
+      "boot_mean_work_vs_point": 4.6181e-05
+     },
+     "1": {
+      "recall": 0.89661,
+      "work": 23327.0,
+      "change_vs_fixed_at_target": -0.299525,
+      "fixed_centroids_at_achieved": 31660.5,
+      "fixed_ivf_tune_at_achieved": 31660.5,
+      "change_vs_fixed_centroids_at_achieved": -0.263215,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.263215,
+      "boot_mean_work_vs_point": 7.7227e-06
+     },
+     "2": {
+      "recall": 0.89443,
+      "work": 22166.9,
+      "change_vs_fixed_at_target": -0.326003,
+      "fixed_centroids_at_achieved": 30151.2,
+      "fixed_ivf_tune_at_achieved": 30151.2,
+      "change_vs_fixed_centroids_at_achieved": -0.264809,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.264809,
+      "boot_mean_work_vs_point": -3.50545e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.89483,
+      "work": 86266.2,
+      "change_vs_fixed_at_target": 1.63825,
+      "fixed_centroids_at_achieved": 30311.8,
+      "fixed_ivf_tune_at_achieved": 30311.8,
+      "change_vs_fixed_centroids_at_achieved": 1.84596,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.84596,
+      "boot_mean_work_vs_point": 4.33954e-05
+     },
+     "1": {
+      "recall": 0.89368,
+      "work": 87353.0,
+      "change_vs_fixed_at_target": 1.62308,
+      "fixed_centroids_at_achieved": 30329.7,
+      "fixed_ivf_tune_at_achieved": 30329.7,
+      "change_vs_fixed_centroids_at_achieved": 1.88011,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.88011,
+      "boot_mean_work_vs_point": 6.25172e-05
+     },
+     "2": {
+      "recall": 0.89608,
+      "work": 85320.4,
+      "change_vs_fixed_at_target": 1.59421,
+      "fixed_centroids_at_achieved": 30796.4,
+      "fixed_ivf_tune_at_achieved": 30796.4,
+      "change_vs_fixed_centroids_at_achieved": 1.77047,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.77047,
+      "boot_mean_work_vs_point": 3.75349e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.90083,
+      "work": 21743.2,
+      "change_vs_fixed_at_target": -0.335035,
+      "fixed_centroids_at_achieved": 33077.7,
+      "fixed_ivf_tune_at_achieved": 33077.7,
+      "change_vs_fixed_centroids_at_achieved": -0.342664,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.342664,
+      "boot_mean_work_vs_point": 0.000189931
+     },
+     "1": {
+      "recall": 0.89619,
+      "work": 20805.7,
+      "change_vs_fixed_at_target": -0.375235,
+      "fixed_centroids_at_achieved": 31470.9,
+      "fixed_ivf_tune_at_achieved": 31470.9,
+      "change_vs_fixed_centroids_at_achieved": -0.33889,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.33889,
+      "boot_mean_work_vs_point": 0.000150653
+     },
+     "2": {
+      "recall": 0.89555,
+      "work": 20458.5,
+      "change_vs_fixed_at_target": -0.377947,
+      "fixed_centroids_at_achieved": 30569.5,
+      "fixed_ivf_tune_at_achieved": 30569.5,
+      "change_vs_fixed_centroids_at_achieved": -0.330756,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.330756,
+      "boot_mean_work_vs_point": 0.000163567
+     }
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.94826,
+      "work": 51341.2,
+      "change_vs_fixed_at_target": -0.280699,
+      "fixed_centroids_at_achieved": 69526.6,
+      "fixed_ivf_tune_at_achieved": 69526.6,
+      "change_vs_fixed_centroids_at_achieved": -0.26156,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.26156,
+      "boot_mean_work_vs_point": 1.76426e-05
+     },
+     "1": {
+      "recall": 0.94513,
+      "work": 50149.4,
+      "change_vs_fixed_at_target": -0.305566,
+      "fixed_centroids_at_achieved": 66548.2,
+      "fixed_ivf_tune_at_achieved": 66548.2,
+      "change_vs_fixed_centroids_at_achieved": -0.24642,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.24642,
+      "boot_mean_work_vs_point": -8.47379e-05
+     },
+     "2": {
+      "recall": 0.94883,
+      "work": 52337.8,
+      "change_vs_fixed_at_target": -0.272392,
+      "fixed_centroids_at_achieved": 70363.0,
+      "fixed_ivf_tune_at_achieved": 70363.0,
+      "change_vs_fixed_centroids_at_achieved": -0.256175,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.256175,
+      "boot_mean_work_vs_point": -1.28099e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.94826,
+      "work": 51341.2,
+      "change_vs_fixed_at_target": -0.280699,
+      "fixed_centroids_at_achieved": 69526.6,
+      "fixed_ivf_tune_at_achieved": 69526.6,
+      "change_vs_fixed_centroids_at_achieved": -0.26156,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.26156,
+      "boot_mean_work_vs_point": 1.76426e-05
+     },
+     "1": {
+      "recall": 0.94513,
+      "work": 50149.4,
+      "change_vs_fixed_at_target": -0.305566,
+      "fixed_centroids_at_achieved": 66548.2,
+      "fixed_ivf_tune_at_achieved": 66548.2,
+      "change_vs_fixed_centroids_at_achieved": -0.24642,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.24642,
+      "boot_mean_work_vs_point": -8.47379e-05
+     },
+     "2": {
+      "recall": 0.94883,
+      "work": 52337.8,
+      "change_vs_fixed_at_target": -0.272392,
+      "fixed_centroids_at_achieved": 70363.0,
+      "fixed_ivf_tune_at_achieved": 70363.0,
+      "change_vs_fixed_centroids_at_achieved": -0.256175,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.256175,
+      "boot_mean_work_vs_point": -1.28099e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.94791,
+      "work": 160006.0,
+      "change_vs_fixed_at_target": 1.24171,
+      "fixed_centroids_at_achieved": 69110.0,
+      "fixed_ivf_tune_at_achieved": 69110.0,
+      "change_vs_fixed_centroids_at_achieved": 1.31524,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.31524,
+      "boot_mean_work_vs_point": -1.42342e-05
+     },
+     "1": {
+      "recall": 0.94709,
+      "work": 161125.0,
+      "change_vs_fixed_at_target": 1.23115,
+      "fixed_centroids_at_achieved": 68557.4,
+      "fixed_ivf_tune_at_achieved": 68557.4,
+      "change_vs_fixed_centroids_at_achieved": 1.35022,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.35022,
+      "boot_mean_work_vs_point": 2.7028e-05
+     },
+     "2": {
+      "recall": 0.94855,
+      "work": 160486.0,
+      "change_vs_fixed_at_target": 1.2311,
+      "fixed_centroids_at_achieved": 70016.2,
+      "fixed_ivf_tune_at_achieved": 70016.2,
+      "change_vs_fixed_centroids_at_achieved": 1.29213,
+      "change_vs_fixed_ivf_tune_at_achieved": 1.29213,
+      "boot_mean_work_vs_point": -4.19364e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.94814,
+      "work": 46745.1,
+      "change_vs_fixed_at_target": -0.345092,
+      "fixed_centroids_at_achieved": 69350.9,
+      "fixed_ivf_tune_at_achieved": 69350.9,
+      "change_vs_fixed_centroids_at_achieved": -0.325963,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.325963,
+      "boot_mean_work_vs_point": 0.000218218
+     },
+     "1": {
+      "recall": 0.94739,
+      "work": 45729.8,
+      "change_vs_fixed_at_target": -0.366765,
+      "fixed_centroids_at_achieved": 68930.9,
+      "fixed_ivf_tune_at_achieved": 68930.9,
+      "change_vs_fixed_centroids_at_achieved": -0.336585,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.336585,
+      "boot_mean_work_vs_point": 0.000191734
+     },
+     "2": {
+      "recall": 0.94804,
+      "work": 45174.0,
+      "change_vs_fixed_at_target": -0.371984,
+      "fixed_centroids_at_achieved": 69463.4,
+      "fixed_ivf_tune_at_achieved": 69463.4,
+      "change_vs_fixed_centroids_at_achieved": -0.349671,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.349671,
+      "boot_mean_work_vs_point": 0.000166198
+     }
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "0": {
+      "recall": 0.99083,
+      "work": 129090.0,
+      "change_vs_fixed_at_target": -0.193956,
+      "fixed_centroids_at_achieved": 164327.0,
+      "fixed_ivf_tune_at_achieved": 164327.0,
+      "change_vs_fixed_centroids_at_achieved": -0.21443,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.21443,
+      "boot_mean_work_vs_point": 1.97141e-05
+     },
+     "1": {
+      "recall": 0.98924,
+      "work": 122476.0,
+      "change_vs_fixed_at_target": -0.228925,
+      "fixed_centroids_at_achieved": 155239.0,
+      "fixed_ivf_tune_at_achieved": 155239.0,
+      "change_vs_fixed_centroids_at_achieved": -0.211051,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.211051,
+      "boot_mean_work_vs_point": 9.27831e-07
+     },
+     "2": {
+      "recall": 0.98924,
+      "work": 123085.0,
+      "change_vs_fixed_at_target": -0.225108,
+      "fixed_centroids_at_achieved": 155073.0,
+      "fixed_ivf_tune_at_achieved": 155073.0,
+      "change_vs_fixed_centroids_at_achieved": -0.206278,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.206278,
+      "boot_mean_work_vs_point": -6.44712e-05
+     }
+    },
+    "patience_ivf_tune_tuned": {
+     "0": {
+      "recall": 0.99083,
+      "work": 129090.0,
+      "change_vs_fixed_at_target": -0.193956,
+      "fixed_centroids_at_achieved": 164327.0,
+      "fixed_ivf_tune_at_achieved": 164327.0,
+      "change_vs_fixed_centroids_at_achieved": -0.21443,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.21443,
+      "boot_mean_work_vs_point": 1.97141e-05
+     },
+     "1": {
+      "recall": 0.98924,
+      "work": 122476.0,
+      "change_vs_fixed_at_target": -0.228925,
+      "fixed_centroids_at_achieved": 155239.0,
+      "fixed_ivf_tune_at_achieved": 155239.0,
+      "change_vs_fixed_centroids_at_achieved": -0.211051,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.211051,
+      "boot_mean_work_vs_point": 9.27831e-07
+     },
+     "2": {
+      "recall": 0.98924,
+      "work": 123085.0,
+      "change_vs_fixed_at_target": -0.225108,
+      "fixed_centroids_at_achieved": 155073.0,
+      "fixed_ivf_tune_at_achieved": 155073.0,
+      "change_vs_fixed_centroids_at_achieved": -0.206278,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.206278,
+      "boot_mean_work_vs_point": -6.44712e-05
+     }
+    },
+    "gap_centroids_tuned": {
+     "0": {
+      "recall": 0.98967,
+      "work": 217410.0,
+      "change_vs_fixed_at_target": 0.357511,
+      "fixed_centroids_at_achieved": 158850.0,
+      "fixed_ivf_tune_at_achieved": 158850.0,
+      "change_vs_fixed_centroids_at_achieved": 0.36865,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.36865,
+      "boot_mean_work_vs_point": -4.59109e-06
+     },
+     "1": {
+      "recall": 0.99016,
+      "work": 217896.0,
+      "change_vs_fixed_at_target": 0.371811,
+      "fixed_centroids_at_achieved": 159710.0,
+      "fixed_ivf_tune_at_achieved": 159710.0,
+      "change_vs_fixed_centroids_at_achieved": 0.364322,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.364322,
+      "boot_mean_work_vs_point": 1.86258e-05
+     },
+     "2": {
+      "recall": 0.98958,
+      "work": 217318.0,
+      "change_vs_fixed_at_target": 0.368144,
+      "fixed_centroids_at_achieved": 156849.0,
+      "fixed_ivf_tune_at_achieved": 156849.0,
+      "change_vs_fixed_centroids_at_achieved": 0.385521,
+      "change_vs_fixed_ivf_tune_at_achieved": 0.385521,
+      "boot_mean_work_vs_point": -5.80934e-05
+     }
+    },
+    "relaxed_ball_tuned": {
+     "0": {
+      "recall": 0.98745,
+      "work": 108752.0,
+      "change_vs_fixed_at_target": -0.320951,
+      "fixed_centroids_at_achieved": 149451.0,
+      "fixed_ivf_tune_at_achieved": 149451.0,
+      "change_vs_fixed_centroids_at_achieved": -0.272321,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.272321,
+      "boot_mean_work_vs_point": 1.15535e-05
+     },
+     "1": {
+      "recall": 0.98943,
+      "work": 114033.0,
+      "change_vs_fixed_at_target": -0.282079,
+      "fixed_centroids_at_achieved": 155702.0,
+      "fixed_ivf_tune_at_achieved": 155702.0,
+      "change_vs_fixed_centroids_at_achieved": -0.267618,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.267618,
+      "boot_mean_work_vs_point": -8.68242e-06
+     },
+     "2": {
+      "recall": 0.99023,
+      "work": 116995.0,
+      "change_vs_fixed_at_target": -0.263447,
+      "fixed_centroids_at_achieved": 160055.0,
+      "fixed_ivf_tune_at_achieved": 160055.0,
+      "change_vs_fixed_centroids_at_achieved": -0.269034,
+      "change_vs_fixed_ivf_tune_at_achieved": -0.269034,
+      "boot_mean_work_vs_point": -2.50773e-05
+     }
+    }
+   }
+  }
+ },
+ "mean": {
+  "t2i-1M": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "recall": 0.905007,
+     "change_vs_fixed_at_target": -0.0733849,
+     "vs_fixed_centroids_at_achieved": -0.120713,
+     "vs_fixed_ivf_tune_at_achieved": -0.0217338,
+     "seeds_vs_c": [
+      -0.119796,
+      -0.124088,
+      -0.118256
+     ],
+     "seeds_vs_v": [
+      -0.0108776,
+      -0.035879,
+      -0.0184449
+     ],
+     "ci95_vs_c": [
+      -0.143648,
+      -0.0971718
+     ],
+     "ci95_vs_v": [
+      -0.049879,
+      0.00635184
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.904023,
+     "change_vs_fixed_at_target": -0.166494,
+     "vs_fixed_centroids_at_achieved": -0.200723,
+     "vs_fixed_ivf_tune_at_achieved": -0.110396,
+     "seeds_vs_c": [
+      -0.213892,
+      -0.189523,
+      -0.198752
+     ],
+     "seeds_vs_v": [
+      -0.116664,
+      -0.106727,
+      -0.107799
+     ],
+     "ci95_vs_c": [
+      -0.224173,
+      -0.175799
+     ],
+     "ci95_vs_v": [
+      -0.133617,
+      -0.0865768
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.898797,
+     "change_vs_fixed_at_target": -0.0809785,
+     "vs_fixed_centroids_at_achieved": -0.0691915,
+     "vs_fixed_ivf_tune_at_achieved": 0.0348668,
+     "seeds_vs_c": [
+      -0.0666251,
+      -0.0703295,
+      -0.0706201
+     ],
+     "seeds_vs_v": [
+      0.0499729,
+      0.0229643,
+      0.0316632
+     ],
+     "ci95_vs_c": [
+      -0.0959901,
+      -0.041963
+     ],
+     "ci95_vs_v": [
+      0.00441237,
+      0.0672043
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.902427,
+     "change_vs_fixed_at_target": 1.31026,
+     "vs_fixed_centroids_at_achieved": 1.25269,
+     "vs_fixed_ivf_tune_at_achieved": 1.50796,
+     "seeds_vs_c": [
+      1.22344,
+      1.27188,
+      1.26274
+     ],
+     "seeds_vs_v": [
+      1.4974,
+      1.50485,
+      1.52162
+     ],
+     "ci95_vs_c": [
+      1.16737,
+      1.34335
+     ],
+     "ci95_vs_v": [
+      1.41034,
+      1.60658
+     ]
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "recall": 0.95065,
+     "change_vs_fixed_at_target": -0.132431,
+     "vs_fixed_centroids_at_achieved": -0.142432,
+     "vs_fixed_ivf_tune_at_achieved": -0.0769068,
+     "seeds_vs_c": [
+      -0.138659,
+      -0.140301,
+      -0.148336
+     ],
+     "seeds_vs_v": [
+      -0.0692698,
+      -0.080025,
+      -0.0814256
+     ],
+     "ci95_vs_c": [
+      -0.168072,
+      -0.115664
+     ],
+     "ci95_vs_v": [
+      -0.106875,
+      -0.0483087
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.950127,
+     "change_vs_fixed_at_target": -0.19661,
+     "vs_fixed_centroids_at_achieved": -0.197856,
+     "vs_fixed_ivf_tune_at_achieved": -0.136269,
+     "seeds_vs_c": [
+      -0.202639,
+      -0.189514,
+      -0.201417
+     ],
+     "seeds_vs_v": [
+      -0.138815,
+      -0.13167,
+      -0.138322
+     ],
+     "ci95_vs_c": [
+      -0.22097,
+      -0.171513
+     ],
+     "ci95_vs_v": [
+      -0.164794,
+      -0.109286
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.950057,
+     "change_vs_fixed_at_target": 0.0160281,
+     "vs_fixed_centroids_at_achieved": 0.0163394,
+     "vs_fixed_ivf_tune_at_achieved": 0.0928859,
+     "seeds_vs_c": [
+      0.0231375,
+      0.0139869,
+      0.0118939
+     ],
+     "seeds_vs_v": [
+      0.101048,
+      0.0870398,
+      0.0905699
+     ],
+     "ci95_vs_c": [
+      -0.0173986,
+      0.0489844
+     ],
+     "ci95_vs_v": [
+      0.0546087,
+      0.132813
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.949657,
+     "change_vs_fixed_at_target": 1.14356,
+     "vs_fixed_centroids_at_achieved": 1.15883,
+     "vs_fixed_ivf_tune_at_achieved": 1.32164,
+     "seeds_vs_c": [
+      1.15906,
+      1.14229,
+      1.17513
+     ],
+     "seeds_vs_v": [
+      1.33215,
+      1.2913,
+      1.34146
+     ],
+     "ci95_vs_c": [
+      1.0823,
+      1.23788
+     ],
+     "ci95_vs_v": [
+      1.23144,
+      1.41557
+     ]
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "recall": 0.990287,
+     "change_vs_fixed_at_target": -0.158579,
+     "vs_fixed_centroids_at_achieved": -0.172576,
+     "vs_fixed_ivf_tune_at_achieved": -0.151301,
+     "seeds_vs_c": [
+      -0.168958,
+      -0.16709,
+      -0.18168
+     ],
+     "seeds_vs_v": [
+      -0.132221,
+      -0.153856,
+      -0.167826
+     ],
+     "ci95_vs_c": [
+      -0.206878,
+      -0.136746
+     ],
+     "ci95_vs_v": [
+      -0.185205,
+      -0.113185
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.990173,
+     "change_vs_fixed_at_target": -0.174256,
+     "vs_fixed_centroids_at_achieved": -0.187867,
+     "vs_fixed_ivf_tune_at_achieved": -0.164293,
+     "seeds_vs_c": [
+      -0.200283,
+      -0.164978,
+      -0.198339
+     ],
+     "seeds_vs_v": [
+      -0.172655,
+      -0.151921,
+      -0.168304
+     ],
+     "ci95_vs_c": [
+      -0.225454,
+      -0.150003
+     ],
+     "ci95_vs_v": [
+      -0.197642,
+      -0.130955
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.99045,
+     "change_vs_fixed_at_target": 0.775792,
+     "vs_fixed_centroids_at_achieved": 0.725931,
+     "vs_fixed_ivf_tune_at_achieved": 0.768704,
+     "seeds_vs_c": [
+      0.753295,
+      0.720536,
+      0.703962
+     ],
+     "seeds_vs_v": [
+      0.825506,
+      0.745724,
+      0.734882
+     ],
+     "ci95_vs_c": [
+      0.641775,
+      0.809079
+     ],
+     "ci95_vs_v": [
+      0.690875,
+      0.871001
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.989823,
+     "change_vs_fixed_at_target": 0.706787,
+     "vs_fixed_centroids_at_achieved": 0.722669,
+     "vs_fixed_ivf_tune_at_achieved": 0.768993,
+     "seeds_vs_c": [
+      0.741047,
+      0.698131,
+      0.728828
+     ],
+     "seeds_vs_v": [
+      0.821824,
+      0.72964,
+      0.755516
+     ],
+     "ci95_vs_c": [
+      0.651851,
+      0.794658
+     ],
+     "ci95_vs_v": [
+      0.690201,
+      0.858135
+     ]
+    }
+   }
+  },
+  "deep-1M": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "recall": 0.911213,
+     "change_vs_fixed_at_target": -0.0351557,
+     "vs_fixed_centroids_at_achieved": -0.12102,
+     "vs_fixed_ivf_tune_at_achieved": -0.0737524,
+     "seeds_vs_c": [
+      -0.118221,
+      -0.118209,
+      -0.126629
+     ],
+     "seeds_vs_v": [
+      -0.0703187,
+      -0.0681149,
+      -0.0828234
+     ],
+     "ci95_vs_c": [
+      -0.138913,
+      -0.102267
+     ],
+     "ci95_vs_v": [
+      -0.0933348,
+      -0.0539242
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.899797,
+     "change_vs_fixed_at_target": -0.15804,
+     "vs_fixed_centroids_at_achieved": -0.156708,
+     "vs_fixed_ivf_tune_at_achieved": -0.111836,
+     "seeds_vs_c": [
+      -0.159491,
+      -0.156115,
+      -0.154519
+     ],
+     "seeds_vs_v": [
+      -0.114155,
+      -0.104418,
+      -0.116936
+     ],
+     "ci95_vs_c": [
+      -0.172747,
+      -0.140103
+     ],
+     "ci95_vs_v": [
+      -0.129431,
+      -0.0930904
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.895157,
+     "change_vs_fixed_at_target": -0.0271217,
+     "vs_fixed_centroids_at_achieved": 0.00974381,
+     "vs_fixed_ivf_tune_at_achieved": 0.0631724,
+     "seeds_vs_c": [
+      0.00926021,
+      0.00658272,
+      0.0133885
+     ],
+     "seeds_vs_v": [
+      0.0624391,
+      0.0677425,
+      0.0593357
+     ],
+     "ci95_vs_c": [
+      -0.013008,
+      0.0348667
+     ],
+     "ci95_vs_v": [
+      0.0408374,
+      0.0877098
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.89773,
+     "change_vs_fixed_at_target": -0.00620278,
+     "vs_fixed_centroids_at_achieved": 0.0117933,
+     "vs_fixed_ivf_tune_at_achieved": 0.0656279,
+     "seeds_vs_c": [
+      0.00495288,
+      0.0171889,
+      0.0132379
+     ],
+     "seeds_vs_v": [
+      0.0594805,
+      0.0794652,
+      0.0579381
+     ],
+     "ci95_vs_c": [
+      -0.00538112,
+      0.0287023
+     ],
+     "ci95_vs_v": [
+      0.0460923,
+      0.0854445
+     ]
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "recall": 0.951353,
+     "change_vs_fixed_at_target": -0.149438,
+     "vs_fixed_centroids_at_achieved": -0.165678,
+     "vs_fixed_ivf_tune_at_achieved": -0.10943,
+     "seeds_vs_c": [
+      -0.162167,
+      -0.171198,
+      -0.163669
+     ],
+     "seeds_vs_v": [
+      -0.105727,
+      -0.116603,
+      -0.105961
+     ],
+     "ci95_vs_c": [
+      -0.184521,
+      -0.145522
+     ],
+     "ci95_vs_v": [
+      -0.129581,
+      -0.0873857
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.94798,
+     "change_vs_fixed_at_target": -0.228982,
+     "vs_fixed_centroids_at_achieved": -0.208111,
+     "vs_fixed_ivf_tune_at_achieved": -0.15339,
+     "seeds_vs_c": [
+      -0.205688,
+      -0.213463,
+      -0.205183
+     ],
+     "seeds_vs_v": [
+      -0.145849,
+      -0.160768,
+      -0.153554
+     ],
+     "ci95_vs_c": [
+      -0.225468,
+      -0.189097
+     ],
+     "ci95_vs_v": [
+      -0.173464,
+      -0.132751
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.945707,
+     "change_vs_fixed_at_target": -0.0633794,
+     "vs_fixed_centroids_at_achieved": -0.00796048,
+     "vs_fixed_ivf_tune_at_achieved": 0.0637392,
+     "seeds_vs_c": [
+      -0.00925732,
+      -0.00765131,
+      -0.00697281
+     ],
+     "seeds_vs_v": [
+      0.0653114,
+      0.0688494,
+      0.0570569
+     ],
+     "ci95_vs_c": [
+      -0.0316943,
+      0.0185797
+     ],
+     "ci95_vs_v": [
+      0.039435,
+      0.0920692
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.94838,
+     "change_vs_fixed_at_target": -0.0542002,
+     "vs_fixed_centroids_at_achieved": -0.033303,
+     "vs_fixed_ivf_tune_at_achieved": 0.0390332,
+     "seeds_vs_c": [
+      -0.0380831,
+      -0.0254875,
+      -0.0363383
+     ],
+     "seeds_vs_v": [
+      0.0340436,
+      0.0485102,
+      0.0345457
+     ],
+     "ci95_vs_c": [
+      -0.0519665,
+      -0.0128276
+     ],
+     "ci95_vs_v": [
+      0.0172882,
+      0.0602395
+     ]
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "recall": 0.988883,
+     "change_vs_fixed_at_target": -0.24174,
+     "vs_fixed_centroids_at_achieved": -0.201432,
+     "vs_fixed_ivf_tune_at_achieved": -0.142452,
+     "seeds_vs_c": [
+      -0.195054,
+      -0.206655,
+      -0.202586
+     ],
+     "seeds_vs_v": [
+      -0.135234,
+      -0.166871,
+      -0.125251
+     ],
+     "ci95_vs_c": [
+      -0.225019,
+      -0.173325
+     ],
+     "ci95_vs_v": [
+      -0.177603,
+      -0.11071
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.98979,
+     "change_vs_fixed_at_target": -0.264833,
+     "vs_fixed_centroids_at_achieved": -0.256533,
+     "vs_fixed_ivf_tune_at_achieved": -0.208096,
+     "seeds_vs_c": [
+      -0.259045,
+      -0.24406,
+      -0.266494
+     ],
+     "seeds_vs_v": [
+      -0.212291,
+      -0.204942,
+      -0.207056
+     ],
+     "ci95_vs_c": [
+      -0.284325,
+      -0.230497
+     ],
+     "ci95_vs_v": [
+      -0.232299,
+      -0.179013
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.988123,
+     "change_vs_fixed_at_target": -0.0495847,
+     "vs_fixed_centroids_at_achieved": 0.0388571,
+     "vs_fixed_ivf_tune_at_achieved": 0.109592,
+     "seeds_vs_c": [
+      0.0333828,
+      0.0420902,
+      0.0410982
+     ],
+     "seeds_vs_v": [
+      0.107747,
+      0.0837308,
+      0.1373
+     ],
+     "ci95_vs_c": [
+      0.00293738,
+      0.0725114
+     ],
+     "ci95_vs_v": [
+      0.0684735,
+      0.154017
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.989543,
+     "change_vs_fixed_at_target": -0.106356,
+     "vs_fixed_centroids_at_achieved": -0.0893494,
+     "vs_fixed_ivf_tune_at_achieved": -0.0213677,
+     "seeds_vs_c": [
+      -0.104191,
+      -0.091252,
+      -0.0726056
+     ],
+     "seeds_vs_v": [
+      -0.0386561,
+      -0.035331,
+      0.00988394
+     ],
+     "ci95_vs_c": [
+      -0.117342,
+      -0.0616136
+     ],
+     "ci95_vs_v": [
+      -0.055046,
+      0.0177844
+     ]
+    }
+   }
+  },
+  "turing-1M": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "recall": 0.899793,
+     "change_vs_fixed_at_target": -0.06892,
+     "vs_fixed_centroids_at_achieved": -0.0668546,
+     "vs_fixed_ivf_tune_at_achieved": 0.0581744,
+     "seeds_vs_c": [
+      -0.0693077,
+      -0.0664584,
+      -0.0647977
+     ],
+     "seeds_vs_v": [
+      0.0497253,
+      0.0675639,
+      0.0572338
+     ],
+     "ci95_vs_c": [
+      -0.0868467,
+      -0.0494125
+     ],
+     "ci95_vs_v": [
+      0.0358586,
+      0.0793762
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.90192,
+     "change_vs_fixed_at_target": -0.162528,
+     "vs_fixed_centroids_at_achieved": -0.178728,
+     "vs_fixed_ivf_tune_at_achieved": -0.0688033,
+     "seeds_vs_c": [
+      -0.175179,
+      -0.181223,
+      -0.179783
+     ],
+     "seeds_vs_v": [
+      -0.0718672,
+      -0.0636785,
+      -0.0708642
+     ],
+     "ci95_vs_c": [
+      -0.197321,
+      -0.163341
+     ],
+     "ci95_vs_v": [
+      -0.0885634,
+      -0.0517427
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.899183,
+     "change_vs_fixed_at_target": 0.34042,
+     "vs_fixed_centroids_at_achieved": 0.351811,
+     "vs_fixed_ivf_tune_at_achieved": 0.532976,
+     "seeds_vs_c": [
+      0.335232,
+      0.3774,
+      0.342803
+     ],
+     "seeds_vs_v": [
+      0.506454,
+      0.575012,
+      0.517464
+     ],
+     "ci95_vs_c": [
+      0.30899,
+      0.393475
+     ],
+     "ci95_vs_v": [
+      0.481229,
+      0.585542
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.89988,
+     "change_vs_fixed_at_target": 0.312732,
+     "vs_fixed_centroids_at_achieved": 0.314451,
+     "vs_fixed_ivf_tune_at_achieved": 0.49091,
+     "seeds_vs_c": [
+      0.316038,
+      0.31568,
+      0.311634
+     ],
+     "seeds_vs_v": [
+      0.484611,
+      0.504558,
+      0.483561
+     ],
+     "ci95_vs_c": [
+      0.283838,
+      0.343463
+     ],
+     "ci95_vs_v": [
+      0.455192,
+      0.52613
+     ]
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "recall": 0.94998,
+     "change_vs_fixed_at_target": -0.062007,
+     "vs_fixed_centroids_at_achieved": -0.060762,
+     "vs_fixed_ivf_tune_at_achieved": 0.0624221,
+     "seeds_vs_c": [
+      -0.0554462,
+      -0.0652119,
+      -0.061628
+     ],
+     "seeds_vs_v": [
+      0.0513,
+      0.0705234,
+      0.0654429
+     ],
+     "ci95_vs_c": [
+      -0.0799983,
+      -0.0425622
+     ],
+     "ci95_vs_v": [
+      0.0405903,
+      0.0820906
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.949983,
+     "change_vs_fixed_at_target": -0.179454,
+     "vs_fixed_centroids_at_achieved": -0.178384,
+     "vs_fixed_ivf_tune_at_achieved": -0.0703293,
+     "seeds_vs_c": [
+      -0.161827,
+      -0.190933,
+      -0.182391
+     ],
+     "seeds_vs_v": [
+      -0.0648271,
+      -0.0732797,
+      -0.0728811
+     ],
+     "ci95_vs_c": [
+      -0.198735,
+      -0.155758
+     ],
+     "ci95_vs_v": [
+      -0.0889696,
+      -0.0533834
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.94967,
+     "change_vs_fixed_at_target": 0.456815,
+     "vs_fixed_centroids_at_achieved": 0.465651,
+     "vs_fixed_ivf_tune_at_achieved": 0.65701,
+     "seeds_vs_c": [
+      0.459442,
+      0.486455,
+      0.451057
+     ],
+     "seeds_vs_v": [
+      0.623695,
+      0.699713,
+      0.647622
+     ],
+     "ci95_vs_c": [
+      0.423114,
+      0.506551
+     ],
+     "ci95_vs_v": [
+      0.60313,
+      0.711369
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.948973,
+     "change_vs_fixed_at_target": 0.353251,
+     "vs_fixed_centroids_at_achieved": 0.37649,
+     "vs_fixed_ivf_tune_at_achieved": 0.554252,
+     "seeds_vs_c": [
+      0.394141,
+      0.352728,
+      0.3826
+     ],
+     "seeds_vs_v": [
+      0.55106,
+      0.547581,
+      0.564114
+     ],
+     "ci95_vs_c": [
+      0.337679,
+      0.41506
+     ],
+     "ci95_vs_v": [
+      0.520454,
+      0.587808
+     ]
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "recall": 0.989837,
+     "change_vs_fixed_at_target": -0.0359756,
+     "vs_fixed_centroids_at_achieved": -0.0319341,
+     "vs_fixed_ivf_tune_at_achieved": 0.0581922,
+     "seeds_vs_c": [
+      -0.0271774,
+      -0.0353032,
+      -0.0333217
+     ],
+     "seeds_vs_v": [
+      0.0638995,
+      0.056888,
+      0.0537892
+     ],
+     "ci95_vs_c": [
+      -0.0482883,
+      -0.0110922
+     ],
+     "ci95_vs_v": [
+      0.0388917,
+      0.0776703
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.989947,
+     "change_vs_fixed_at_target": -0.140546,
+     "vs_fixed_centroids_at_achieved": -0.139397,
+     "vs_fixed_ivf_tune_at_achieved": -0.058634,
+     "seeds_vs_c": [
+      -0.135558,
+      -0.142762,
+      -0.139871
+     ],
+     "seeds_vs_v": [
+      -0.0568102,
+      -0.0576369,
+      -0.061455
+     ],
+     "ci95_vs_c": [
+      -0.153942,
+      -0.122003
+     ],
+     "ci95_vs_v": [
+      -0.0763702,
+      -0.040884
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.990467,
+     "change_vs_fixed_at_target": 0.352579,
+     "vs_fixed_centroids_at_achieved": 0.332328,
+     "vs_fixed_ivf_tune_at_achieved": 0.45386,
+     "seeds_vs_c": [
+      0.341206,
+      0.334588,
+      0.32119
+     ],
+     "seeds_vs_v": [
+      0.458393,
+      0.461084,
+      0.442104
+     ],
+     "ci95_vs_c": [
+      0.302995,
+      0.359812
+     ],
+     "ci95_vs_v": [
+      0.421986,
+      0.488669
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.989493,
+     "change_vs_fixed_at_target": 0.289406,
+     "vs_fixed_centroids_at_achieved": 0.31258,
+     "vs_fixed_ivf_tune_at_achieved": 0.433142,
+     "seeds_vs_c": [
+      0.324402,
+      0.2964,
+      0.316939
+     ],
+     "seeds_vs_v": [
+      0.439195,
+      0.42272,
+      0.43751
+     ],
+     "ci95_vs_c": [
+      0.282635,
+      0.34335
+     ],
+     "ci95_vs_v": [
+      0.403597,
+      0.463323
+     ]
+    }
+   }
+  },
+  "spacev-1M": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "recall": 0.899057,
+     "change_vs_fixed_at_target": -0.122355,
+     "vs_fixed_centroids_at_achieved": -0.112932,
+     "vs_fixed_ivf_tune_at_achieved": -0.112932,
+     "seeds_vs_c": [
+      -0.116932,
+      -0.10901,
+      -0.112855
+     ],
+     "seeds_vs_v": [
+      -0.116932,
+      -0.10901,
+      -0.112855
+     ],
+     "ci95_vs_c": [
+      -0.139071,
+      -0.085432
+     ],
+     "ci95_vs_v": [
+      -0.139071,
+      -0.085432
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.899057,
+     "change_vs_fixed_at_target": -0.122355,
+     "vs_fixed_centroids_at_achieved": -0.112932,
+     "vs_fixed_ivf_tune_at_achieved": -0.112932,
+     "seeds_vs_c": [
+      -0.116932,
+      -0.10901,
+      -0.112855
+     ],
+     "seeds_vs_v": [
+      -0.116932,
+      -0.10901,
+      -0.112855
+     ],
+     "ci95_vs_c": [
+      -0.139071,
+      -0.085432
+     ],
+     "ci95_vs_v": [
+      -0.139071,
+      -0.085432
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.897803,
+     "change_vs_fixed_at_target": -0.0363376,
+     "vs_fixed_centroids_at_achieved": -0.0131614,
+     "vs_fixed_ivf_tune_at_achieved": -0.0131614,
+     "seeds_vs_c": [
+      -0.0152314,
+      -0.0138952,
+      -0.0103574
+     ],
+     "seeds_vs_v": [
+      -0.0152314,
+      -0.0138952,
+      -0.0103574
+     ],
+     "ci95_vs_c": [
+      -0.0447717,
+      0.0193474
+     ],
+     "ci95_vs_v": [
+      -0.0447717,
+      0.0193474
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.89596,
+     "change_vs_fixed_at_target": 0.117943,
+     "vs_fixed_centroids_at_achieved": 0.171251,
+     "vs_fixed_ivf_tune_at_achieved": 0.171251,
+     "seeds_vs_c": [
+      0.172637,
+      0.158956,
+      0.182161
+     ],
+     "seeds_vs_v": [
+      0.172637,
+      0.158956,
+      0.182161
+     ],
+     "ci95_vs_c": [
+      0.138319,
+      0.204745
+     ],
+     "ci95_vs_v": [
+      0.138319,
+      0.204745
+     ]
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "recall": 0.948487,
+     "change_vs_fixed_at_target": -0.167767,
+     "vs_fixed_centroids_at_achieved": -0.143314,
+     "vs_fixed_ivf_tune_at_achieved": -0.143314,
+     "seeds_vs_c": [
+      -0.151235,
+      -0.138196,
+      -0.140512
+     ],
+     "seeds_vs_v": [
+      -0.151235,
+      -0.138196,
+      -0.140512
+     ],
+     "ci95_vs_c": [
+      -0.170605,
+      -0.112293
+     ],
+     "ci95_vs_v": [
+      -0.170605,
+      -0.112293
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.948487,
+     "change_vs_fixed_at_target": -0.167767,
+     "vs_fixed_centroids_at_achieved": -0.143314,
+     "vs_fixed_ivf_tune_at_achieved": -0.143314,
+     "seeds_vs_c": [
+      -0.151235,
+      -0.138196,
+      -0.140512
+     ],
+     "seeds_vs_v": [
+      -0.151235,
+      -0.138196,
+      -0.140512
+     ],
+     "ci95_vs_c": [
+      -0.170605,
+      -0.112293
+     ],
+     "ci95_vs_v": [
+      -0.170605,
+      -0.112293
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.948297,
+     "change_vs_fixed_at_target": 0.133095,
+     "vs_fixed_centroids_at_achieved": 0.17165,
+     "vs_fixed_ivf_tune_at_achieved": 0.17165,
+     "seeds_vs_c": [
+      0.163633,
+      0.170393,
+      0.180923
+     ],
+     "seeds_vs_v": [
+      0.163633,
+      0.170393,
+      0.180923
+     ],
+     "ci95_vs_c": [
+      0.129233,
+      0.21695
+     ],
+     "ci95_vs_v": [
+      0.129233,
+      0.21695
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.945463,
+     "change_vs_fixed_at_target": 0.108452,
+     "vs_fixed_centroids_at_achieved": 0.211454,
+     "vs_fixed_ivf_tune_at_achieved": 0.211454,
+     "seeds_vs_c": [
+      0.193006,
+      0.195322,
+      0.246035
+     ],
+     "seeds_vs_v": [
+      0.193006,
+      0.195322,
+      0.246035
+     ],
+     "ci95_vs_c": [
+      0.166394,
+      0.262675
+     ],
+     "ci95_vs_v": [
+      0.166394,
+      0.262675
+     ]
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "recall": 0.98928,
+     "change_vs_fixed_at_target": -0.218569,
+     "vs_fixed_centroids_at_achieved": -0.185754,
+     "vs_fixed_ivf_tune_at_achieved": -0.185754,
+     "seeds_vs_c": [
+      -0.189811,
+      -0.176266,
+      -0.191186
+     ],
+     "seeds_vs_v": [
+      -0.189811,
+      -0.176266,
+      -0.191186
+     ],
+     "ci95_vs_c": [
+      -0.215062,
+      -0.156436
+     ],
+     "ci95_vs_v": [
+      -0.215062,
+      -0.156436
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.98928,
+     "change_vs_fixed_at_target": -0.218569,
+     "vs_fixed_centroids_at_achieved": -0.185754,
+     "vs_fixed_ivf_tune_at_achieved": -0.185754,
+     "seeds_vs_c": [
+      -0.189811,
+      -0.176266,
+      -0.191186
+     ],
+     "seeds_vs_v": [
+      -0.189811,
+      -0.176266,
+      -0.191186
+     ],
+     "ci95_vs_c": [
+      -0.215062,
+      -0.156436
+     ],
+     "ci95_vs_v": [
+      -0.215062,
+      -0.156436
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.989743,
+     "change_vs_fixed_at_target": 0.667462,
+     "vs_fixed_centroids_at_achieved": 0.691687,
+     "vs_fixed_ivf_tune_at_achieved": 0.691687,
+     "seeds_vs_c": [
+      0.681998,
+      0.708433,
+      0.684629
+     ],
+     "seeds_vs_v": [
+      0.681998,
+      0.708433,
+      0.684629
+     ],
+     "ci95_vs_c": [
+      0.624162,
+      0.759725
+     ],
+     "ci95_vs_v": [
+      0.624162,
+      0.759725
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.98786,
+     "change_vs_fixed_at_target": 0.0397264,
+     "vs_fixed_centroids_at_achieved": 0.157798,
+     "vs_fixed_ivf_tune_at_achieved": 0.157798,
+     "seeds_vs_c": [
+      0.163029,
+      0.178316,
+      0.132049
+     ],
+     "seeds_vs_v": [
+      0.163029,
+      0.178316,
+      0.132049
+     ],
+     "ci95_vs_c": [
+      0.117384,
+      0.204046
+     ],
+     "ci95_vs_v": [
+      0.117384,
+      0.204046
+     ]
+    }
+   }
+  },
+  "sift-128-euclidean": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "recall": 0.914087,
+     "change_vs_fixed_at_target": 0.0131279,
+     "vs_fixed_centroids_at_achieved": -0.0877343,
+     "vs_fixed_ivf_tune_at_achieved": -0.0877343,
+     "seeds_vs_c": [
+      -0.089248,
+      -0.087018,
+      -0.0869369
+     ],
+     "seeds_vs_v": [
+      -0.089248,
+      -0.087018,
+      -0.0869369
+     ],
+     "ci95_vs_c": [
+      -0.100717,
+      -0.0740803
+     ],
+     "ci95_vs_v": [
+      -0.100717,
+      -0.0740803
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.914087,
+     "change_vs_fixed_at_target": 0.0131279,
+     "vs_fixed_centroids_at_achieved": -0.0877343,
+     "vs_fixed_ivf_tune_at_achieved": -0.0877343,
+     "seeds_vs_c": [
+      -0.089248,
+      -0.087018,
+      -0.0869369
+     ],
+     "seeds_vs_v": [
+      -0.089248,
+      -0.087018,
+      -0.0869369
+     ],
+     "ci95_vs_c": [
+      -0.100717,
+      -0.0740803
+     ],
+     "ci95_vs_v": [
+      -0.100717,
+      -0.0740803
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.89083,
+     "change_vs_fixed_at_target": -0.0768972,
+     "vs_fixed_centroids_at_achieved": -0.0173016,
+     "vs_fixed_ivf_tune_at_achieved": -0.0173016,
+     "seeds_vs_c": [
+      -0.0180489,
+      -0.0126192,
+      -0.0212365
+     ],
+     "seeds_vs_v": [
+      -0.0180489,
+      -0.0126192,
+      -0.0212365
+     ],
+     "ci95_vs_c": [
+      -0.0345104,
+      0.00111898
+     ],
+     "ci95_vs_v": [
+      -0.0345104,
+      0.00111898
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.90367,
+     "change_vs_fixed_at_target": 0.224539,
+     "vs_fixed_centroids_at_achieved": 0.192302,
+     "vs_fixed_ivf_tune_at_achieved": 0.192302,
+     "seeds_vs_c": [
+      0.185103,
+      0.205475,
+      0.186327
+     ],
+     "seeds_vs_v": [
+      0.185103,
+      0.205475,
+      0.186327
+     ],
+     "ci95_vs_c": [
+      0.170016,
+      0.215022
+     ],
+     "ci95_vs_v": [
+      0.170016,
+      0.215022
+     ]
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "recall": 0.94874,
+     "change_vs_fixed_at_target": -0.125914,
+     "vs_fixed_centroids_at_achieved": -0.112918,
+     "vs_fixed_ivf_tune_at_achieved": -0.112918,
+     "seeds_vs_c": [
+      -0.120614,
+      -0.115177,
+      -0.102964
+     ],
+     "seeds_vs_v": [
+      -0.120614,
+      -0.115177,
+      -0.102964
+     ],
+     "ci95_vs_c": [
+      -0.130499,
+      -0.0952889
+     ],
+     "ci95_vs_v": [
+      -0.130499,
+      -0.0952889
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.94874,
+     "change_vs_fixed_at_target": -0.125914,
+     "vs_fixed_centroids_at_achieved": -0.112918,
+     "vs_fixed_ivf_tune_at_achieved": -0.112918,
+     "seeds_vs_c": [
+      -0.120614,
+      -0.115177,
+      -0.102964
+     ],
+     "seeds_vs_v": [
+      -0.120614,
+      -0.115177,
+      -0.102964
+     ],
+     "ci95_vs_c": [
+      -0.130499,
+      -0.0952889
+     ],
+     "ci95_vs_v": [
+      -0.130499,
+      -0.0952889
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.946753,
+     "change_vs_fixed_at_target": -0.0489579,
+     "vs_fixed_centroids_at_achieved": -0.0118314,
+     "vs_fixed_ivf_tune_at_achieved": -0.0118314,
+     "seeds_vs_c": [
+      -0.0111365,
+      -0.0156151,
+      -0.0087427
+     ],
+     "seeds_vs_v": [
+      -0.0111365,
+      -0.0156151,
+      -0.0087427
+     ],
+     "ci95_vs_c": [
+      -0.0317938,
+      0.00697509
+     ],
+     "ci95_vs_v": [
+      -0.0317938,
+      0.00697509
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.954417,
+     "change_vs_fixed_at_target": 0.25451,
+     "vs_fixed_centroids_at_achieved": 0.188919,
+     "vs_fixed_ivf_tune_at_achieved": 0.188919,
+     "seeds_vs_c": [
+      0.176893,
+      0.195125,
+      0.19474
+     ],
+     "seeds_vs_v": [
+      0.176893,
+      0.195125,
+      0.19474
+     ],
+     "ci95_vs_c": [
+      0.166824,
+      0.211381
+     ],
+     "ci95_vs_v": [
+      0.166824,
+      0.211381
+     ]
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "recall": 0.98963,
+     "change_vs_fixed_at_target": -0.158429,
+     "vs_fixed_centroids_at_achieved": -0.147776,
+     "vs_fixed_ivf_tune_at_achieved": -0.147776,
+     "seeds_vs_c": [
+      -0.148616,
+      -0.142798,
+      -0.151914
+     ],
+     "seeds_vs_v": [
+      -0.148616,
+      -0.142798,
+      -0.151914
+     ],
+     "ci95_vs_c": [
+      -0.168076,
+      -0.127707
+     ],
+     "ci95_vs_v": [
+      -0.168076,
+      -0.127707
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.98963,
+     "change_vs_fixed_at_target": -0.158429,
+     "vs_fixed_centroids_at_achieved": -0.147776,
+     "vs_fixed_ivf_tune_at_achieved": -0.147776,
+     "seeds_vs_c": [
+      -0.148616,
+      -0.142798,
+      -0.151914
+     ],
+     "seeds_vs_v": [
+      -0.148616,
+      -0.142798,
+      -0.151914
+     ],
+     "ci95_vs_c": [
+      -0.168076,
+      -0.127707
+     ],
+     "ci95_vs_v": [
+      -0.168076,
+      -0.127707
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.98884,
+     "change_vs_fixed_at_target": -0.027926,
+     "vs_fixed_centroids_at_achieved": 0.0114183,
+     "vs_fixed_ivf_tune_at_achieved": 0.0114183,
+     "seeds_vs_c": [
+      0.00444408,
+      0.014619,
+      0.0151917
+     ],
+     "seeds_vs_v": [
+      0.00444408,
+      0.014619,
+      0.0151917
+     ],
+     "ci95_vs_c": [
+      -0.0132794,
+      0.0378303
+     ],
+     "ci95_vs_v": [
+      -0.0132794,
+      0.0378303
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.99131,
+     "change_vs_fixed_at_target": 0.222346,
+     "vs_fixed_centroids_at_achieved": 0.154172,
+     "vs_fixed_ivf_tune_at_achieved": 0.154172,
+     "seeds_vs_c": [
+      0.150884,
+      0.142526,
+      0.169107
+     ],
+     "seeds_vs_v": [
+      0.150884,
+      0.142526,
+      0.169107
+     ],
+     "ci95_vs_c": [
+      0.122119,
+      0.184072
+     ],
+     "ci95_vs_v": [
+      0.122119,
+      0.184072
+     ]
+    }
+   }
+  },
+  "glove-100-angular": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "recall": 0.902387,
+     "change_vs_fixed_at_target": -0.202275,
+     "vs_fixed_centroids_at_achieved": -0.226951,
+     "vs_fixed_ivf_tune_at_achieved": -0.226951,
+     "seeds_vs_c": [
+      -0.223261,
+      -0.229784,
+      -0.227808
+     ],
+     "seeds_vs_v": [
+      -0.223261,
+      -0.229784,
+      -0.227808
+     ],
+     "ci95_vs_c": [
+      -0.251553,
+      -0.199265
+     ],
+     "ci95_vs_v": [
+      -0.251553,
+      -0.199265
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.902387,
+     "change_vs_fixed_at_target": -0.202275,
+     "vs_fixed_centroids_at_achieved": -0.226951,
+     "vs_fixed_ivf_tune_at_achieved": -0.226951,
+     "seeds_vs_c": [
+      -0.223261,
+      -0.229784,
+      -0.227808
+     ],
+     "seeds_vs_v": [
+      -0.223261,
+      -0.229784,
+      -0.227808
+     ],
+     "ci95_vs_c": [
+      -0.251553,
+      -0.199265
+     ],
+     "ci95_vs_v": [
+      -0.251553,
+      -0.199265
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.896547,
+     "change_vs_fixed_at_target": 0.012193,
+     "vs_fixed_centroids_at_achieved": 0.055906,
+     "vs_fixed_ivf_tune_at_achieved": 0.055906,
+     "seeds_vs_c": [
+      0.0506053,
+      0.0552366,
+      0.0618762
+     ],
+     "seeds_vs_v": [
+      0.0506053,
+      0.0552366,
+      0.0618762
+     ],
+     "ci95_vs_c": [
+      0.0173882,
+      0.102566
+     ],
+     "ci95_vs_v": [
+      0.0173882,
+      0.102566
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.897873,
+     "change_vs_fixed_at_target": 0.0167235,
+     "vs_fixed_centroids_at_achieved": 0.0440053,
+     "vs_fixed_ivf_tune_at_achieved": 0.0440053,
+     "seeds_vs_c": [
+      0.0336622,
+      0.0562638,
+      0.0420898
+     ],
+     "seeds_vs_v": [
+      0.0336622,
+      0.0562638,
+      0.0420898
+     ],
+     "ci95_vs_c": [
+      0.00996284,
+      0.0808122
+     ],
+     "ci95_vs_v": [
+      0.00996284,
+      0.0808122
+     ]
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "recall": 0.94983,
+     "change_vs_fixed_at_target": -0.257397,
+     "vs_fixed_centroids_at_achieved": -0.255058,
+     "vs_fixed_ivf_tune_at_achieved": -0.255058,
+     "seeds_vs_c": [
+      -0.248553,
+      -0.258156,
+      -0.258465
+     ],
+     "seeds_vs_v": [
+      -0.248553,
+      -0.258156,
+      -0.258465
+     ],
+     "ci95_vs_c": [
+      -0.275966,
+      -0.230553
+     ],
+     "ci95_vs_v": [
+      -0.275966,
+      -0.230553
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.94983,
+     "change_vs_fixed_at_target": -0.257397,
+     "vs_fixed_centroids_at_achieved": -0.255058,
+     "vs_fixed_ivf_tune_at_achieved": -0.255058,
+     "seeds_vs_c": [
+      -0.248553,
+      -0.258156,
+      -0.258465
+     ],
+     "seeds_vs_v": [
+      -0.248553,
+      -0.258156,
+      -0.258465
+     ],
+     "ci95_vs_c": [
+      -0.275966,
+      -0.230553
+     ],
+     "ci95_vs_v": [
+      -0.275966,
+      -0.230553
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.949907,
+     "change_vs_fixed_at_target": 0.575334,
+     "vs_fixed_centroids_at_achieved": 0.578223,
+     "vs_fixed_ivf_tune_at_achieved": 0.578223,
+     "seeds_vs_c": [
+      0.584494,
+      0.576704,
+      0.573471
+     ],
+     "seeds_vs_v": [
+      0.584494,
+      0.576704,
+      0.573471
+     ],
+     "ci95_vs_c": [
+      0.518828,
+      0.646717
+     ],
+     "ci95_vs_v": [
+      0.518828,
+      0.646717
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.948057,
+     "change_vs_fixed_at_target": -0.0424484,
+     "vs_fixed_centroids_at_achieved": -0.00811557,
+     "vs_fixed_ivf_tune_at_achieved": -0.00811557,
+     "seeds_vs_c": [
+      -0.0170233,
+      -0.0159892,
+      0.00866585
+     ],
+     "seeds_vs_v": [
+      -0.0170233,
+      -0.0159892,
+      0.00866585
+     ],
+     "ci95_vs_c": [
+      -0.0399119,
+      0.0262232
+     ],
+     "ci95_vs_v": [
+      -0.0399119,
+      0.0262232
+     ]
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "recall": 0.99004,
+     "change_vs_fixed_at_target": -0.227389,
+     "vs_fixed_centroids_at_achieved": -0.228758,
+     "vs_fixed_ivf_tune_at_achieved": -0.228758,
+     "seeds_vs_c": [
+      -0.231708,
+      -0.23114,
+      -0.223425
+     ],
+     "seeds_vs_v": [
+      -0.231708,
+      -0.23114,
+      -0.223425
+     ],
+     "ci95_vs_c": [
+      -0.248577,
+      -0.20754
+     ],
+     "ci95_vs_v": [
+      -0.248577,
+      -0.20754
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.99004,
+     "change_vs_fixed_at_target": -0.227389,
+     "vs_fixed_centroids_at_achieved": -0.228758,
+     "vs_fixed_ivf_tune_at_achieved": -0.228758,
+     "seeds_vs_c": [
+      -0.231708,
+      -0.23114,
+      -0.223425
+     ],
+     "seeds_vs_v": [
+      -0.231708,
+      -0.23114,
+      -0.223425
+     ],
+     "ci95_vs_c": [
+      -0.248577,
+      -0.20754
+     ],
+     "ci95_vs_v": [
+      -0.248577,
+      -0.20754
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.9894,
+     "change_vs_fixed_at_target": 0.839837,
+     "vs_fixed_centroids_at_achieved": 0.892248,
+     "vs_fixed_ivf_tune_at_achieved": 0.892248,
+     "seeds_vs_c": [
+      0.901573,
+      0.865587,
+      0.909584
+     ],
+     "seeds_vs_v": [
+      0.901573,
+      0.865587,
+      0.909584
+     ],
+     "ci95_vs_c": [
+      0.828783,
+      0.961627
+     ],
+     "ci95_vs_v": [
+      0.828783,
+      0.961627
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.989593,
+     "change_vs_fixed_at_target": -0.0399887,
+     "vs_fixed_centroids_at_achieved": -0.0227028,
+     "vs_fixed_ivf_tune_at_achieved": -0.0227028,
+     "seeds_vs_c": [
+      -0.0313696,
+      -0.0311631,
+      -0.00557581
+     ],
+     "seeds_vs_v": [
+      -0.0313696,
+      -0.0311631,
+      -0.00557581
+     ],
+     "ci95_vs_c": [
+      -0.0515983,
+      0.00913656
+     ],
+     "ci95_vs_v": [
+      -0.0515983,
+      0.00913656
+     ]
+    }
+   }
+  },
+  "nytimes-256-angular": {
+   "0.90": {
+    "patience_centroids_tuned": {
+     "recall": 0.89641,
+     "change_vs_fixed_at_target": -0.304375,
+     "vs_fixed_centroids_at_achieved": -0.265563,
+     "vs_fixed_ivf_tune_at_achieved": -0.265563,
+     "seeds_vs_c": [
+      -0.268665,
+      -0.263215,
+      -0.264809
+     ],
+     "seeds_vs_v": [
+      -0.268665,
+      -0.263215,
+      -0.264809
+     ],
+     "ci95_vs_c": [
+      -0.294059,
+      -0.234749
+     ],
+     "ci95_vs_v": [
+      -0.294059,
+      -0.234749
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.89641,
+     "change_vs_fixed_at_target": -0.304375,
+     "vs_fixed_centroids_at_achieved": -0.265563,
+     "vs_fixed_ivf_tune_at_achieved": -0.265563,
+     "seeds_vs_c": [
+      -0.268665,
+      -0.263215,
+      -0.264809
+     ],
+     "seeds_vs_v": [
+      -0.268665,
+      -0.263215,
+      -0.264809
+     ],
+     "ci95_vs_c": [
+      -0.294059,
+      -0.234749
+     ],
+     "ci95_vs_v": [
+      -0.294059,
+      -0.234749
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.894863,
+     "change_vs_fixed_at_target": 1.61851,
+     "vs_fixed_centroids_at_achieved": 1.83218,
+     "vs_fixed_ivf_tune_at_achieved": 1.83218,
+     "seeds_vs_c": [
+      1.84596,
+      1.88011,
+      1.77047
+     ],
+     "seeds_vs_v": [
+      1.84596,
+      1.88011,
+      1.77047
+     ],
+     "ci95_vs_c": [
+      1.669,
+      1.99922
+     ],
+     "ci95_vs_v": [
+      1.669,
+      1.99922
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.897523,
+     "change_vs_fixed_at_target": -0.362739,
+     "vs_fixed_centroids_at_achieved": -0.337437,
+     "vs_fixed_ivf_tune_at_achieved": -0.337437,
+     "seeds_vs_c": [
+      -0.342664,
+      -0.33889,
+      -0.330756
+     ],
+     "seeds_vs_v": [
+      -0.342664,
+      -0.33889,
+      -0.330756
+     ],
+     "ci95_vs_c": [
+      -0.360225,
+      -0.313898
+     ],
+     "ci95_vs_v": [
+      -0.360225,
+      -0.313898
+     ]
+    }
+   },
+   "0.95": {
+    "patience_centroids_tuned": {
+     "recall": 0.947407,
+     "change_vs_fixed_at_target": -0.286219,
+     "vs_fixed_centroids_at_achieved": -0.254718,
+     "vs_fixed_ivf_tune_at_achieved": -0.254718,
+     "seeds_vs_c": [
+      -0.26156,
+      -0.24642,
+      -0.256175
+     ],
+     "seeds_vs_v": [
+      -0.26156,
+      -0.24642,
+      -0.256175
+     ],
+     "ci95_vs_c": [
+      -0.276274,
+      -0.23248
+     ],
+     "ci95_vs_v": [
+      -0.276274,
+      -0.23248
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.947407,
+     "change_vs_fixed_at_target": -0.286219,
+     "vs_fixed_centroids_at_achieved": -0.254718,
+     "vs_fixed_ivf_tune_at_achieved": -0.254718,
+     "seeds_vs_c": [
+      -0.26156,
+      -0.24642,
+      -0.256175
+     ],
+     "seeds_vs_v": [
+      -0.26156,
+      -0.24642,
+      -0.256175
+     ],
+     "ci95_vs_c": [
+      -0.276274,
+      -0.23248
+     ],
+     "ci95_vs_v": [
+      -0.276274,
+      -0.23248
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.94785,
+     "change_vs_fixed_at_target": 1.23465,
+     "vs_fixed_centroids_at_achieved": 1.31919,
+     "vs_fixed_ivf_tune_at_achieved": 1.31919,
+     "seeds_vs_c": [
+      1.31524,
+      1.35022,
+      1.29213
+     ],
+     "seeds_vs_v": [
+      1.31524,
+      1.35022,
+      1.29213
+     ],
+     "ci95_vs_c": [
+      1.2252,
+      1.41108
+     ],
+     "ci95_vs_v": [
+      1.2252,
+      1.41108
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.947857,
+     "change_vs_fixed_at_target": -0.36128,
+     "vs_fixed_centroids_at_achieved": -0.337406,
+     "vs_fixed_ivf_tune_at_achieved": -0.337406,
+     "seeds_vs_c": [
+      -0.325963,
+      -0.336585,
+      -0.349671
+     ],
+     "seeds_vs_v": [
+      -0.325963,
+      -0.336585,
+      -0.349671
+     ],
+     "ci95_vs_c": [
+      -0.35842,
+      -0.315536
+     ],
+     "ci95_vs_v": [
+      -0.35842,
+      -0.315536
+     ]
+    }
+   },
+   "0.99": {
+    "patience_centroids_tuned": {
+     "recall": 0.98977,
+     "change_vs_fixed_at_target": -0.215996,
+     "vs_fixed_centroids_at_achieved": -0.210586,
+     "vs_fixed_ivf_tune_at_achieved": -0.210586,
+     "seeds_vs_c": [
+      -0.21443,
+      -0.211051,
+      -0.206278
+     ],
+     "seeds_vs_v": [
+      -0.21443,
+      -0.211051,
+      -0.206278
+     ],
+     "ci95_vs_c": [
+      -0.225709,
+      -0.196094
+     ],
+     "ci95_vs_v": [
+      -0.225709,
+      -0.196094
+     ]
+    },
+    "patience_ivf_tune_tuned": {
+     "recall": 0.98977,
+     "change_vs_fixed_at_target": -0.215996,
+     "vs_fixed_centroids_at_achieved": -0.210586,
+     "vs_fixed_ivf_tune_at_achieved": -0.210586,
+     "seeds_vs_c": [
+      -0.21443,
+      -0.211051,
+      -0.206278
+     ],
+     "seeds_vs_v": [
+      -0.21443,
+      -0.211051,
+      -0.206278
+     ],
+     "ci95_vs_c": [
+      -0.225709,
+      -0.196094
+     ],
+     "ci95_vs_v": [
+      -0.225709,
+      -0.196094
+     ]
+    },
+    "gap_centroids_tuned": {
+     "recall": 0.989803,
+     "change_vs_fixed_at_target": 0.365822,
+     "vs_fixed_centroids_at_achieved": 0.372831,
+     "vs_fixed_ivf_tune_at_achieved": 0.372831,
+     "seeds_vs_c": [
+      0.36865,
+      0.364322,
+      0.385521
+     ],
+     "seeds_vs_v": [
+      0.36865,
+      0.364322,
+      0.385521
+     ],
+     "ci95_vs_c": [
+      0.343318,
+      0.40747
+     ],
+     "ci95_vs_v": [
+      0.343318,
+      0.40747
+     ]
+    },
+    "relaxed_ball_tuned": {
+     "recall": 0.989037,
+     "change_vs_fixed_at_target": -0.288826,
+     "vs_fixed_centroids_at_achieved": -0.269658,
+     "vs_fixed_ivf_tune_at_achieved": -0.269658,
+     "seeds_vs_c": [
+      -0.272321,
+      -0.267618,
+      -0.269034
+     ],
+     "seeds_vs_v": [
+      -0.272321,
+      -0.267618,
+      -0.269034
+     ],
+     "ci95_vs_c": [
+      -0.286187,
+      -0.253381
+     ],
+     "ci95_vs_v": [
+      -0.286187,
+      -0.253381
+     ]
+    }
+   }
+  }
+ },
+ "summary": {
+  "patience_centroids_tuned": {
+   "vs_fixed_centroids_at_achieved_range": [
+    -0.265563,
+    -0.0319341
+   ],
+   "vs_fixed_at_target_range_old": [
+    -0.304375,
+    0.0131279
+   ]
+  },
+  "patience_ivf_tune_tuned": {
+   "vs_fixed_centroids_at_achieved_range": [
+    -0.265563,
+    -0.0877343
+   ],
+   "vs_fixed_at_target_range_old": [
+    -0.304375,
+    0.0131279
+   ]
+  },
+  "gap_centroids_tuned": {
+   "vs_fixed_centroids_at_achieved_range": [
+    -0.0691915,
+    1.83218
+   ],
+   "vs_fixed_at_target_range_old": [
+    -0.0809785,
+    1.61851
+   ]
+  },
+  "relaxed_ball_tuned": {
+   "vs_fixed_centroids_at_achieved_range": [
+    -0.337437,
+    1.25269
+   ],
+   "vs_fixed_at_target_range_old": [
+    -0.362739,
+    1.31026
+   ]
+  },
+  "patience_cells_worse_than_fixed_at_achieved": []
+ },
+ "bootstrap_identity_check_max_abs": 0.0,
+ "provenance": {
+  "git_commit": "7b6d369b05f2a7a7660305da1405a7b2267ec473",
+  "git_dirty": true,
+  "argv": [
+   "benchmarks/reanalyse.py",
+   "deployable"
+  ],
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "faiss": null,
+   "ivf_tune": null,
+   "sklearn": null
+  },
+  "cpu": "AMD Ryzen 5 7600X 6-Core Processor",
+  "logical_cpus": 12,
+  "kernel": "7.4.0-cachyos",
+  "governor_all_policies": [
+   "performance"
+  ],
+  "boost": "1",
+  "smt": "1",
+  "affinity": "all",
+  "omp_threads": "12",
+  "loadavg_before": [
+   3.00537,
+   1.17627,
+   0.72168
+  ],
+  "loadavg_after": [
+   3.88623,
+   1.38965,
+   0.793457
+  ],
+  "wall_seconds": 6.65,
+  "peak_rss_gb_self": 0.40588,
+  "peak_rss_gb_children": 0.0388412,
+  "peak_vram_mb": null,
+  "date": "2026-12-25T18:08:48-0800",
+  "inputs": "stopping v8 caches + sweeps"
+ }
+}

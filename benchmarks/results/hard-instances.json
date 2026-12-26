@@ -1,0 +1,973 @@
+{
+ "cosine_k_queries": [
+  {
+   "k": 4,
+   "dim": 8,
+   "n": 16,
+   "queries": [
+    {
+     "query": 0,
+     "probes_mean_router": 4,
+     "probes_tip_router": 1,
+     "work_mean": 20,
+     "work_tip": 8
+    },
+    {
+     "query": 1,
+     "probes_mean_router": 4,
+     "probes_tip_router": 1,
+     "work_mean": 20,
+     "work_tip": 8
+    },
+    {
+     "query": 2,
+     "probes_mean_router": 4,
+     "probes_tip_router": 1,
+     "work_mean": 20,
+     "work_tip": 8
+    },
+    {
+     "query": 3,
+     "probes_mean_router": 4,
+     "probes_tip_router": 1,
+     "work_mean": 20,
+     "work_tip": 8
+    }
+   ],
+   "all_mean_router_last": true,
+   "all_tip_router_first": true,
+   "work_ratio_faiss": 2.5,
+   "work_ratio_theorem": 2.5
+  },
+  {
+   "k": 8,
+   "dim": 16,
+   "n": 64,
+   "queries": [
+    {
+     "query": 0,
+     "probes_mean_router": 8,
+     "probes_tip_router": 1,
+     "work_mean": 72,
+     "work_tip": 16
+    },
+    {
+     "query": 1,
+     "probes_mean_router": 8,
+     "probes_tip_router": 1,
+     "work_mean": 72,
+     "work_tip": 16
+    },
+    {
+     "query": 2,
+     "probes_mean_router": 8,
+     "probes_tip_router": 1,
+     "work_mean": 72,
+     "work_tip": 16
+    },
+    {
+     "query": 3,
+     "probes_mean_router": 8,
+     "probes_tip_router": 1,
+     "work_mean": 72,
+     "work_tip": 16
+    },
+    {
+     "query": 4,
+     "probes_mean_router": 8,
+     "probes_tip_router": 1,
+     "work_mean": 72,
+     "work_tip": 16
+    },
+    {
+     "query": 5,
+     "probes_mean_router": 8,
+     "probes_tip_router": 1,
+     "work_mean": 72,
+     "work_tip": 16
+    },
+    {
+     "query": 6,
+     "probes_mean_router": 8,
+     "probes_tip_router": 1,
+     "work_mean": 72,
+     "work_tip": 16
+    },
+    {
+     "query": 7,
+     "probes_mean_router": 8,
+     "probes_tip_router": 1,
+     "work_mean": 72,
+     "work_tip": 16
+    }
+   ],
+   "all_mean_router_last": true,
+   "all_tip_router_first": true,
+   "work_ratio_faiss": 4.5,
+   "work_ratio_theorem": 4.5
+  },
+  {
+   "k": 16,
+   "dim": 32,
+   "n": 256,
+   "queries": [
+    {
+     "query": 0,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 1,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 2,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 3,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 4,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 5,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 6,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 7,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 8,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 9,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 10,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 11,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 12,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 13,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 14,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    },
+    {
+     "query": 15,
+     "probes_mean_router": 16,
+     "probes_tip_router": 1,
+     "work_mean": 272,
+     "work_tip": 32
+    }
+   ],
+   "all_mean_router_last": true,
+   "all_tip_router_first": true,
+   "work_ratio_faiss": 8.5,
+   "work_ratio_theorem": 8.5
+  }
+ ],
+ "cosine_one_query": [
+  {
+   "k": 4,
+   "dim": 21,
+   "n": 16,
+   "perturbation_t": 0.001,
+   "probes_mean_router": 4,
+   "probes_tip_router": 1,
+   "work_mean": 20,
+   "work_tip": 8,
+   "work_ratio_theorem": 2.5
+  },
+  {
+   "k": 8,
+   "dim": 73,
+   "n": 64,
+   "perturbation_t": 0.001,
+   "probes_mean_router": 8,
+   "probes_tip_router": 1,
+   "work_mean": 72,
+   "work_tip": 16,
+   "work_ratio_theorem": 4.5
+  },
+  {
+   "k": 16,
+   "dim": 273,
+   "n": 256,
+   "perturbation_t": 0.001,
+   "probes_mean_router": 16,
+   "probes_tip_router": 1,
+   "work_mean": 272,
+   "work_tip": 32,
+   "work_ratio_theorem": 8.5
+  }
+ ],
+ "certainty": [
+  {
+   "k": 3,
+   "n": 9,
+   "means_exact_max_err": 7.40149e-17,
+   "radii": [
+    2.21,
+    1.01,
+    1.01
+   ],
+   "oracle_probes_faiss": 1,
+   "oracle_work": 6,
+   "ball_stop_opened_lists": 3,
+   "ball_stop_work": 12,
+   "theorem_oracle_work": 6,
+   "theorem_exact_work": 12,
+   "twins": [
+    {
+     "list": 1,
+     "metadata_unchanged": true,
+     "probes_needed": 2,
+     "rank_of_list_j": 2,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 2,
+     "metadata_unchanged": true,
+     "probes_needed": 3,
+     "rank_of_list_j": 3,
+     "faiss_top1_at_nprobe1_wrong": true
+    }
+   ],
+   "every_twin_needs_its_list": true,
+   "max_twin_rank": 3,
+   "work_ratio_theorem": 2.0
+  },
+  {
+   "k": 4,
+   "n": 16,
+   "means_exact_max_err": 2.22045e-16,
+   "radii": [
+    3.315,
+    1.01,
+    1.01,
+    1.01
+   ],
+   "oracle_probes_faiss": 1,
+   "oracle_work": 8,
+   "ball_stop_opened_lists": 4,
+   "ball_stop_work": 20,
+   "theorem_oracle_work": 8,
+   "theorem_exact_work": 20,
+   "twins": [
+    {
+     "list": 1,
+     "metadata_unchanged": true,
+     "probes_needed": 2,
+     "rank_of_list_j": 2,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 2,
+     "metadata_unchanged": true,
+     "probes_needed": 3,
+     "rank_of_list_j": 3,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 3,
+     "metadata_unchanged": true,
+     "probes_needed": 4,
+     "rank_of_list_j": 4,
+     "faiss_top1_at_nprobe1_wrong": true
+    }
+   ],
+   "every_twin_needs_its_list": true,
+   "max_twin_rank": 4,
+   "work_ratio_theorem": 2.5
+  },
+  {
+   "k": 8,
+   "n": 64,
+   "means_exact_max_err": 4.44089e-16,
+   "radii": [
+    7.735,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01
+   ],
+   "oracle_probes_faiss": 1,
+   "oracle_work": 16,
+   "ball_stop_opened_lists": 8,
+   "ball_stop_work": 72,
+   "theorem_oracle_work": 16,
+   "theorem_exact_work": 72,
+   "twins": [
+    {
+     "list": 1,
+     "metadata_unchanged": true,
+     "probes_needed": 2,
+     "rank_of_list_j": 2,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 2,
+     "metadata_unchanged": true,
+     "probes_needed": 3,
+     "rank_of_list_j": 3,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 3,
+     "metadata_unchanged": true,
+     "probes_needed": 4,
+     "rank_of_list_j": 4,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 4,
+     "metadata_unchanged": true,
+     "probes_needed": 5,
+     "rank_of_list_j": 5,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 5,
+     "metadata_unchanged": true,
+     "probes_needed": 6,
+     "rank_of_list_j": 6,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 6,
+     "metadata_unchanged": true,
+     "probes_needed": 7,
+     "rank_of_list_j": 7,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 7,
+     "metadata_unchanged": true,
+     "probes_needed": 8,
+     "rank_of_list_j": 8,
+     "faiss_top1_at_nprobe1_wrong": true
+    }
+   ],
+   "every_twin_needs_its_list": true,
+   "max_twin_rank": 8,
+   "work_ratio_theorem": 4.5
+  },
+  {
+   "k": 16,
+   "n": 256,
+   "means_exact_max_err": 4.44089e-16,
+   "radii": [
+    16.575,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01
+   ],
+   "oracle_probes_faiss": 1,
+   "oracle_work": 32,
+   "ball_stop_opened_lists": 16,
+   "ball_stop_work": 272,
+   "theorem_oracle_work": 32,
+   "theorem_exact_work": 272,
+   "twins": [
+    {
+     "list": 1,
+     "metadata_unchanged": true,
+     "probes_needed": 2,
+     "rank_of_list_j": 2,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 2,
+     "metadata_unchanged": true,
+     "probes_needed": 3,
+     "rank_of_list_j": 3,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 3,
+     "metadata_unchanged": true,
+     "probes_needed": 4,
+     "rank_of_list_j": 4,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 4,
+     "metadata_unchanged": true,
+     "probes_needed": 5,
+     "rank_of_list_j": 5,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 5,
+     "metadata_unchanged": true,
+     "probes_needed": 6,
+     "rank_of_list_j": 6,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 6,
+     "metadata_unchanged": true,
+     "probes_needed": 7,
+     "rank_of_list_j": 7,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 7,
+     "metadata_unchanged": true,
+     "probes_needed": 8,
+     "rank_of_list_j": 8,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 8,
+     "metadata_unchanged": true,
+     "probes_needed": 9,
+     "rank_of_list_j": 9,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 9,
+     "metadata_unchanged": true,
+     "probes_needed": 10,
+     "rank_of_list_j": 10,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 10,
+     "metadata_unchanged": true,
+     "probes_needed": 11,
+     "rank_of_list_j": 11,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 11,
+     "metadata_unchanged": true,
+     "probes_needed": 12,
+     "rank_of_list_j": 12,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 12,
+     "metadata_unchanged": true,
+     "probes_needed": 13,
+     "rank_of_list_j": 13,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 13,
+     "metadata_unchanged": true,
+     "probes_needed": 14,
+     "rank_of_list_j": 14,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 14,
+     "metadata_unchanged": true,
+     "probes_needed": 15,
+     "rank_of_list_j": 15,
+     "faiss_top1_at_nprobe1_wrong": true
+    },
+    {
+     "list": 15,
+     "metadata_unchanged": true,
+     "probes_needed": 16,
+     "rank_of_list_j": 16,
+     "faiss_top1_at_nprobe1_wrong": true
+    }
+   ],
+   "every_twin_needs_its_list": true,
+   "max_twin_rank": 16,
+   "work_ratio_theorem": 8.5
+  }
+ ],
+ "planar": [
+  {
+   "k": 4,
+   "n": 16,
+   "queries": 2,
+   "theorem_mean_probes": 3,
+   "per_query": [
+    {
+     "query": 0,
+     "probes_mean_router_faiss": 3,
+     "probes_rerouted_faiss": 1,
+     "faiss_top1_at_full_probe_correct": true,
+     "float64_mean_rank": 3
+    },
+    {
+     "query": 1,
+     "probes_mean_router_faiss": 3,
+     "probes_rerouted_faiss": 1,
+     "faiss_top1_at_full_probe_correct": true,
+     "float64_mean_rank": 3
+    }
+   ],
+   "faiss_mean_router_matches_theorem": 2,
+   "faiss_rerouted_one_probe": 2,
+   "faiss_full_probe_correct": 2,
+   "float64_rank_matches_theorem": 2,
+   "work_ratio_theorem": 2.0
+  },
+  {
+   "k": 8,
+   "n": 64,
+   "queries": 4,
+   "theorem_mean_probes": 5,
+   "per_query": [
+    {
+     "query": 0,
+     "probes_mean_router_faiss": 5,
+     "probes_rerouted_faiss": 1,
+     "faiss_top1_at_full_probe_correct": true,
+     "float64_mean_rank": 5
+    },
+    {
+     "query": 1,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 5
+    },
+    {
+     "query": 2,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 5
+    },
+    {
+     "query": 3,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 5
+    }
+   ],
+   "faiss_mean_router_matches_theorem": 1,
+   "faiss_rerouted_one_probe": 1,
+   "faiss_full_probe_correct": 1,
+   "float64_rank_matches_theorem": 4,
+   "work_ratio_theorem": 3.0
+  },
+  {
+   "k": 16,
+   "n": 256,
+   "queries": 8,
+   "theorem_mean_probes": 9,
+   "per_query": [
+    {
+     "query": 0,
+     "probes_mean_router_faiss": 1,
+     "probes_rerouted_faiss": 1,
+     "faiss_top1_at_full_probe_correct": true,
+     "float64_mean_rank": 9
+    },
+    {
+     "query": 1,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 9
+    },
+    {
+     "query": 2,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 9
+    },
+    {
+     "query": 3,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 9
+    },
+    {
+     "query": 4,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 9
+    },
+    {
+     "query": 5,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 9
+    },
+    {
+     "query": 6,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 9
+    },
+    {
+     "query": 7,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 9
+    }
+   ],
+   "faiss_mean_router_matches_theorem": 0,
+   "faiss_rerouted_one_probe": 1,
+   "faiss_full_probe_correct": 1,
+   "float64_rank_matches_theorem": 8,
+   "work_ratio_theorem": 5.0
+  },
+  {
+   "k": 64,
+   "n": 4096,
+   "queries": 32,
+   "theorem_mean_probes": 33,
+   "per_query": [
+    {
+     "query": 0,
+     "probes_mean_router_faiss": 1,
+     "probes_rerouted_faiss": 1,
+     "faiss_top1_at_full_probe_correct": true,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 1,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 2,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 3,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 4,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 5,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 6,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 7,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 8,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 9,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 10,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 11,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 12,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 13,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 14,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 15,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 16,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 17,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 18,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 19,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 20,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 21,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 22,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 23,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 24,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 25,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 26,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 27,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 28,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 29,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 30,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    },
+    {
+     "query": 31,
+     "probes_mean_router_faiss": null,
+     "probes_rerouted_faiss": null,
+     "faiss_top1_at_full_probe_correct": false,
+     "float64_mean_rank": 33
+    }
+   ],
+   "faiss_mean_router_matches_theorem": 0,
+   "faiss_rerouted_one_probe": 1,
+   "faiss_full_probe_correct": 1,
+   "float64_rank_matches_theorem": 32,
+   "work_ratio_theorem": 17.0
+  }
+ ],
+ "provenance": {
+  "git_commit": "7b6d369b05f2a7a7660305da1405a7b2267ec473",
+  "git_dirty": true,
+  "argv": [
+   "benchmarks/hard_instances.py"
+  ],
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "faiss": "1.16.0",
+   "ivf_tune": null,
+   "sklearn": null
+  },
+  "cpu": "AMD Ryzen 5 7600X 6-Core Processor",
+  "logical_cpus": 12,
+  "kernel": "7.4.0-cachyos",
+  "governor_all_policies": [
+   "performance"
+  ],
+  "boost": "1",
+  "smt": "1",
+  "affinity": "all",
+  "omp_threads": "1",
+  "loadavg_before": null,
+  "loadavg_after": [
+   0.821289,
+   0.828125,
+   0.940918
+  ],
+  "wall_seconds": 0.0949511,
+  "peak_rss_gb_self": 0.0651817,
+  "peak_rss_gb_children": 0.0550613,
+  "peak_vram_mb": null,
+  "date": "2026-12-25T18:41:55-0800"
+ }
+}

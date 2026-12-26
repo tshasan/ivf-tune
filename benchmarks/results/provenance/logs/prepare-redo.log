@@ -1,0 +1,23 @@
+phase 1: 4 workers x 3 threads
+  t2i-1M: truth cached
+  nytimes-256-angular: truth cached
+  deep-1M: truth for 10,000 + 49,998 queries in 42s
+  t2i-1M.seed0: cached
+  t2i-1M.seed1: cached
+  t2i-1M.seed2: cached
+  nytimes-256-angular.seed0: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 349->349, test recall 0.9558->0.9558, work +0.0%; coverage vs search max gap 3.9e-03
+  deep-1M.seed2: biases (lower work on held-out queries); deployed nprobe 19->17, test recall 0.9524->0.9528, work -6.5%; coverage vs search max gap 1.0e-05
+  deep-1M.seed1: biases (lower work on held-out queries); deployed nprobe 19->17, test recall 0.9523->0.9522, work -6.6%; coverage vs search max gap 1.0e-05
+  deep-1M.seed0: biases (lower work on held-out queries); deployed nprobe 20->18, test recall 0.9561->0.9562, work -6.2%; coverage vs search max gap 1.0e-05
+  nytimes-256-angular.seed1: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 352->352, test recall 0.9557->0.9557, work +0.0%; coverage vs search max gap 4.4e-03
+  nytimes-256-angular.seed2: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 313->313, test recall 0.9495->0.9495, work +0.0%; coverage vs search max gap 3.7e-03
+  t2i-1M.nlist4096.seed0: cached
+  t2i-1M.nlist4096.seed1: cached
+  t2i-1M.nlist4096.seed2: cached
+  deep-1M.nlist4096.seed0: biases (lower work on held-out queries); deployed nprobe 39->34, test recall 0.9527->0.9526, work -5.4%; coverage vs search max gap 2.0e-05
+  deep-1M.nlist4096.seed1: biases (lower work on held-out queries); deployed nprobe 37->34, test recall 0.9501->0.9528, work -2.1%; coverage vs search max gap 1.0e-05
+  deep-1M.nlist4096.seed2: biases (lower work on held-out queries); deployed nprobe 40->35, test recall 0.9548->0.9553, work -5.3%; coverage vs search max gap 2.0e-05
+  nytimes-256-angular.nlist4096.seed0: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 841->841, test recall 0.9570->0.9570, work +0.0%; coverage vs search max gap 4.1e-03
+  nytimes-256-angular.nlist4096.seed2: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 789->789, test recall 0.9540->0.9540, work +0.0%; coverage vs search max gap 4.2e-03
+  nytimes-256-angular.nlist4096.seed1: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 810->810, test recall 0.9555->0.9555, work +0.0%; coverage vs search max gap 4.0e-03
+phase 1 done in 780s

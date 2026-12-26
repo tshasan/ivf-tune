@@ -1,0 +1,36 @@
+phase 1: 2 workers x 3 threads
+  t2i-1M: truth cached
+  deep-1M: truth cached
+  t2i-1M.nlist4096.seed0: biases (lower work on held-out queries); deployed nprobe 72->64, test recall 0.9542->0.9550, work -6.5%; coverage vs search max gap 0.0e+00
+  t2i-1M.nlist4096.seed1: biases (lower work on held-out queries); deployed nprobe 69->60, test recall 0.9527->0.9522, work -8.0%; coverage vs search max gap 0.0e+00
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "~/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/dev/ivf_tune/benchmarks/prepare.py", line 119, in index_job
+    tuning = ivf_tune.fit(
+             ^^^^^^^^^^^^^
+  File "~/dev/ivf_tune/src/ivf_tune/api.py", line 187, in fit
+    t = _truth(backend, x, truth, k, "truth")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/dev/ivf_tune/src/ivf_tune/api.py", line 139, in _truth
+    raise ValueError(f"{name} must have shape ({len(x)}, >= {k}); got {t.shape}")
+ValueError: truth must have shape (49998, >= 10); got (50000, 10)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "~/dev/ivf_tune/benchmarks/prepare.py", line 240, in <module>
+    main()
+  File "~/dev/ivf_tune/benchmarks/prepare.py", line 234, in main
+    print(" ", f.result(), flush=True)
+               ^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+ValueError: truth must have shape (49998, >= 10); got (50000, 10)

@@ -1,0 +1,52 @@
+  t2i-1M.seed0: shift cached
+  t2i-1M.seed0.fit2000.s0.npz: cached
+  t2i-1M.seed0.fit2000.s1.npz: cached
+  t2i-1M.seed0.fit5000.s1.npz: cached
+  t2i-1M.seed2: shift cached
+  t2i-1M.seed0.fit20000.s0.npz: cached
+  t2i-1M.seed0.fit5000.s0.npz: cached
+  t2i-1M.seed0.fit2000.s2.npz: cached
+  t2i-1M.seed1: shift cached
+  t2i-1M.seed0.fit5000.s2.npz: cached
+  t2i-1M.seed0.fit20000.s1.npz: cached
+  t2i-1M.seed0.fit20000.s2.npz: cached
+  deep-1M.seed0.fit2000.s0.npz: centroids, nprobe 21->21
+  deep-1M.seed0.fit2000.s2.npz: centroids, nprobe 21->21
+  deep-1M.seed0.fit2000.s1.npz: centroids, nprobe 19->19
+  deep-1M.seed0.fit5000.s0.npz: biases, nprobe 20->18
+  deep-1M.seed0.fit5000.s2.npz: biases, nprobe 18->17
+  deep-1M.seed0.fit5000.s1.npz: biases, nprobe 20->19
+  t2i-1M.seed0: heuristic cached
+  t2i-1M.seed1: heuristic cached
+  t2i-1M.seed2: heuristic cached
+  deep-1M.seed0.fit20000.s0.npz: biases, nprobe 19->17
+  t2i-1M.nlist4096.seed0: heuristic lam 0.000578 (fit work -0.10%)
+  deep-1M.seed0.fit20000.s1.npz: biases, nprobe 19->17
+  deep-1M.seed0.fit20000.s2.npz: biases, nprobe 18->17
+  deep-1M.seed0: heuristic lam 0.00165 (fit work -0.11%)
+  deep-1M.seed1: heuristic lam 0.000113 (fit work -0.00%)
+  deep-1M.seed2: heuristic lam 3.57e-05 (fit work -0.00%)
+  t2i-1M.nlist4096.seed1: heuristic lam 0.000477 (fit work -0.09%)
+  t2i-1M.nlist4096.seed2: heuristic lam 6.99e-05 (fit work -0.01%)
+  turing-1M.seed0: heuristic lam 0.00143 (fit work -0.12%)
+  deep-1M.nlist4096.seed0: heuristic lam 0.000444 (fit work -0.07%)
+  deep-1M.nlist4096.seed1: heuristic lam 0.000961 (fit work -0.07%)
+  turing-1M.seed1: heuristic lam 5.4e-05 (fit work -0.01%)
+  turing-1M.seed2: heuristic lam 0.000304 (fit work -0.03%)
+  spacev-1M.seed0: heuristic lam 0.786 (fit work -0.01%)
+  sift-128-euclidean.seed0: heuristic cached
+  sift-128-euclidean.seed1: heuristic cached
+  sift-128-euclidean.seed2: heuristic cached
+  glove-100-angular.seed0: heuristic cached
+  glove-100-angular.seed1: heuristic cached
+  glove-100-angular.seed2: heuristic cached
+  spacev-1M.seed1: heuristic lam 6.49 (fit work -0.09%)
+  spacev-1M.seed2: heuristic lam 0.25 (fit work -0.00%)
+  nytimes-256-angular.seed1: heuristic lam 0 (fit work +0.00%)
+  nytimes-256-angular.seed0: heuristic lam 0.00837 (fit work -0.31%)
+  nytimes-256-angular.seed2: heuristic lam 2.19e-05 (fit work -0.05%)
+  deep-1M.nlist4096.seed2: heuristic lam 0.000368 (fit work -0.01%)
+  nytimes-256-angular.nlist4096.seed0: heuristic lam 0.00312 (fit work -0.19%)
+  nytimes-256-angular.nlist4096.seed1: heuristic lam 0.00671 (fit work -1.71%)
+  nytimes-256-angular.nlist4096.seed2: heuristic lam 0.00814 (fit work -0.71%)
+ablations done in 116s

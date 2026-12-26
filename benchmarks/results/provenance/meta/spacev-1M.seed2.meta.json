@@ -1,0 +1,275 @@
+{
+ "dataset": "spacev-1M",
+ "index_seed": 2,
+ "metric": "l2",
+ "dim": 100,
+ "n_base": 1000000,
+ "nlist": 1024,
+ "fit_queries": 18945,
+ "test_queries": 10000,
+ "k": 10,
+ "list_sizes": {
+  "min": 163,
+  "median": 906.5,
+  "max": 12708
+ },
+ "build_seconds_shared_load": 6.362815222999416,
+ "fit_seconds_shared_load": 39.530988474998594,
+ "fit_threads": 3,
+ "routing": "centroids",
+ "tuned_nprobe": 71,
+ "report": {
+  "metric": "l2",
+  "nlist": 1024,
+  "k": 10,
+  "target": 0.95,
+  "fit_queries": 12945,
+  "select_queries": 3000,
+  "check_queries": 3000,
+  "measure": "search",
+  "centroids_select_work_interp": 65100.94053333332,
+  "arms": [
+   {
+    "arm": {
+     "tau_frac": 0.1,
+     "gamma": 0.5,
+     "lam": 0.0001
+    },
+    "select_work_interp": 64959.05351282051
+   },
+   {
+    "arm": {
+     "tau_frac": 0.1,
+     "gamma": 1.0,
+     "lam": 0.0001
+    },
+    "select_work_interp": 64949.54305128205
+   },
+   {
+    "arm": {
+     "tau_frac": 0.2,
+     "gamma": 0.5,
+     "lam": 0.0001
+    },
+    "select_work_interp": 64658.07659999987
+   },
+   {
+    "arm": {
+     "tau_frac": 0.2,
+     "gamma": 1.0,
+     "lam": 0.0001
+    },
+    "select_work_interp": 64724.774717948545
+   },
+   {
+    "arm": {
+     "tau_frac": 0.3,
+     "gamma": 0.5,
+     "lam": 0.0001
+    },
+    "select_work_interp": 64653.84347058813
+   },
+   {
+    "arm": {
+     "tau_frac": 0.3,
+     "gamma": 1.0,
+     "lam": 0.0001
+    },
+    "select_work_interp": 64743.4489047618
+   },
+   {
+    "arm": {
+     "tau_frac": 0.5,
+     "gamma": 0.5,
+     "lam": 0.0001
+    },
+    "select_work_interp": 64652.089877192884
+   },
+   {
+    "arm": {
+     "tau_frac": 0.5,
+     "gamma": 1.0,
+     "lam": 0.0001
+    },
+    "select_work_interp": 64702.28777777768
+   }
+  ],
+  "chosen_arm": null,
+  "routing": "centroids",
+  "reason": "best bias saved less than 1% on held-out queries",
+  "shift": null,
+  "centroids": {
+   "nprobe": 71,
+   "select_work": 69745.498,
+   "check_recall": 0.9547000000000001,
+   "check_work": 69672.69733333333
+  },
+  "tuned": {
+   "nprobe": 71,
+   "select_work": 69745.498,
+   "check_recall": 0.9547000000000001,
+   "check_work": 69672.69733333333
+  },
+  "work_change": 0.0
+ },
+ "deployed": {
+  "centroids": {
+   "nprobe": 71,
+   "test_recall": 0.95409,
+   "work": 69862.8411
+  },
+  "ivf_tune": {
+   "nprobe": 71,
+   "test_recall": 0.95409,
+   "work": 69862.8411
+  }
+ },
+ "validation": [
+  {
+   "router": "centroids",
+   "nprobe": 1,
+   "real_recall": 0.40381999999999996,
+   "coverage_recall": 0.40381999999999996,
+   "queries_differing": 0,
+   "real_work": 2074.3447,
+   "coverage_work": 2074.3447265625
+  },
+  {
+   "router": "centroids",
+   "nprobe": 2,
+   "real_recall": 0.5395700000000001,
+   "coverage_recall": 0.5395700000000001,
+   "queries_differing": 0,
+   "real_work": 3115.3348,
+   "coverage_work": 3115.334716796875
+  },
+  {
+   "router": "centroids",
+   "nprobe": 4,
+   "real_recall": 0.6626,
+   "coverage_recall": 0.66261,
+   "queries_differing": 1,
+   "real_work": 5153.9256,
+   "coverage_work": 5153.92578125
+  },
+  {
+   "router": "centroids",
+   "nprobe": 8,
+   "real_recall": 0.7645,
+   "coverage_recall": 0.7645200000000001,
+   "queries_differing": 2,
+   "real_work": 9177.3696,
+   "coverage_work": 9177.369140625
+  },
+  {
+   "router": "centroids",
+   "nprobe": 16,
+   "real_recall": 0.8459600000000003,
+   "coverage_recall": 0.84598,
+   "queries_differing": 2,
+   "real_work": 17078.9725,
+   "coverage_work": 17078.97265625
+  },
+  {
+   "router": "centroids",
+   "nprobe": 32,
+   "real_recall": 0.9069400000000002,
+   "coverage_recall": 0.90697,
+   "queries_differing": 3,
+   "real_work": 32578.4364,
+   "coverage_work": 32578.435546875
+  },
+  {
+   "router": "centroids",
+   "nprobe": 64,
+   "real_recall": 0.9492400000000002,
+   "coverage_recall": 0.9492800000000001,
+   "queries_differing": 4,
+   "real_work": 63207.4186,
+   "coverage_work": 63207.41796875
+  },
+  {
+   "router": "centroids",
+   "nprobe": 71,
+   "real_recall": 0.95409,
+   "coverage_recall": 0.9541299999999999,
+   "queries_differing": 4,
+   "real_work": 69862.8411,
+   "coverage_work": 69862.84375
+  },
+  {
+   "router": "ivf_tune",
+   "nprobe": 1,
+   "real_recall": 0.40381999999999996,
+   "coverage_recall": 0.40381999999999996,
+   "queries_differing": 0,
+   "real_work": 2074.3447,
+   "coverage_work": 2074.3447265625
+  },
+  {
+   "router": "ivf_tune",
+   "nprobe": 2,
+   "real_recall": 0.5395700000000001,
+   "coverage_recall": 0.5395700000000001,
+   "queries_differing": 0,
+   "real_work": 3115.3348,
+   "coverage_work": 3115.334716796875
+  },
+  {
+   "router": "ivf_tune",
+   "nprobe": 4,
+   "real_recall": 0.6626,
+   "coverage_recall": 0.66261,
+   "queries_differing": 1,
+   "real_work": 5153.9256,
+   "coverage_work": 5153.92578125
+  },
+  {
+   "router": "ivf_tune",
+   "nprobe": 8,
+   "real_recall": 0.7645,
+   "coverage_recall": 0.7645200000000001,
+   "queries_differing": 2,
+   "real_work": 9177.3696,
+   "coverage_work": 9177.369140625
+  },
+  {
+   "router": "ivf_tune",
+   "nprobe": 16,
+   "real_recall": 0.8459600000000003,
+   "coverage_recall": 0.84598,
+   "queries_differing": 2,
+   "real_work": 17078.9725,
+   "coverage_work": 17078.97265625
+  },
+  {
+   "router": "ivf_tune",
+   "nprobe": 32,
+   "real_recall": 0.9069400000000002,
+   "coverage_recall": 0.90697,
+   "queries_differing": 3,
+   "real_work": 32578.4364,
+   "coverage_work": 32578.435546875
+  },
+  {
+   "router": "ivf_tune",
+   "nprobe": 64,
+   "real_recall": 0.9492400000000002,
+   "coverage_recall": 0.9492800000000001,
+   "queries_differing": 4,
+   "real_work": 63207.4162,
+   "coverage_work": 63207.41796875
+  },
+  {
+   "router": "ivf_tune",
+   "nprobe": 71,
+   "real_recall": 0.95409,
+   "coverage_recall": 0.9541299999999999,
+   "queries_differing": 4,
+   "real_work": 69862.8411,
+   "coverage_work": 69862.84375
+  }
+ ],
+ "faiss": "1.16.0",
+ "ivf_tune": "0.2.0"
+}

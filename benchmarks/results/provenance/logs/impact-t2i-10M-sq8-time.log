@@ -1,0 +1,28 @@
+[13:49:06] config sq8, stages ['time', 'report'], 12 threads, load (0.30224609375, 0.32177734375, 2.28955078125)
+[13:49:11] pipeline loaded in 5s
+[13:56:48] timing done
+# T2I-10M, IVF16384,SQ8 (inner product) + exact float rerank
+
+10,000 held-out text queries, recall@10 after reranking 20 PQ candidates (k_factor 2, chosen for plain Faiss on held-out fit queries). 12 threads, median of 5 timed batches of 10,000 queries, idle machine. Every arm is read at exactly the target recall by interpolating between the two settings that bracket it.
+
+| Target | Arm | QPS | Time vs Faiss | Work vs Faiss | $ per 1B queries |
+|---:|---|---:|---:|---:|---:|
+| 0.90 | faiss | 10,098 | +0.0% | +0.0% | 13.20 |
+| 0.95 | faiss | 4,786 | +0.0% | +0.0% | 27.86 |
+| 0.99 | faiss | 1,240 | +0.0% | +0.0% | 107.57 |
+| 0.90 | bias | 10,690 | -5.5% | -8.1% | 12.47 |
+| 0.95 | bias | 5,096 | -6.1% | -8.5% | 26.17 |
+| 0.99 | bias | 1,268 | -2.2% | -5.7% | 105.16 |
+| 0.90 | patience | 9,335 | +8.2% | -7.5% | 14.28 |
+| 0.95 | patience | 5,296 | -9.6% | -15.1% | 25.17 |
+| 0.99 | patience | 1,447 | -14.4% | -17.6% | 92.11 |
+| 0.90 | both | 9,864 | +2.4% | -14.0% | 13.52 |
+| 0.95 | both | 5,426 | -11.8% | -21.3% | 24.57 |
+| 0.99 | both | 1,483 | -16.4% | -22.8% | 89.91 |
+
+Cost assumes $0.04/vCPU-hour and 12 vCPUs fully busy; it scales linearly in
+the price. It counts search CPU only: memory, storage and the rest of a serving stack are not
+included, and the saving does not reduce RAM.
+
+Zero-bias code-path overhead vs index.search at the same nprobe: 16: +nan%, 64: +nan%, 256: +nan%
+[13:56:48] all done in 462s, peak RSS 20.7 GB

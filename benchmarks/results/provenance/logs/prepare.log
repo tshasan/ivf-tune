@@ -1,0 +1,18 @@
+phase 1: 4 workers x 3 threads
+  t2i-1M: truth cached
+  sift-128-euclidean: truth cached
+  deep-1M: truth cached
+  glove-100-angular: truth cached
+  deep-1M.seed0: cached
+  deep-1M.seed1: biases (lower work on held-out queries); deployed nprobe 19->16, test recall 0.9523->0.9485, work -11.5%; coverage vs search max gap 1.0e-05
+  deep-1M.seed2: biases (lower work on held-out queries); deployed nprobe 19->17, test recall 0.9524->0.9526, work -6.5%; coverage vs search max gap 1.0e-05
+  t2i-1M.seed1: biases (lower work on held-out queries); deployed nprobe 36->32, test recall 0.9522->0.9505, work -9.6%; coverage vs search max gap 1.0e-05
+  t2i-1M.seed2: biases (lower work on held-out queries); deployed nprobe 37->33, test recall 0.9532->0.9512, work -9.9%; coverage vs search max gap 0.0e+00
+  t2i-1M.seed0: biases (lower work on held-out queries); deployed nprobe 38->35, test recall 0.9559->0.9553, work -8.2%; coverage vs search max gap 0.0e+00
+  sift-128-euclidean.seed0: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 21->21, test recall 0.9540->0.9540, work +0.0%; coverage vs search max gap 1.0e-05
+  sift-128-euclidean.seed1: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 20->20, test recall 0.9497->0.9497, work +0.0%; coverage vs search max gap 0.0e+00
+  sift-128-euclidean.seed2: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 20->20, test recall 0.9513->0.9513, work +0.0%; coverage vs search max gap 1.0e-05
+  glove-100-angular.seed0: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 96->96, test recall 0.9540->0.9540, work +0.0%; coverage vs search max gap 0.0e+00
+  glove-100-angular.seed1: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 93->93, test recall 0.9520->0.9520, work +0.0%; coverage vs search max gap 0.0e+00
+  glove-100-angular.seed2: centroids (best bias saved less than 1% on held-out queries); deployed nprobe 95->95, test recall 0.9531->0.9531, work +0.0%; coverage vs search max gap 0.0e+00
+phase 1 done in 1665s
