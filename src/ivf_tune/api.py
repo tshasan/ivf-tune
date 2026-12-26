@@ -2,23 +2,39 @@
 
 from __future__ import annotations
 
-import os
+import logging
+import warnings
 import weakref
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any, Literal
+from dataclasses import replace
+from typing import Any, Literal, overload
 
 import numpy as np
 from numpy.typing import ArrayLike
 
 from ._eval import CoverageEvaluator, Evaluator, choose_nprobe, coverage_curve, interp_work, per_query_recall
 from ._fit import DEFAULT_ARMS, Arm, candidates, fit_bias
-from ._types import F32, F64, I32, I64, as_queries
+from ._types import F32, F64, I32, I64, UnsupportedIndexError, as_queries
 from .backends.base import Backend, ExactSearch, NativeSearch, Searchable
 from .partition import Partition
-from .tuning import ArmResult, ProbeSummary, Report, Routing, ShiftResult, Tuning
+from .tuning import ArmResult, Patience, ProbeSummary, Report, Routing, ShiftResult, Tuning
 
 Log = Callable[[str], None]
+
+logger = logging.getLogger("ivf_tune")
+
+DEFAULT_WORKERS = 4
+"""Arms fitted at once. Each arm's numpy and BLAS work is itself multithreaded, so more threads than
+this oversubscribe the cores without finishing sooner."""
+
+
+class _Unset:
+    def __repr__(self) -> str:
+        return "<unset>"
+
+
+_UNSET: Any = _Unset()
 
 _FAISS_BACKENDS: weakref.WeakKeyDictionary[Any, Any] = weakref.WeakKeyDictionary()
 
@@ -27,7 +43,11 @@ def as_backend(index: Any, base: ArrayLike | None = None, base_ids: ArrayLike | 
     """`index` itself if it is a Backend, else a FaissIVF over a Faiss IndexIVF.
 
     Without base vectors, the FaissIVF is cached per index object (weakly, so the index can still be
-    freed) and rebuilt when the index is retrained or grown."""
+    freed) and rebuilt when the index is retrained, grown or given new inverted lists."""
+    return _backend(index, base, base_ids)
+
+
+def _backend(index: Any, base: ArrayLike | None, base_ids: ArrayLike | None, deep: bool = False) -> Backend:
     if isinstance(index, Backend):
         if base is not None or base_ids is not None:
             raise ValueError("pass base vectors to the backend itself, not to fit()")
@@ -35,14 +55,14 @@ def as_backend(index: Any, base: ArrayLike | None = None, base_ids: ArrayLike | 
     try:
         from .backends.faiss_ivf import FaissIVF
     except ImportError as error:
-        raise TypeError(
+        raise UnsupportedIndexError(
             f"{type(index).__name__} is not an ivf_tune Backend, and faiss is not installed "
             "to read it as a Faiss index"
         ) from error
     if base is not None or base_ids is not None:
         return FaissIVF(index, base, base_ids)
     cached = _FAISS_BACKENDS.get(index) if _weakrefable(index) else None
-    if cached is None or not cached.is_current():
+    if cached is None or not cached.is_current(deep):
         cached = FaissIVF(index)
         if _weakrefable(index):
             _FAISS_BACKENDS[index] = cached
@@ -69,10 +89,48 @@ def route(index: Any, tuning: Tuning, x: ArrayLike, nprobe: int | None = None) -
     return part.route(q, _nprobe(tuning, nprobe), tuning.bias)
 
 
-def search(index: Any, tuning: Tuning, x: ArrayLike, k: int, nprobe: int | None = None) -> tuple[F32, I64]:
+@overload
+def search(
+    index: Any,
+    tuning: Tuning,
+    x: ArrayLike,
+    k: int,
+    nprobe: int | None = None,
+    *,
+    stop: Patience | None = None,
+    return_probes: Literal[False] = False,
+) -> tuple[F32, I64]: ...
+
+
+@overload
+def search(
+    index: Any,
+    tuning: Tuning,
+    x: ArrayLike,
+    k: int,
+    nprobe: int | None = None,
+    *,
+    stop: Patience | None = None,
+    return_probes: Literal[True],
+) -> tuple[F32, I64, I64]: ...
+
+
+def search(
+    index: Any,
+    tuning: Tuning,
+    x: ArrayLike,
+    k: int,
+    nprobe: int | None = None,
+    *,
+    stop: Patience | None = None,
+    return_probes: bool = False,
+) -> tuple[F32, I64] | tuple[F32, I64, I64]:
     """Search with the tuned routing. Returns (D, I) exactly like index.search.
 
-    nprobe defaults to the tuned probe count; values above nlist are clamped, as in Faiss."""
+    nprobe defaults to the tuned probe count; values above nlist are clamped, as in Faiss.
+    stop: per-query early stopping (default: tuning.stopping, usually None for a fixed nprobe). With
+    stopping, nprobe if given replaces stop.max_probes. return_probes: also return the number of lists
+    each query opened, as (D, I, probes)."""
     backend = as_backend(index)
     if not isinstance(backend, Searchable):
         raise TypeError(
@@ -83,11 +141,36 @@ def search(index: Any, tuning: Tuning, x: ArrayLike, k: int, nprobe: int | None 
     if int(k) < 1:
         raise ValueError(f"k must be at least 1; got {k}")
     q = as_queries(x, part.dim)
+    stop = tuning.stopping if stop is None else stop
+    if stop is not None:
+        from .stopping import patience_search
+
+        if nprobe is not None:
+            stop = replace(stop, max_probes=_nprobe(tuning, nprobe))
+        D, I, probes = patience_search(backend, part, q, int(k), tuning.bias, stop)
+        return (D, I, probes) if return_probes else (D, I)
     p = _nprobe(tuning, nprobe)
     if not tuning.uses_bias and isinstance(backend, NativeSearch):  # identical results, zero overhead
-        return backend.search_native(q, int(k), p)
-    lists, coarse = part.route(q, p, tuning.bias)
-    return backend.search_lists(q, lists, coarse, int(k))
+        D, I = backend.search_native(q, int(k), p)
+    else:
+        lists, coarse = part.route(q, p, tuning.bias)
+        D, I = backend.search_lists(q, lists, coarse, int(k))
+    if return_probes:
+        return D, I, np.full(len(q), min(p, part.nlist), dtype=np.int64)
+    return D, I
+
+
+def recall_at_k(found: ArrayLike, truth: ArrayLike) -> F64:
+    """Per-query recall: the share of each row of `truth` (n, k) present in the same row of `found`.
+
+    Average it for recall@k. Ids of -1 (Faiss's "no result") never count as a hit."""
+    f = np.asarray(found, dtype=np.int64)
+    t = np.asarray(truth, dtype=np.int64)
+    if f.ndim != 2 or t.ndim != 2 or len(f) != len(t):
+        raise ValueError(
+            f"found and truth must be 2-D with the same number of rows; got {f.shape}, {t.shape}"
+        )
+    return per_query_recall(f, t)
 
 
 def _nprobe(tuning: Tuning, nprobe: int | None) -> int:
@@ -158,7 +241,8 @@ def fit(
     steps: int = 400,
     seed: int = 0,
     workers: int | None = None,
-    log: Log | None = print,
+    verbose: bool = False,
+    log: Log | None = _UNSET,
 ) -> Tuning:
     """Learn per-list biases and a probe count for `target` recall@k.
 
@@ -170,14 +254,30 @@ def fit(
     and still sets nprobe, unless the best bias passes three checks: it cuts interpolated work by at least
     min_gain on the select rows; it does not raise interpolated work on shift_queries; and at whole
     probe counts it cuts real work on the select rows. ValueError on bad inputs or an unreachable target.
-    Arms are fitted in parallel on `workers` threads (default: one per CPU, at most one per arm).
+    Arms are fitted in parallel on `workers` threads (default 4, at most one per arm).
+
+    Progress goes to the "ivf_tune" logger at INFO level; verbose=True also prints it. log: deprecated
+    since 0.3 (0.2 printed by default); a callable receiving each progress line, or None for silence.
     """
-    say: Log = log or (lambda _: None)
+    if log is not _UNSET:
+        warnings.warn(
+            "fit(log=...) is deprecated; fit is silent by default. Use verbose=True to print progress, "
+            'or configure logging.getLogger("ivf_tune")',
+            DeprecationWarning,
+            stacklevel=2,
+        )
+    sink: Log | None = (print if verbose else None) if log is _UNSET else log
+
+    def say(message: str) -> None:
+        logger.info(message)
+        if sink is not None:
+            sink(message)
+
     if not 0 < target <= 1:
         raise ValueError(f"target is a recall between 0 and 1; got {target}")
     if not arms:
         raise ValueError("arms must list at least one Arm")
-    backend = as_backend(index, base, base_ids)
+    backend = _backend(index, base, base_ids, deep=True)
     part = backend.partition
     if not 1 <= k <= part.ntotal:
         raise ValueError(f"k must be between 1 and the number of stored vectors; got {k}")
@@ -208,7 +308,7 @@ def fit(
         return ArmResult(arm, select_work(b)), b
 
     # Arms are independent and numpy releases the GIL inside its loops, so threads scale with cores.
-    with ThreadPoolExecutor(max_workers=max(1, min(len(arms), workers or os.cpu_count() or 1))) as pool:
+    with ThreadPoolExecutor(max_workers=max(1, min(len(arms), workers or DEFAULT_WORKERS))) as pool:
         results = list(pool.map(run, arms))
     for r, _ in results:
         arm, cost = r.arm, r.select_work_interp
@@ -297,12 +397,12 @@ def fit(
         f"work {tuned.check_work:,.0f} ({100 * report.work_change:+.2f}%)"
     )
     bias = best_bias if uses_bias else zero
-    return Tuning(bias, tuned.nprobe, part.metric, part.fingerprint, report)
+    return Tuning(bias, tuned.nprobe, part.metric, part.fingerprint, report, ntotal=part.ntotal)
 
 
 def exact_neighbors(
     index: Any, x: ArrayLike, k: int, base: ArrayLike | None = None, base_ids: ArrayLike | None = None
 ) -> I64:
     """Exact top-k stored ids of each query, through the backend's exact search."""
-    backend = as_backend(index, base, base_ids)
+    backend = _backend(index, base, base_ids, deep=True)
     return _truth(backend, as_queries(x, backend.partition.dim), None, int(k), "truth")

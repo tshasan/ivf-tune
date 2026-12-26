@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from conftest import Case, quiet
+from conftest import Case
 
 import ivf_tune
 from ivf_tune import _kernels
@@ -31,8 +31,8 @@ def test_array_backend_matches_faiss_partition(case: Case) -> None:
 def test_fit_by_coverage_agrees_with_fit_by_search(case: Case) -> None:
     """For flat lists coverage is recall, so the array backend picks the same probe counts."""
     arms = [ivf_tune.Arm(0.2, 1.0)]
-    by_search = ivf_tune.fit(case.index, case.queries, target=0.9, arms=arms, steps=100, log=quiet)
-    by_cover = ivf_tune.fit(arrays_of(case), case.queries, target=0.9, arms=arms, steps=100, log=quiet)
+    by_search = ivf_tune.fit(case.index, case.queries, target=0.9, arms=arms, steps=100)
+    by_cover = ivf_tune.fit(arrays_of(case), case.queries, target=0.9, arms=arms, steps=100)
     assert by_cover.report is not None
     assert by_search.report is not None
     assert by_cover.report.measure == "coverage"
@@ -43,7 +43,7 @@ def test_fit_by_coverage_agrees_with_fit_by_search(case: Case) -> None:
 
 
 def test_array_tuning_routes_and_applies_to_faiss(l2: Case) -> None:
-    t = ivf_tune.fit(arrays_of(l2), l2.queries, target=0.9, steps=100, log=quiet)
+    t = ivf_tune.fit(arrays_of(l2), l2.queries, target=0.9, steps=100)
     lists, _ = ivf_tune.route(arrays_of(l2), t, l2.queries[:100])
     lists2, _ = ivf_tune.route(l2.index, t, l2.queries[:100])  # same fingerprint: usable on Faiss
     np.testing.assert_array_equal(lists, lists2)
@@ -56,10 +56,10 @@ def test_array_backend_without_base_needs_truth(l2: Case) -> None:
     ids, owners = f._sorted_ids
     a = ivf_tune.ArrayBackend(f.partition.centroids, owners[np.argsort(ids)], "l2")
     with pytest.raises(ValueError, match="truth="):
-        ivf_tune.fit(a, l2.queries[:3000], log=quiet)
+        ivf_tune.fit(a, l2.queries[:3000])
     truth = f.exact_neighbors(l2.queries[:3000], 10)
     arms = [ivf_tune.Arm(0.2, 1.0)]
-    t = ivf_tune.fit(a, l2.queries[:3000], truth, target=0.9, arms=arms, steps=20, log=quiet)
+    t = ivf_tune.fit(a, l2.queries[:3000], truth, target=0.9, arms=arms, steps=20)
     assert t.nprobe >= 1
 
 

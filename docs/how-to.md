@@ -19,7 +19,16 @@ tuning = ivf_tune.Tuning.load("tuning.npz")
 D, I = ivf_tune.search(index, tuning, queries, k=10)
 ```
 
-`search` scans through Faiss's own `search_preassigned`, so its per-query cost matches `index.search`. A plain `index.search` still uses the centroids.
+`search` scans through Faiss's own `search_preassigned`, so its per-query cost matches `index.search`. A plain `index.search` still uses the centroids. `fit` is silent; pass `verbose=True` to see its progress.
+
+## Serve a tuned IVF-Flat index with plain Faiss
+
+```python
+native = ivf_tune.apply(index, tuning)
+faiss.write_index(native, "tuned.faiss")
+```
+
+`tuned.faiss` is an ordinary Faiss index: load it with `faiss.read_index` (or `faiss::read_index` in C++) and call `search`; `nprobe` is preset. Results equal `ivf_tune.search`. This works for `IndexIVFFlat` only; compressed indexes raise `ValueError` and keep using `ivf_tune.search`. After adding vectors to the original index, call `apply` again.
 
 ## Tune a compressed index (PQ, SQ)
 
@@ -55,16 +64,16 @@ Scan `lists` with the engine's own code, or add `tuning.bias` to the engine's li
 ## Stop each query early
 
 ```python
-from ivf_tune.stopping import search_patience
-
-D, I, probes = search_patience(index, queries, k=10, patience=4, max_probes=512, bias=tuning.bias)
+stop = ivf_tune.Patience(4, chunk=8, max_probes=512)
+D, I, probes = ivf_tune.search(index, tuning, queries, k=10, stop=stop, return_probes=True)
+tuning = tuning.with_stopping(stop)  # optional: saved with the tuning and used by search by default
 ```
 
-Pick `patience` on held-out queries: raise it until recall meets your target. Every query opens at least (`patience` + 1) × `chunk` lists, so on an index with few lists, lower `chunk` first; with `patience=4` and the default `chunk=8` that floor is 40 lists. When `k` is a larger candidate pool for reranking, set `stop_k` to the final answer size. This is experimental and may change; see [About ivf-tune](explanation.md#early-stopping) for when it pays off.
+Pick `patience` on held-out queries, not the ones you report: raise it until recall meets your target ([example](../examples/early_stopping.py)). Every query opens at least (`patience` + 1) × `chunk` lists, so on an index with few lists, lower `chunk` first; with `patience=4` and the default `chunk=8` that floor is 40 lists. When `k` is a larger candidate pool for reranking, set `stop_k` to the final answer size. This is experimental and may change; see [About ivf-tune](explanation.md#early-stopping) for when it pays off.
 
 ## Refit when things change
 
-Refit when traffic shifts or the index is retrained. A tuning refuses to run on an index with different centroids. To guard against a known shift, pass queries from it:
+Refit when traffic shifts or the index is retrained. A tuning refuses to run on an index with different centroids, and warns when the index holds more than 20% more or fewer vectors than when it was fitted. To guard against a known shift, pass queries from it:
 
 ```python
 tuning = ivf_tune.fit(index, sample_queries, shift_queries=other_queries)
@@ -74,6 +83,6 @@ tuning = ivf_tune.fit(index, sample_queries, shift_queries=other_queries)
 
 ```sh
 uv sync
-uv run pytest        # ~10 s on synthetic indexes
+uv run pytest        # about 20 s on synthetic indexes
 uv run mypy && uv run ruff check && uv run ruff format --check
 ```

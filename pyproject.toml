@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ivf-tune"
-version = "0.2.0"
+dynamic = ["version"]
 description = "Learn one bias per list so an existing IVF vector index reaches the same recall with less work."
 readme = "README.md"
 license = "Apache-2.0"
@@ -16,6 +16,7 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -25,10 +26,15 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Typing :: Typed",
 ]
-dependencies = ["numpy>=1.24"]
+# Lower bounds: the first releases with wheels for every supported Python (numpy 2.1 and
+# faiss-cpu 1.9.0.post1 are the first with Python 3.13 wheels). CI tests them in the "oldest" job.
+dependencies = [
+    "numpy>=1.26; python_version < '3.13'",
+    "numpy>=2.1; python_version >= '3.13'",
+]
 
 [project.optional-dependencies]
-faiss = ["faiss-cpu>=1.8"]
+faiss = ["faiss-cpu>=1.9.0.post1"]
 
 [project.scripts]
 ivf-tune = "ivf_tune.cli:main"
@@ -36,15 +42,23 @@ ivf-tune = "ivf_tune.cli:main"
 [project.urls]
 Source = "https://github.com/tshasan/ivf-tune"
 Documentation = "https://github.com/tshasan/ivf-tune/tree/main/docs"
+Changelog = "https://github.com/tshasan/ivf-tune/blob/main/CHANGELOG.md"
 Issues = "https://github.com/tshasan/ivf-tune/issues"
 Paper = "https://github.com/tshasan/centroid-gap"
 
 [dependency-groups]
-dev = ["faiss-cpu>=1.8", "mypy>=1.13", "pytest>=8", "ruff>=0.8"]
-bench = ["faiss-cpu>=1.8", "h5py>=3.10", "matplotlib>=3.8", "scikit-learn>=1.5"]
+dev = ["faiss-cpu>=1.9.0.post1", "hypothesis>=6.100", "mypy>=1.13", "pytest>=8", "ruff>=0.8"]
+bench = ["faiss-cpu>=1.9.0.post1", "h5py>=3.10", "matplotlib>=3.8", "scikit-learn>=1.5"]
+
+[tool.hatch.version]
+path = "src/ivf_tune/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ivf_tune"]
+
+[tool.hatch.build.targets.sdist]
+# An allow list, so local files (agent notes, benchmark data, logs) can never leak into the sdist.
+only-include = ["src", "tests", "examples", "README.md", "LICENSE", "CHANGELOG.md", "CITATION.cff", "pyproject.toml"]
 
 [tool.ruff]
 line-length = 110

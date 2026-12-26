@@ -1,15 +1,30 @@
-"""Small synthetic IVF indexes shared by the tests."""
+"""Small synthetic IVF indexes shared by the tests.
+
+Without faiss installed only the numpy-only tests run (test_core.py): the CI "no-faiss" job.
+"""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Any
 
-import faiss
 import numpy as np
 import pytest
 
 from ivf_tune._types import F32, Metric
+
+faiss: Any
+try:
+    import faiss
+except ImportError:
+    faiss = None
+    collect_ignore = [
+        "test_faiss.py",
+        "test_generic.py",
+        "test_native.py",
+        "test_regression.py",
+        "test_stopping.py",
+    ]
 
 
 @dataclass(frozen=True)
@@ -64,7 +79,8 @@ def skewed(seed: int = 0, n: int = 20_000, d: int = 16, nlist: int = 48) -> Case
 
 @pytest.fixture(scope="session", autouse=True)
 def _threads() -> None:
-    faiss.omp_set_num_threads(2)
+    if faiss is not None:
+        faiss.omp_set_num_threads(2)
 
 
 @pytest.fixture(scope="session")
@@ -80,10 +96,6 @@ def case(request: pytest.FixtureRequest, cases: dict[Metric, Case]) -> Case:
 @pytest.fixture(scope="session")
 def l2(cases: dict[Metric, Case]) -> Case:
     return cases["l2"]
-
-
-def quiet(_: str) -> None:
-    pass
 
 
 def ivf_params(nprobe: int) -> Any:

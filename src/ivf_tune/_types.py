@@ -19,6 +19,13 @@ Bool: TypeAlias = NDArray[np.bool_]
 METRICS: tuple[Metric, ...] = ("ip", "l2")
 
 
+class UnsupportedIndexError(TypeError, ValueError):
+    """The object is not an index ivf_tune can read (not an IVF index, wrapped, on the GPU, ...).
+
+    A TypeError, and also a ValueError so that code written for 0.2 (which raised ValueError for some of
+    these cases) keeps working."""
+
+
 def as_queries(x: object, dim: int, name: str = "queries") -> F32:
     """float32 C-contiguous (n, dim) view or copy of `x`; ValueError if it cannot be queries."""
     a = np.ascontiguousarray(x, dtype=np.float32)

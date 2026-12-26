@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from functools import cached_property
 from typing import Any
 
@@ -9,12 +12,12 @@ import numpy as np
 from numpy.typing import ArrayLike
 
 from .._kernels import topk
-from .._types import F32, I32, I64, Metric, as_queries
+from .._types import F32, I32, I64, Metric, UnsupportedIndexError, as_queries
 from ..partition import Partition
 from .arrays import owners_from_sorted
 
 try:
-    import faiss
+    import faiss as faiss  # re-exported for ivf_tune.native
 except ImportError as error:  # pragma: no cover
     raise ImportError("the Faiss backend needs faiss: pip install 'ivf-tune[faiss]'") from error
 
@@ -23,15 +26,24 @@ CHUNK = 8192
 
 
 def as_ivf(index: Any) -> Any:
-    """`index` downcast to its IndexIVF class, or ValueError."""
+    """`index` downcast to its IndexIVF class, or UnsupportedIndexError (a TypeError and ValueError)."""
     ivf = faiss.downcast_index(index) if isinstance(index, faiss.Index) else index
     if not isinstance(ivf, faiss.IndexIVF):
-        raise ValueError(
-            "ivf_tune needs a faiss.IndexIVF (IndexIVFFlat, IndexIVFPQ, ...); unwrap "
-            "IndexPreTransform / IndexIDMap and transform queries yourself"
+        name = type(ivf).__name__
+        if name.startswith("Gpu"):
+            hint = "move it to the CPU first with faiss.index_gpu_to_cpu(index)"
+        elif isinstance(index, faiss.Index) and faiss.try_extract_index_ivf(index) is not None:
+            hint = (
+                f"{name} wraps an IndexIVF: pass faiss.extract_index_ivf(index), and apply the "
+                "wrapper's transform, id map or rerank yourself"
+            )
+        else:
+            hint = "unwrap IndexPreTransform / IndexIDMap / IndexRefine and transform queries yourself"
+        raise UnsupportedIndexError(
+            f"ivf_tune needs a faiss.IndexIVF (IndexIVFFlat, IndexIVFPQ, ...); got {name}: {hint}"
         )
     if ivf.metric_type not in (faiss.METRIC_INNER_PRODUCT, faiss.METRIC_L2):
-        raise ValueError("only inner-product and L2 IVF indexes are supported")
+        raise UnsupportedIndexError("only inner-product and L2 IVF indexes are supported")
     if not ivf.is_trained:
         raise ValueError("index is not trained")
     return ivf
@@ -43,11 +55,46 @@ def _ivf_params(nprobe: int) -> Any:
     return params
 
 
-def _stamp(ivf: Any) -> tuple[int, int, bytes]:
-    """Cheap state of an index: changes when it is retrained (sampled centroids) or grown (ntotal)."""
+def _stamp(ivf: Any) -> tuple[int, int, int, bytes]:
+    """Cheap state of an index: changes when it is retrained (sampled centroids), grown (ntotal) or
+    given new inverted lists (replace_invlists)."""
     rows = np.unique(np.linspace(0, ivf.nlist - 1, num=min(8, ivf.nlist)).astype(np.int64))
     sample = np.stack([ivf.quantizer.reconstruct(int(r)) for r in rows])
-    return int(ivf.nlist), int(ivf.ntotal), sample.astype(np.float32).tobytes()
+    return int(ivf.nlist), int(ivf.ntotal), int(ivf.invlists.this), sample.astype(np.float32).tobytes()
+
+
+def _sizes(ivf: Any) -> I64:
+    invlists = ivf.invlists
+    nlist = int(ivf.nlist)
+    return np.fromiter((invlists.list_size(c) for c in range(nlist)), dtype=np.int64, count=nlist)
+
+
+# search_preassigned schedules threads worse than search() in parallel_mode 0, so search_lists switches
+# an index to mode 3 while any ivf_tune search on it is running. Keyed by the C++ index address (Python
+# wrappers of one index differ), guarded by one lock: [searches in flight, the mode to restore].
+_MODE_LOCK = threading.Lock()
+_MODE_STATE: dict[int, list[int]] = {}
+
+
+@contextmanager
+def _query_parallel(ivf: Any) -> Iterator[None]:
+    key = int(ivf.this)
+    with _MODE_LOCK:
+        state = _MODE_STATE.get(key)
+        if state is None:
+            saved = int(ivf.parallel_mode)
+            state = _MODE_STATE[key] = [0, saved]
+            if saved & 0xFF == 0:
+                ivf.parallel_mode = (saved & ~0xFF) | 3
+        state[0] += 1
+    try:
+        yield
+    finally:
+        with _MODE_LOCK:
+            state[0] -= 1
+            if state[0] == 0:
+                ivf.parallel_mode = state[1]
+                del _MODE_STATE[key]
 
 
 class FaissIVF:
@@ -62,11 +109,8 @@ class FaissIVF:
         self.index = ivf
         self.stamp = _stamp(ivf)
         nlist = int(ivf.nlist)
-        invlists = ivf.invlists
-        sizes = np.fromiter((invlists.list_size(c) for c in range(nlist)), dtype=np.int64, count=nlist)
         metric: Metric = "ip" if ivf.metric_type == faiss.METRIC_INNER_PRODUCT else "l2"
-        self._partition = Partition(ivf.quantizer.reconstruct_n(0, nlist), sizes, metric)
-        self.flat_quantizer = isinstance(faiss.downcast_index(ivf.quantizer), faiss.IndexFlat)
+        self._partition = Partition(ivf.quantizer.reconstruct_n(0, nlist), _sizes(ivf), metric)
         self._base = None if base is None else as_queries(base, ivf.d, "base")
         self._base_ids = None if base_ids is None else np.ascontiguousarray(base_ids, dtype=np.int64)
         if self._base is not None and len(self._base) != ivf.ntotal:
@@ -78,9 +122,15 @@ class FaissIVF:
     def partition(self) -> Partition:
         return self._partition
 
-    def is_current(self) -> bool:
-        """True while the index has the centroids and contents this backend was read from."""
-        return _stamp(self.index) == self.stamp
+    def is_current(self, deep: bool = False) -> bool:
+        """True while the index has the centroids and contents this backend was read from.
+
+        The cheap check samples centroids and compares ntotal and the inverted-lists object. deep=True
+        also compares every list size, which catches in-place edits such as update_vectors or
+        remove_ids followed by add_with_ids; fit() and exact_neighbors() use it."""
+        if _stamp(self.index) != self.stamp:
+            return False
+        return not deep or bool(np.array_equal(_sizes(self.index), self._partition.sizes))
 
     @cached_property
     def _sorted_ids(self) -> tuple[I64, I32]:
@@ -161,17 +211,15 @@ class FaissIVF:
 
         Calls the C++ entry point with per-call SearchParametersIVF, so the caller's index.nprobe is never
         touched. search_preassigned schedules threads worse than search() in parallel_mode 0 (about 40%
-        slower on 1M IVF-Flat, 6 threads); mode 3 matches search(), so it is set for the call and restored.
-        Not safe to call concurrently with other code that changes index.parallel_mode."""
+        slower on 1M IVF-Flat, 6 threads); mode 3 matches search(), so it is set while any ivf_tune
+        search on this index runs and restored after the last one. Concurrent ivf_tune searches on one
+        index are safe; a plain index.search running at the same time also sees mode 3."""
         ivf = self.index
         n, nprobe = lists.shape
         D = np.empty((n, k), dtype=np.float32)
         I = np.empty((n, k), dtype=np.int64)
         params = _ivf_params(nprobe)
-        saved = ivf.parallel_mode
-        if saved & 0xFF == 0:
-            ivf.parallel_mode = (saved & ~0xFF) | 3
-        try:
+        with _query_parallel(ivf):
             for s in range(0, n, CHUNK):
                 e = min(n, s + CHUNK)
                 xs = np.ascontiguousarray(x[s:e])
@@ -188,6 +236,4 @@ class FaissIVF:
                     False,
                     params,
                 )
-        finally:
-            ivf.parallel_mode = saved
         return D, I

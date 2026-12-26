@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use ivf-tune in your work, please cite it as below."
+type: software
+title: "ivf-tune: per-list routing biases and early stopping for IVF vector indexes"
+authors:
+  - family-names: Hasan
+    given-names: Taimur
+version: 0.3.0.dev0
+# date-released: set on release (YYYY-MM-DD)
+# doi: 10.5281/zenodo.XXXXXXX  (add once the Zenodo archive of a release exists)
+license: Apache-2.0
+repository-code: "https://github.com/tshasan/ivf-tune"
+url: "https://github.com/tshasan/ivf-tune"
+keywords:
+  - vector search
+  - approximate nearest neighbor search
+  - inverted file index
+  - faiss
+references:
+  - type: software
+    title: "centroid-gap: machine-checked worst cases for centroid routing in IVF indexes"
+    authors:
+      - family-names: Hasan
+        given-names: Taimur
+    repository-code: "https://github.com/tshasan/centroid-gap"
+  - type: conference-paper
+    title: "Early Exit Strategies for Approximate k-NN Search in Dense Retrieval"
+    authors:
+      - family-names: Busolin
+        given-names: Francesco
+      - family-names: Lucchese
+        given-names: Claudio
+      - family-names: Nardini
+        given-names: Franco Maria
+      - family-names: Orlando
+        given-names: Salvatore
+      - family-names: Perego
+        given-names: Raffaele
+      - family-names: Trani
+        given-names: Salvatore
+    collection-title: "Proceedings of the 33rd ACM International Conference on Information and Knowledge Management (CIKM 2024)"
+    year: 2024
+    identifiers:
+      - type: other
+        value: "arXiv:2408.04981"

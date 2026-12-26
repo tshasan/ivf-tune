@@ -1,39 +1,90 @@
 # ivf-tune
 
-Make an existing Faiss IVF index faster without rebuilding it. On 10 million Text-to-Image vectors, its two changes together cut search time by 12% at 95% recall@10 and by 16% at 99%. The first one alone cut 6%.
+[![PyPI](https://img.shields.io/pypi/v/ivf-tune)](https://pypi.org/project/ivf-tune/)
+[![CI](https://github.com/tshasan/ivf-tune/actions/workflows/ci.yml/badge.svg)](https://github.com/tshasan/ivf-tune/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/pypi/pyversions/ivf-tune)](https://pypi.org/project/ivf-tune/)
+[![License](https://img.shields.io/pypi/l/ivf-tune)](LICENSE)
+<!-- DOI badge: add once the Zenodo archive of a release exists. -->
 
-```python
-tuning = ivf_tune.fit(index, sample_queries)
-D, I = ivf_tune.search(index, tuning, queries, k=10)
-```
+Tune an existing Faiss IVF index so it does less work at the same recall, without rebuilding it. On 10M Text-to-Image vectors (Faiss `IVF16384,SQ8`, 12 threads), per-list biases plus per-query early stopping cut batched search time by 13.1% at 95% recall@10 (median of three timing sessions, one index seed, read at exactly 0.95). One query at a time on one core it is slower than plain Faiss. On 1M-vector benchmarks, the biases alone cut distance computations by 6–12% on 3 of 7 datasets and change nothing on the other 4.
 
-It does two things:
+## Why
 
-- **Fits one number per list** (4 bytes each), so a query finds the lists holding its neighbors sooner. At the same recall, that took 7–12% less work on three of seven public benchmarks. On the other four it finds nothing to gain and leaves Faiss exactly as it was, so trying it is free.
-- **Stops each query early** once its top 10 stops changing ([experimental](https://github.com/tshasan/ivf-tune/blob/main/docs/how-to.md#stop-each-query-early)). This is the patience rule of [Busolin et al. (CIKM 2024)](https://arxiv.org/abs/2408.04981). It took 6–26% less work on all seven.
-
-Why this works: an IVF index picks lists by their centroids, and a centroid is an average that can hide the list's nearest point. [centroid-gap](https://github.com/tshasan/centroid-gap) proves how much that can cost.
-
-## Install
-
-```sh
-pip install "ivf-tune[faiss]"     # with faiss-cpu; or bring your own Faiss build (GPU, conda)
-pip install ivf-tune              # numpy only: fit biases for any engine from arrays
-```
+- **One number per list.** `fit` learns a bias per list (4 bytes each) from a sample of real queries, so a query reaches the lists holding its neighbors sooner. Tuned and checked on held-out queries, that saved 6–12% of the work at 95% recall@10 on Text-to-Image, DEEP and MS Turing.
+- **Safe to try.** The biases are kept only if they pass three checks on queries the fit never saw. On SIFT, GloVe, NYTimes and MS SpaceV they did not, and `search` then calls `index.search` unchanged.
+- **Early stopping, credited.** Optional per-query stopping (a variant of the patience rule of [Busolin et al., CIKM 2024](https://arxiv.org/abs/2408.04981)) stops a query once its top-k stops changing. With parameters tuned on held-out queries, patience alone saved 6–26% of the work at 95% recall@10 on all seven 1M datasets, and 18–21% together with the biases where they are kept, compared with Faiss at the recall each one reached. Most of the stopping gain is the patience rule's, not ivf-tune's. A learned per-query budget (LAET-style, not part of ivf-tune) saved more on six of the seven datasets but can do more work than plain Faiss (MS Turing at 99%: +7.1%); patience never did.
 
 ## Quick start
 
 ```python
-import faiss, ivf_tune
+import faiss
+import numpy as np
 
-index = faiss.read_index("my_index.faiss")  # any IndexIVF*, inner product or L2
-tuning = ivf_tune.fit(index, sample_queries)  # 20,000 or more real queries
+import ivf_tune
+
+# Synthetic data with clusters of very different sizes; use your own index and queries instead.
+rng = np.random.default_rng(0)
+centers = 1.5 * rng.normal(size=(64, 32))
+weights = rng.pareto(0.8, 64) + 0.05
+xb = (
+    centers[rng.choice(64, size=100_000, p=weights / weights.sum())] + rng.normal(size=(100_000, 32))
+).astype("float32")
+xq = (centers[rng.integers(0, 64, 25_000)] + rng.normal(size=(25_000, 32))).astype("float32")
+index = faiss.index_factory(32, "IVF256,Flat")
+index.train(xb)
+index.add(xb)
+
+tuning = ivf_tune.fit(index, xq[:20_000])  # a sample of real queries: 20,000 or more
+print(tuning.report.routing.value, tuning.nprobe, f"{tuning.report.work_change:+.1%} work")
 tuning.save("tuning.npz")
 
-D, I = ivf_tune.search(index, tuning, queries, k=10)  # same (D, I) as index.search
+D, I = ivf_tune.search(index, tuning, xq[20_000:], k=10)  # same (D, I) as index.search
 ```
 
-If the biases don't help on your data, `fit` keeps the plain centroids and `search` calls `index.search` unchanged.
+On i.i.d. data with even list sizes, `fit` usually keeps the plain centroids; that is the safe outcome, not an error. `tuning.report.reason` says why. More in [`examples/`](examples/): compressed indexes, exporting a plain Faiss index, early stopping, and engines other than Faiss.
+
+### Serve with plain Faiss (IVF-Flat)
+
+```python
+native = ivf_tune.apply(index, tuning)  # an ordinary faiss.IndexIVFFlat, nprobe preset
+faiss.write_index(native, "tuned.faiss")  # load it from C++, Python or any Faiss binding
+```
+
+`apply` gives exactly the results of `ivf_tune.search`, with no ivf-tune at query time. It shares the original index's lists, so after adding vectors to the original, call `apply` again.
+
+## Supported indexes
+
+| Index | `fit` | `search` | `apply` (plain Faiss file) | Early stopping |
+|---|---|---|---|---|
+| `IndexIVFFlat`, L2 or inner product | yes | yes | yes | yes |
+| `IndexIVFScalarQuantizer`, `IndexIVFPQ`, `IndexIVFPQFastScan` | yes, with `base=` vectors or `truth=` ids | yes | no: use `search` | yes |
+| IVF with a non-flat coarse quantizer (e.g. HNSW) | yes | yes; routing scans all centroids | flat lists only | yes |
+| Wrapped (`IndexIDMap`, `IndexPreTransform`, `IndexRefine`) | pass `faiss.extract_index_ivf(index)` and apply the wrapper yourself | | | |
+| GPU indexes | move to CPU with `faiss.index_gpu_to_cpu` | | | |
+| Other engines (LanceDB, pgvector, cuVS, ScaNN, ...) via `ArrayBackend` | yes, recall by list coverage | `route()` gives the lists to scan | | |
+
+## Install
+
+```sh
+pip install "ivf-tune[faiss]"     # with faiss-cpu
+pip install ivf-tune              # numpy only: bring your own Faiss build (conda, GPU), or fit for other engines
+```
+
+Python 3.10 to 3.13; numpy 1.26 or newer (2.1 on Python 3.13); faiss-cpu 1.9.0.post1 or newer.
+
+## When it helps
+
+The biases pay off when list sizes are uneven and queries do not come from the same distribution as the stored vectors: text queries against image vectors (Text-to-Image), web queries against passages (MS Turing). When queries look like the data and lists are balanced (SIFT, GloVe), the fit finds nothing and declines. A tuning stores the index size it was fitted at and warns when the index has grown or shrunk by more than 20%: refit then, and when traffic shifts or the index is retrained (a tuning refuses an index with different centroids).
+
+## Early stopping (experimental)
+
+```python
+stop = ivf_tune.Patience(4, chunk=8, max_probes=512)  # tune patience on held-out queries
+D, I, probes = ivf_tune.search(index, tuning, xq[20_000:], k=10, stop=stop, return_probes=True)
+tuning = tuning.with_stopping(stop)  # saved with the tuning, used by search by default
+```
+
+It runs as several Faiss `search_preassigned` calls per batch, so it saves time only when scanning lists dominates. At 90% recall on the 10M index above it was 6.0% slower than plain Faiss, and one query at a time it is slower at every target (p99 latency +135% at 95%). With 4-bit fast-scan PQ (`IVF16384,PQ100x4fs`, 1,000 reranked candidates) it was about 6.4 times slower at 95% even though it scanned 15.5% fewer vectors. A stop inside Faiss's scan loop would remove that overhead.
 
 ## Results
 
@@ -42,28 +93,57 @@ If the biases don't help on your data, `fit` keeps the plain centroids and `sear
   <img alt="Work vs recall@10 on seven datasets. ivf-tune is below Faiss on Text-to-Image, DEEP and MS Turing, and identical elsewhere." src="https://raw.githubusercontent.com/tshasan/ivf-tune/main/benchmarks/results/work-light.svg">
 </picture>
 
-Work per query at equal recall@10 vs Faiss's own routing. IVF-Flat, 1,024 lists, held-out test queries, mean of 3 k-means seeds, 95% intervals:
+**Work** (distance computations per query: nlist centroid scores plus the vectors in the opened lists) at 95% recall@10, vs Faiss's own routing. IVF-Flat, 1,024 lists, 10,000 test queries, 3 k-means seeds. Deployable means the probe count and stopping parameters were chosen on held-out queries and then run once on the test queries.
 
-| Dataset | Biases kept | @0.90 | @0.95 | @0.99 | CPU @0.95 |
-|---|---|---|---|---|---|
-| MS Turing-1M (Bing queries) | 3/3 | −11.8% [−12.8, −10.9] | **−11.7%** [−12.6, −10.7] | −8.3% [−9.4, −7.4] | |
-| Text-to-Image-1M (text → image) | 3/3 | −10.1% [−11.1, −9.1] | **−7.1%** [−8.4, −5.7] | −2.6% [−5.1, −0.3] | −9.8% |
-| DEEP-1M | 3/3 | −5.0% [−5.6, −4.5] | **−6.8%** [−7.6, −6.1] | −6.5% [−8.0, −5.3] | −5.2% |
-| MS SpaceV-1M, SIFT-1M, GloVe-100, NYTimes-256 | 0/3 each | 0 | 0 | 0 | +0.2% (SIFT) |
+| Dataset | Biases kept | Biases, deployable (per seed) | Patience, deployable | Patience + biases, deployable |
+|---|---|---|---|---|
+| MS Turing-1M | 3/3 | −10.8%, −12.3%, −11.4% | −6.1% | −17.8% |
+| Text-to-Image-1M | 3/3 | −8.2%, −9.6%, −9.9% | −14.2% | −19.8% |
+| DEEP-1M | 3/3 | −6.2%, −6.6%, −6.5% | −16.6% | −20.8% |
+| MS SpaceV-1M | 0/3 | 0 | −14.3% | (biases declined) |
+| SIFT-1M | 0/3 | 0 | −11.3% | (biases declined) |
+| GloVe-100 | 0/3 | 0 | −25.5% | (biases declined) |
+| NYTimes-256 | 0/3 | 0 | −25.5% | (biases declined) |
 
-CPU is one thread on a Ryzen 5 7600X; with all 12 threads, −8.8% (Text-to-Image) and −6.4% (DEEP). Where the fit declines, `search` calls `index.search` unchanged.
+Patience columns are compared with Faiss at the test recall each rule actually reached ([deployable-at-achieved.md](https://github.com/tshasan/ivf-tune/blob/main/benchmarks/results/deployable-at-achieved.md)). Read that way, deployable patience did less work than Faiss on every dataset at 90%, 95% and 99% recall@10; the smallest saving is MS Turing at 99%, −3.2%. (An earlier comparison against Faiss at the target recall showed SIFT at 90% as +1.3%; that was patience overshooting to recall 0.914, and at equal recall it is −8.8%.) Read at exactly the target recall by interpolating between probe counts on the test queries, the bias savings at 95% are 11.7% (Turing), 7.1% (Text-to-Image) and 6.8% (DEEP); those interpolated figures are in [summary.md](https://github.com/tshasan/ivf-tune/blob/main/benchmarks/results/summary.md) and [stopping.md](https://github.com/tshasan/ivf-tune/blob/main/benchmarks/results/stopping.md), with two-level (index seed × query) 95% intervals in [ci-two-level.md](https://github.com/tshasan/ivf-tune/blob/main/benchmarks/results/ci-two-level.md). On 1M vectors the bias's time saving follows its work saving: on an idle machine, −10.0% (Text-to-Image), −5.7% (DEEP) and 0.0% (SIFT) with 1 thread, and −8.6% and −5.3% with 12 threads.
 
-At 10M vectors (Text-to-Image, IVF16384 with 8-bit scalar codes, one index seed, 12 threads, idle machine), the biases cut search time by 6.1% at 95% recall@10. With per-query stopping as well, time fell 11.8% at 95% and 16.4% at 99% ([details](https://github.com/tshasan/ivf-tune/blob/main/benchmarks/results/impact-t2i-10M-sq8.md)). Method and reproduction: [benchmarks/](https://github.com/tshasan/ivf-tune/blob/main/benchmarks/).
+**Time**, measured on 10M Text-to-Image vectors (`IVF16384,SQ8`, inner product, exact rerank of 20 candidates, 12 threads on a Ryzen 5 7600X, batches of 10,000 queries, median of 3 sessions × 7 repeats on an idle machine, one index seed, interpolated to the exact target recall):
+
+| Target recall@10 | Biases | Patience | Both |
+|---|---|---|---|
+| 0.90 | −7.0% | +6.0% | −0.1% |
+| 0.95 | −6.0% | −9.0% | −13.1% |
+| 0.99 | −2.3% | −14.9% | −16.5% |
+
+This is batched throughput. Searched one query at a time on one pinned core, every arm is slower than plain Faiss: at 95%, p50/p99 latency is 0.70/0.92 ms for Faiss, 0.85/0.97 ms with biases, 1.07/2.17 ms with patience and 1.30/2.92 ms with both. With 4-bit fast-scan PQ every arm is slower too: at 95% the biases add 21.3% and patience makes search about 6.4 times slower ([impact-t2i-10M-pq4.md](https://github.com/tshasan/ivf-tune/blob/main/benchmarks/results/impact-t2i-10M-pq4.md)).
+
+Details: [impact-t2i-10M-sq8.md](https://github.com/tshasan/ivf-tune/blob/main/benchmarks/results/impact-t2i-10M-sq8.md). Method and reproduction: [benchmarks/](https://github.com/tshasan/ivf-tune/blob/main/benchmarks/).
 
 ## Documentation
 
 | | |
 |---|---|
-| [How-to guides](https://github.com/tshasan/ivf-tune/blob/main/docs/how-to.md) | Tune a Faiss index, a compressed index or another engine; add early stopping; use the CLI; refit |
+| [How-to guides](https://github.com/tshasan/ivf-tune/blob/main/docs/how-to.md) | Tune a Faiss index, a compressed index or another engine; export to plain Faiss; add early stopping; use the CLI; refit |
 | [Reference](https://github.com/tshasan/ivf-tune/blob/main/docs/reference.md) | Every public function, class, CLI option and the tuning file format |
 | [About ivf-tune](https://github.com/tshasan/ivf-tune/blob/main/docs/explanation.md) | How the fit works, why it sometimes declines, what the ablations show, and its limits |
-| [Benchmarks](https://github.com/tshasan/ivf-tune/blob/main/benchmarks/README.md) | Datasets, method and how to rerun every number above |
-| [centroid-gap](https://github.com/tshasan/centroid-gap) | The paper and Lean proofs behind it |
+| [Changelog](CHANGELOG.md) | What changed in each release |
+| [centroid-gap](https://github.com/tshasan/centroid-gap) | The paper and Lean proofs behind it: why a centroid can hide its list's nearest point |
+
+## Help
+
+Questions and bug reports: [GitHub issues](https://github.com/tshasan/ivf-tune/issues).
+
+## Citing
+
+If you use ivf-tune, please cite it with the metadata in [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button). If you use early stopping, please also cite Busolin et al., "Early Exit Strategies for Approximate k-NN Search in Dense Retrieval", CIKM 2024.
+
+## Development
+
+```sh
+uv sync
+uv run pytest        # about 20 s on small synthetic indexes
+uv run mypy && uv run ruff check && uv run ruff format --check
+```
 
 ## License
 

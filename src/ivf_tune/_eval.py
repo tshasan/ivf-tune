@@ -68,7 +68,10 @@ def interp_work(curve: Curve, target: float, nlist: int) -> float:
 def per_query_recall(found: I64, truth: I64) -> F64:
     """Share of each query's true top-k present in its result row (ids; -1 never matches)."""
     k = truth.shape[1]
-    hit = (found[:, :, None] == truth[:, None, :]).any(axis=1)
+    hit = np.zeros(truth.shape, dtype=bool)
+    for j in range(found.shape[1]):  # one result column at a time: (n, k) memory, not (n, k, k)
+        hit |= found[:, j : j + 1] == truth
+    hit &= truth >= 0
     r: F64 = hit.sum(axis=1) / k
     return r
 

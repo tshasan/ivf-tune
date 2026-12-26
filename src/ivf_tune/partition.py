@@ -26,7 +26,7 @@ class Partition:
     [c or 2c', b - 0 or b - |c'|^2], so routing is a single top-k inner-product search.
     """
 
-    __slots__ = ("_router", "centroids", "fingerprint", "metric", "mu", "nlist", "sizes")
+    __slots__ = ("_biased", "_router", "centroids", "fingerprint", "metric", "mu", "nlist", "sizes")
 
     def __init__(self, centroids: ArrayLike, sizes: ArrayLike, metric: Metric) -> None:
         if metric not in METRICS:
@@ -49,6 +49,7 @@ class Partition:
         else:
             router = np.hstack([2 * centred, -(centred**2).sum(axis=1, keepdims=True)])
         self._router: F32 = np.ascontiguousarray(router, dtype=np.float32)
+        self._biased: tuple[F32, F32] | None = None
         digest = hashlib.sha256(metric.encode() + c.tobytes()).hexdigest()
         self.fingerprint = f"{self.nlist}:{c.shape[1]}:{digest[:32]}"
 
@@ -82,8 +83,14 @@ class Partition:
         """Augmented router rows; inner product with augment(x) is the routing score."""
         if bias is None or not bias.any():
             return self._router
+        # One-entry memo: a search reuses the same bias for every block and step, and copying the
+        # (nlist, d + 1) router each time dominated small-batch latency.
+        memo = self._biased
+        if memo is not None and (memo[0] is bias or np.array_equal(memo[0], bias)):
+            return memo[1]
         r: F32 = self._router.copy()
         r[:, -1] += bias
+        self._biased = (bias.copy(), r)
         return r
 
     def scores(self, x: F32, bias: F32 | None = None) -> F32:
@@ -112,11 +119,20 @@ class Partition:
         nprobe = max(1, min(int(nprobe), self.nlist))
         xa = self.augment(x)
         score, lists = topk(xa, self.router(bias), nprobe, "ip")
-        plain = self._gathered(xa, lists) if bias is not None and bias.any() else score
+        biased = bias is not None and bool(bias.any())
+        return lists, self.coarse(xa, lists, None if biased else score)
+
+    def coarse(self, xa: F32, lists: I64, plain: F32 | None = None) -> F32:
+        """Plain centroid distances of `lists` (n, w) for augmented queries `xa`, as an IVF scan expects:
+        inner products, or squared L2 distances. `plain`: the unbiased routing scores of those lists,
+        if already known (they are the top-k scores when the bias is zero)."""
+        if plain is None:
+            plain = self._gathered(xa, lists)
         if self.metric == "ip":
-            return lists, plain
+            return plain
         x2 = np.einsum("nd,nd->n", xa[:, :-1], xa[:, :-1])
-        return lists, np.subtract(x2[:, None], plain, dtype=np.float32)
+        out: F32 = np.subtract(x2[:, None], plain, dtype=np.float32)
+        return out
 
     def chunk_rows(self, depth: int = 1) -> int:
         """Queries per chunk so an (rows, nlist, depth) block stays under the dense-cell budget."""

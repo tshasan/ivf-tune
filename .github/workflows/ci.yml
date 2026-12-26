@@ -3,17 +3,96 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:  # release.yml runs the whole suite before it builds
+
+permissions:
+  contents: read
+
+# Actions are pinned by commit; the comment names the release.
 jobs:
-  test:
+  lint:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python: ["3.10", "3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked --python ${{ matrix.python }}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+      - run: uv sync --locked
       - run: uv run ruff check
       - run: uv run ruff format --check
       - run: uv run mypy
-      - run: uv run pytest
+
+  test:
+    name: test (${{ matrix.os }}, py${{ matrix.python }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14, windows-latest]
+        python: ["3.10", "3.13"]
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: ubuntu-latest
+            python: "3.12"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+      - run: uv sync --locked --python ${{ matrix.python }}
+      - run: uv run --no-sync pytest
+
+  deps:
+    name: ${{ matrix.name }} dependencies
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: oldest  # the declared lower bounds: numpy 1.26, faiss-cpu 1.9.0.post1
+            python: "3.10"
+            resolution: lowest-direct
+          - name: latest  # newest releases, ignoring the lock
+            python: "3.13"
+            resolution: highest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+      - run: uv sync --upgrade --resolution ${{ matrix.resolution }} --python ${{ matrix.python }}
+      - run: uv pip list
+      - run: uv run --no-sync pytest  # --no-sync: a plain `uv run` would re-resolve to the default
+
+  no-faiss:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+      - run: uv venv --python 3.12 .nofaiss
+      - run: uv pip install --python .nofaiss . pytest hypothesis
+      - run: .nofaiss/bin/python -c "import sys, ivf_tune; assert 'faiss' not in sys.modules"
+      - run: .nofaiss/bin/python -m pytest tests  # conftest skips the faiss test files
+
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - name: sdist holds only the allow-listed files
+        run: |
+          tar tzf dist/*.tar.gz | sed 's|^[^/]*/||' | grep -v '/$' | sort > sdist.txt
+          cat sdist.txt
+          if grep -vE '^(src/|tests/|examples/|README.md$|LICENSE$|CHANGELOG.md$|CITATION.cff$|pyproject.toml$|PKG-INFO$|\.gitignore$)' sdist.txt; then
+            echo "unexpected files in the sdist"; exit 1
+          fi
+      - name: install the wheel in a clean venv and run the examples
+        run: |
+          uv venv --python 3.12 .wheel
+          uv pip install --python .wheel "$(ls dist/*.whl)[faiss]"
+          cd examples
+          for f in quickstart compressed_index export_native early_stopping other_engine; do
+            ../.wheel/bin/python "$f.py"
+          done
+      - name: the README's Python snippets run as written, in order
+        run: |
+          mkdir readme && cd readme
+          ../.wheel/bin/python -c "import re, pathlib; print('\n'.join(re.findall(r'\`\`\`python\n(.*?)\`\`\`', pathlib.Path('../README.md').read_text(), re.S)))" > snippets.py
+          ../.wheel/bin/python snippets.py

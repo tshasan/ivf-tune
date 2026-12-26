@@ -70,7 +70,12 @@ def candidates(part: Partition, x: F32, labels: I32, cand: int = CAND) -> Candid
     raw = np.take_along_axis(raw, order, axis=1)
     first = np.ones(cc.shape, dtype=bool)
     first[:, 1:] = cc[:, 1:] != cc[:, :-1]
-    target = ((cc[:, :, None] == lab[:, None, :]).sum(axis=2) / k * first).astype(np.float32)
+    # Count, for each candidate, how many of the query's k labels it is, one label column at a time:
+    # memory stays at (n, w) instead of an (n, w, k) boolean block.
+    hits = np.zeros(cc.shape, dtype=np.int64)
+    for j in range(k):
+        hits += cc == lab[:, j : j + 1]
+    target = (hits / k * first).astype(np.float32)
     raw = np.where(first, raw, np.float32(-np.inf)).astype(np.float32)
     return Candidates(np.ascontiguousarray(cc), raw, target, spread)
 

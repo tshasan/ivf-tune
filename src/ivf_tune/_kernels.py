@@ -61,3 +61,17 @@ def topk(x: F32, y: F32, k: int, metric: Metric = "ip") -> tuple[F32, I64]:
             top = np.einsum("nd,nd->n", x[s:e], x[s:e])[:, None] - top
         D[s:e], I[s:e] = top, idx
     return D, I
+
+
+def merge(d0: F32, i0: I64, d1: F32, i1: I64, metric: Metric) -> tuple[F32, I64]:
+    """Merge two sorted (rows, k) result sets into one sorted (rows, k): Faiss's C++ merge, else numpy."""
+    if faiss is not None:
+        out_d, out_i = faiss.merge_knn_results(
+            np.ascontiguousarray(np.stack([d0, d1])),
+            np.ascontiguousarray(np.stack([i0, i1])),
+            keep_max=metric == "ip",
+        )
+        return out_d, out_i
+    md, mi = np.concatenate([d0, d1], axis=1), np.concatenate([i0, i1], axis=1)
+    sel = np.argsort(-md if metric == "ip" else md, axis=1, kind="stable")[:, : d0.shape[1]]
+    return np.take_along_axis(md, sel, axis=1), np.take_along_axis(mi, sel, axis=1)

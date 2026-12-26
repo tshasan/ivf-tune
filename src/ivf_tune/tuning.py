@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass
+import warnings
+from dataclasses import asdict, dataclass, replace
 from enum import Enum
 from os import PathLike
 from pathlib import Path
@@ -15,7 +16,11 @@ from ._fit import Arm
 from ._types import F32, METRICS, Metric
 from .partition import Partition
 
-FORMAT = 2
+FORMAT = 3
+"""Tuning file format written by save(). load() also reads format 2 (ivf-tune 0.2)."""
+READABLE_FORMATS = (2, 3)
+NTOTAL_DRIFT = 0.2
+"""Tuning.check warns when the index holds this much more or fewer vectors than at fit time."""
 
 
 class Routing(str, Enum):
@@ -25,6 +30,30 @@ class Routing(str, Enum):
     """Centroid score plus the learned per-list bias."""
     CENTROIDS = "centroids"
     """Plain centroid score (all-zero bias): the biases did not pass the checks."""
+
+
+@dataclass(frozen=True)
+class Patience:
+    """Per-query early stopping (the patience rule of Busolin et al., CIKM 2024, in a variant).
+
+    Lists are opened in routing order, `chunk` at a time. A query stops once `patience` consecutive
+    steps leave its running top-`stop_k` unchanged, or after `max_probes` lists. Unlike the original
+    rule, any change of the top-`stop_k` resets the count (overlap threshold 1), and the count moves in
+    steps of `chunk` lists, so every query opens at least (patience + 1) x chunk lists (or max_probes).
+    """
+
+    patience: int
+    chunk: int = 8
+    max_probes: int = 512
+    stop_k: int | None = None
+    """A step counts as a change only if it alters the running top-stop_k (default: all k). Set it to
+    the final answer size when k is a larger candidate pool for reranking."""
+
+    def __post_init__(self) -> None:
+        if min(self.patience, self.chunk, self.max_probes) < 1:
+            raise ValueError("patience, chunk and max_probes must be at least 1")
+        if self.stop_k is not None and self.stop_k < 1:
+            raise ValueError(f"stop_k must be at least 1; got {self.stop_k}")
 
 
 @dataclass(frozen=True)
@@ -108,55 +137,100 @@ class Report:
 
 @dataclass(frozen=True, eq=False)
 class Tuning:
-    """Per-list biases and a probe count for one index, identified by its centroid fingerprint."""
+    """Per-list biases and a probe count for one index, identified by its centroid fingerprint.
+
+    ntotal: vectors in the index at fit time (None for tunings from ivf-tune 0.2); check() warns when
+    the index has grown or shrunk a lot since, because the right biases depend on list sizes.
+    stopping: optional per-query early stopping that ivf_tune.search applies by default.
+    """
 
     bias: F32
     nprobe: int
     metric: Metric
     fingerprint: str
     report: Report | None = None
+    ntotal: int | None = None
+    stopping: Patience | None = None
 
     @classmethod
     def centroids(cls, partition: Partition, nprobe: int) -> Tuning:
         """The plain nearest-centroid routing at `nprobe`, as a tuning."""
-        return cls(partition.zero_bias(), int(nprobe), partition.metric, partition.fingerprint)
+        return cls(
+            partition.zero_bias(),
+            int(nprobe),
+            partition.metric,
+            partition.fingerprint,
+            ntotal=partition.ntotal,
+        )
 
     @property
     def uses_bias(self) -> bool:
         return bool(np.any(self.bias != 0))
 
+    def with_stopping(self, stopping: Patience | None) -> Tuning:
+        """A copy of this tuning that ivf_tune.search runs with `stopping` (None: fixed nprobe)."""
+        return replace(self, stopping=stopping)
+
     def check(self, partition: Partition) -> None:
-        """ValueError unless this tuning was fitted on an index with `partition`'s centroids."""
+        """ValueError unless this tuning was fitted on an index with `partition`'s centroids.
+
+        UserWarning if the index now holds more than 20% more or fewer vectors than at fit time."""
         if self.fingerprint != partition.fingerprint or self.metric != partition.metric:
             raise ValueError("this tuning was fitted on a different index (centroids or metric differ)")
         partition.check_bias(self.bias)
+        if self.ntotal and abs(partition.ntotal / self.ntotal - 1) > NTOTAL_DRIFT:
+            warnings.warn(
+                f"the index holds {partition.ntotal:,} vectors but this tuning was fitted at "
+                f"{self.ntotal:,}; list sizes have changed, so refit the tuning",
+                UserWarning,
+                stacklevel=3,
+            )
 
     def save(self, path: str | PathLike[str]) -> Path:
         """Write the tuning as .npz (suffix added if missing) and return the path written."""
+        from . import __version__
+
         p = Path(path)
         if p.suffix != ".npz":
             p = p.with_name(p.name + ".npz")
         report = "null" if self.report is None else json.dumps(self.report.to_dict())
+        stopping = "null" if self.stopping is None else json.dumps(asdict(self.stopping))
         np.savez(
             p,
             format=FORMAT,
+            version=__version__,
             bias=self.bias,
             nprobe=self.nprobe,
             metric=self.metric,
             fingerprint=self.fingerprint,
+            ntotal=-1 if self.ntotal is None else self.ntotal,
+            stopping=stopping,
             report=report,
         )
         return p
 
     @classmethod
     def load(cls, path: str | PathLike[str]) -> Tuning:
+        """Read a tuning written by save() (format 3) or by ivf-tune 0.2 (format 2)."""
         with np.load(path, allow_pickle=False) as z:
-            if "format" not in z or int(z["format"]) != FORMAT:
-                raise ValueError(f"{path}: not an ivf_tune tuning of format {FORMAT}")
+            if "format" not in z or int(z["format"]) not in READABLE_FORMATS:
+                raise ValueError(
+                    f"{path}: not an ivf_tune tuning of format {' or '.join(map(str, READABLE_FORMATS))}"
+                )
             metric = str(z["metric"])
             if metric not in METRICS:
                 raise ValueError(f"{path}: unknown metric {metric!r}")
             report = json.loads(str(z["report"]))
             bias = np.ascontiguousarray(z["bias"], dtype=np.float32)
             parsed = None if report is None else Report.from_dict(report)
-            return cls(bias, int(z["nprobe"]), metric, str(z["fingerprint"]), parsed)
+            ntotal = int(z["ntotal"]) if "ntotal" in z else -1
+            stopping = json.loads(str(z["stopping"])) if "stopping" in z else None
+            return cls(
+                bias,
+                int(z["nprobe"]),
+                metric,
+                str(z["fingerprint"]),
+                parsed,
+                ntotal=None if ntotal < 0 else ntotal,
+                stopping=None if stopping is None else Patience(**stopping),
+            )
