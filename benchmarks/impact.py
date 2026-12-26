@@ -7,8 +7,10 @@ Stages (each cached under data/cache/t2i-10M/, skipped if present; run heavy one
   build   IVF16384,PQ100x4fs (inner product), coarse k-means and PQ trained on a 1M random sample
   fit     ivf_tune biases on the fit queries (list coverage; the PQ index cannot reach 0.95 unreranked)
   sweep   real searches for every arm on the test queries: recall@10 after rerank, probes, work
-  time    12-thread throughput at the settings that bracket each recall target (idle machine only)
-  report  QPS and cost at exactly equal recall -> results/impact-t2i-10M.{json,md}
+  time    12-thread throughput at the settings that bracket each recall target (idle machine only);
+          one file per session (--session), repeats with foreign-CPU accounting
+  latency batch-1 per-query latency of every timed call, 1,000 fixed test queries (idle machine only)
+  report  QPS and cost at exactly equal recall over all sessions -> results/impact-t2i-10M-{config}.{json,md}
 
 Every arm uses the same pipeline after its list scan: k' = k_factor * 10 PQ candidates, reranked
 exactly with Faiss's IndexFlat.compute_distance_subset (the call IndexRefineFlat makes). k_factor is
@@ -47,10 +49,23 @@ import numpy as np  # noqa: E402
 import ivf_tune  # noqa: E402
 from ivf_tune.api import _split  # noqa: E402
 from ivf_tune.backends.arrays import ArrayBackend  # noqa: E402
+from ivf_tune.partition import Partition  # noqa: E402
 from ivf_tune.stopping import search_patience  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import CACHE, DATA, RESULTS, TARGETS, TEST_QUERIES, _disjoint, fbin, interp_at  # noqa: E402
+from common import (  # noqa: E402
+    CACHE,
+    DATA,
+    RESULTS,
+    TARGETS,
+    TEST_QUERIES,
+    ForeignCPU,
+    _disjoint,
+    fbin,
+    idle_guard,
+    interp_at,
+    provenance,
+)
 
 faiss.omp_set_num_threads(THREADS)
 
@@ -70,7 +85,10 @@ INDEX_FILE = OUT / f"ivf{NLIST}_pq{PQ_M}x4fs.index"  # built by stage_build; the
 RUN_INDEX = OUT / CONFIGS[CONFIG][0]  # the index the sweep and timing search
 NPROBE_GRID = (4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024)
 PAT_GRID = (1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24, 32, 48, 64, 96)
-STAGES = ("truth", "build", "fit", "sweep", "time", "report")
+STAGES = ("truth", "build", "fit", "sweep", "time", "latency", "report")
+FOREIGN_LIMIT, MAX_TRIES, RETRY_WAIT = 0.04, 5, 30.0  # share of all CPUs other processes may use during one timed repeat
+LATENCY_QUERIES = 1000
+T0 = time.perf_counter()
 
 
 def log(msg: str) -> None:
@@ -205,6 +223,21 @@ def stage_fit() -> dict[str, Any]:
     return info
 
 
+_ROUTER_MEMO: dict[tuple[int, bytes], Any] = {}
+
+
+class _MemoRouterPartition(Partition):
+    __slots__ = ()
+
+    def router(self, bias: Any = None) -> Any:
+        if bias is None or not np.any(bias):
+            return super().router(None)
+        key = (id(self), np.ascontiguousarray(bias, dtype=np.float32).tobytes())
+        if key not in _ROUTER_MEMO:
+            _ROUTER_MEMO[key] = super().router(bias)
+        return _ROUTER_MEMO[key]
+
+
 class Pipeline:
     """Loads the index, the rerank store and the tuning once; runs every arm the same way."""
 
@@ -213,6 +246,7 @@ class Pipeline:
         self.ivf = faiss.read_index(str(RUN_INDEX))
         self.backend = ivf_tune.as_backend(self.ivf)
         self.part = self.backend.partition
+        self._memo_router()
         self.sizes = self.part.sizes.astype(np.float64)
         self.tuning = ivf_tune.Tuning.load(OUT / "tuning.npz")
         self.zero = self.part.zero_bias()
@@ -221,6 +255,13 @@ class Pipeline:
         for s in range(0, N, 1_000_000):
             self.flat.add(np.ascontiguousarray(xb[s : s + 1_000_000]))
         log(f"pipeline loaded in {time.perf_counter() - t0:.0f}s")
+
+    def _memo_router(self) -> None:
+        """Benchmark-side fix: ivf_tune 0.2.0's Partition.router copies the whole (nlist, d+1) router on
+        every call with a nonzero bias (13 MB here, about 0.5 ms), which dominates batch-1 latency. The
+        partition's class is switched to a slot-compatible subclass that caches the biased router per
+        bias; the routing it returns is identical."""
+        self.part.__class__ = _MemoRouterPartition
 
     def rerank(self, x: np.ndarray, cand: np.ndarray) -> np.ndarray:
         n, kp = cand.shape
@@ -355,52 +396,141 @@ def stage_sweep(pipe: Pipeline) -> dict[str, Any]:
     return res
 
 
-def stage_time(pipe: Pipeline, sweep: dict[str, Any], repeats: int) -> dict[str, Any]:
-    out = OUT / f"timing-{CONFIG}.json"
-    if out.exists():
-        return json.loads(out.read_text())
-    _, test = queries()
-    kf, pmax = sweep["k_factor"], sweep["pmax"]
-    calls = []
+def timing_calls(sweep: dict[str, Any]) -> list[tuple[str, int]]:
+    """Settings that bracket each target for every arm; zero_bias at its sweep points and at Faiss's
+    bracketing nprobes (same lists as Faiss, so Faiss's recall applies)."""
+    calls: list[tuple[str, int]] = []
+    brackets: dict[str, set[int]] = {}
     for arm in ("faiss", "zero_bias", "bias", "patience", "both"):
         pts = sorted(sweep["arms"][arm], key=lambda p: p["recall"])
-        need = set()
+        need: set[int] = set()
         for t in TARGETS:
             for a, b in itertools.pairwise(pts):
                 if a["recall"] < t <= b["recall"]:
                     need |= {a["setting"], b["setting"]}
-        if arm == "zero_bias":
-            need = {p["setting"] for p in pts}
-        calls += [(arm, s) for s in sorted(need)]
-    # idle machine: wait (max 10 min) for the 1-minute load to fall below 0.5
-    for _ in range(60):
-        if os.getloadavg()[0] < 0.5:
-            break
-        time.sleep(10)
-    load_before = os.getloadavg()
-    assert load_before[0] < 0.5, f"machine busy (load {load_before}); timing refused"
-    for arm, s in calls:  # warmup
+        brackets[arm] = need
+    brackets["zero_bias"] = {p["setting"] for p in sweep["arms"]["zero_bias"]} | brackets["faiss"]
+    for arm in ("faiss", "zero_bias", "bias", "patience", "both"):
+        calls += [(arm, s) for s in sorted(brackets[arm])]
+    return calls
+
+
+def stage_time(pipe: Pipeline, sweep: dict[str, Any], repeats: int, session: str) -> dict[str, Any]:
+    out = OUT / f"timing-{CONFIG}.s{session}.json"
+    if out.exists():
+        return json.loads(out.read_text())
+    _, test = queries()
+    kf, pmax = sweep["k_factor"], sweep["pmax"]
+    calls = timing_calls(sweep)
+    for arm, s in calls:  # warmup, before the idle check so its own load can decay
         pipe.run(arm, s, test[:500], kf, pmax)
-    rng = np.random.default_rng(1)
+    guard = idle_guard(load_limit=0.5, foreign_limit=FOREIGN_LIMIT)
+    load_before = os.getloadavg()
+    t0 = time.perf_counter()
+    rng = np.random.default_rng(int(session) if session.isdigit() else 1)
     wall: dict[str, list[float]] = {f"{a}@{s}": [] for a, s in calls}
+    reps: list[dict[str, Any]] = []
     gc.disable()
     try:
-        for _ in range(repeats):
-            for i in rng.permutation(len(calls)):
-                arm, s = calls[i]
-                w0 = time.perf_counter()
-                pipe.run(arm, s, test, kf, pmax)
-                wall[f"{arm}@{s}"].append(time.perf_counter() - w0)
+        for r in range(repeats):
+            for attempt in range(1, MAX_TRIES + 1):
+                fc = ForeignCPU()
+                fc.start()
+                w_rep: dict[str, float] = {}
+                for i in rng.permutation(len(calls)):
+                    arm, s = calls[i]
+                    w0 = time.perf_counter()
+                    pipe.run(arm, s, test, kf, pmax)
+                    w_rep[f"{arm}@{s}"] = time.perf_counter() - w0
+                f = fc.stop()
+                ok = f["foreign_share"] <= FOREIGN_LIMIT
+                info = {**f, "repeat": r, "attempt": attempt, "loadavg": list(os.getloadavg())}
+                if ok or attempt == MAX_TRIES:
+                    reps.append({**info, "kept": True, "flagged": not ok})
+                    break
+                reps.append({**info, "kept": False})
+                log(f"repeat {r} attempt {attempt}: foreign CPU {f['foreign_share']:.1%}, redone")
+                time.sleep(RETRY_WAIT)
+            for k, v in w_rep.items():
+                wall[k].append(v)
+            log(f"session {session} repeat {r + 1}/{repeats}: foreign CPU {f['foreign_share']:.2%}")
     finally:
         gc.enable()
     res = {
+        "session": session,
         "calls": calls,
         "wall_seconds": wall,
         "repeats": repeats,
         "queries_per_call": len(test),
         "load_before": load_before,
         "load_after": os.getloadavg(),
+        "idle_guard": guard,
+        "repeat_foreign_cpu": reps,
+        "flagged_repeats": sum(1 for r in reps if r.get("flagged")),
         "env": environment(),
+        "provenance": provenance(t0, {"threads": THREADS, "config": CONFIG}, load_before),
+    }
+    out.write_text(json.dumps(res, indent=1))
+    return res
+
+
+def stage_latency(pipe: Pipeline, sweep: dict[str, Any]) -> dict[str, Any]:
+    """Batch-1 latency: each of LATENCY_QUERIES fixed test queries searched alone, per timed call.
+
+    Patience really exits early per query here. Run with IMPACT_THREADS=1 IMPACT_CPUS=5: Faiss does not
+    split one query's scan over threads (it parallelises over queries), so one pinned core is the
+    well-defined per-query latency."""
+    out = OUT / f"latency-{CONFIG}-{THREADS}t.json"
+    if out.exists():
+        return json.loads(out.read_text())
+    _, test = queries()
+    kf, pmax = sweep["k_factor"], sweep["pmax"]
+    rows = np.sort(np.random.default_rng(7).choice(len(test), LATENCY_QUERIES, replace=False))
+    x = np.ascontiguousarray(test[rows])
+    calls = timing_calls(sweep)
+    for arm, s in calls:  # warmup
+        for i in range(5):
+            pipe.run(arm, s, x[i : i + 1], kf, pmax)
+    guard = idle_guard(load_limit=0.5, foreign_limit=FOREIGN_LIMIT)
+    load_before = os.getloadavg()
+    t0 = time.perf_counter()
+    res_calls: dict[str, Any] = {}
+    order = np.random.default_rng(3).permutation(len(calls))
+    gc.disable()
+    try:
+        for j in order:
+            arm, s = calls[j]
+            fc = ForeignCPU()
+            fc.start()
+            ms = np.empty(LATENCY_QUERIES)
+            for i in range(LATENCY_QUERIES):
+                w0 = time.perf_counter()
+                pipe.run(arm, s, x[i : i + 1], kf, pmax)
+                ms[i] = (time.perf_counter() - w0) * 1e3
+            f = fc.stop()
+            res_calls[f"{arm}@{s}"] = {
+                "mean_ms": float(ms.mean()),
+                "p50_ms": float(np.percentile(ms, 50)),
+                "p90_ms": float(np.percentile(ms, 90)),
+                "p99_ms": float(np.percentile(ms, 99)),
+                "max_ms": float(ms.max()),
+                "foreign_share": f["foreign_share"],
+                "ms": np.round(ms, 4).tolist(),
+            }
+            log(f"latency {arm}@{s}: p50 {res_calls[f'{arm}@{s}']['p50_ms']:.2f} ms, p99 {res_calls[f'{arm}@{s}']['p99_ms']:.2f} ms")
+    finally:
+        gc.enable()
+    res = {
+        "threads": THREADS,
+        "cpus": os.environ.get("IMPACT_CPUS", ""),
+        "queries": LATENCY_QUERIES,
+        "query_rows_seed": 7,
+        "calls": res_calls,
+        "load_before": load_before,
+        "load_after": os.getloadavg(),
+        "idle_guard": guard,
+        "env": environment(),
+        "provenance": provenance(t0, {"threads": THREADS, "config": CONFIG}, load_before),
     }
     out.write_text(json.dumps(res, indent=1))
     return res
@@ -427,32 +557,62 @@ def environment() -> dict[str, Any]:
     }
 
 
-def stage_report(sweep: dict[str, Any], timing: dict[str, Any], usd_per_vcpu_hour: float) -> None:
-    n = timing["queries_per_call"]
-    med = {k: float(np.median(v)) for k, v in timing["wall_seconds"].items()}
+def stage_report(sweep: dict[str, Any], sessions: list[dict[str, Any]], usd_per_vcpu_hour: float) -> None:
+    n = sessions[0]["queries_per_call"]
+    vcpus = int(sessions[0]["env"]["threads"])
+    lat_file = OUT / f"latency-{CONFIG}-1t.json"
+    latency = json.loads(lat_file.read_text()) if lat_file.exists() else None
+    pooled: dict[str, list[float]] = {}
+    for t in sessions:
+        for k, v in t["wall_seconds"].items():
+            pooled.setdefault(k, []).extend(v)
+    med = {k: float(np.median(v)) for k, v in pooled.items()}
+    per_session = [{k: float(np.median(v)) for k, v in t["wall_seconds"].items()} for t in sessions]
+    faiss_pts = sweep["arms"]["faiss"]
+
+    def arm_points(arm: str, table: dict[str, float], field: str = "sec") -> list[dict[str, Any]]:
+        if arm == "zero_bias":  # zero_bias opens Faiss's lists: Faiss's recall, at Faiss's timed nprobes only
+            timed = {int(k.split("@")[1]) for k in table if k.startswith("faiss@")}
+            src = [p for p in faiss_pts if p["setting"] in timed]
+        else:
+            src = sweep["arms"][arm]
+        return [{**p, field: table[f"{arm}@{p['setting']}"]} for p in src if f"{arm}@{p['setting']}" in table]
+
+    def at(arm: str, table: dict[str, float], t: float, field: str = "sec") -> float | None:
+        pts = arm_points(arm, table, field)
+        return curve(pts, field, t) if len(pts) >= 2 else None
+
     rows = []
-    for arm in ("faiss", "bias", "patience", "both"):
-        pts = []
-        for p in sweep["arms"][arm]:
-            key = f"{arm}@{p['setting']}"
-            if key in med:
-                pts.append({**p, "sec": med[key]})
+    for arm in ("faiss", "zero_bias", "bias", "patience", "both"):
         for t in TARGETS:
-            sec = curve(pts, "sec", t)
-            work = curve(sweep["arms"][arm], "work", t)
-            rows.append({"arm": arm, "target": t, "sec_per_batch": sec, "work": work})
+            sec = at(arm, med, t)
+            work_src = faiss_pts if arm == "zero_bias" else sweep["arms"][arm]
+            row: dict[str, Any] = {"arm": arm, "target": t, "sec_per_batch": sec, "work": curve(work_src, "work", t)}
+            row["session_sec"] = [at(arm, ps, t) for ps in per_session]
+            if latency:
+                for q in ("p50_ms", "p99_ms", "mean_ms"):
+                    row[q] = at(arm, {k: v[q] for k, v in latency["calls"].items()}, t, q)
+            rows.append(row)
     base_by_t = {r["target"]: r for r in rows if r["arm"] == "faiss"}
     for r in rows:
         b = base_by_t[r["target"]]
         ok = r["sec_per_batch"] is not None and b["sec_per_batch"] is not None
         r["qps"] = n / r["sec_per_batch"] if r["sec_per_batch"] else None
         r["time_change"] = r["sec_per_batch"] / b["sec_per_batch"] - 1 if ok else None
+        sc = [
+            x / y - 1
+            for x, y in zip(r["session_sec"], b["session_sec"], strict=True)
+            if x is not None and y is not None
+        ]
+        r["time_change_sessions"] = sc
+        r["time_change_session_min_max"] = [min(sc), max(sc)] if sc else None
         r["work_change"] = r["work"] / b["work"] - 1 if r["work"] and b["work"] else None
-        # cost: THREADS vCPUs busy for sec_per_batch per n queries
+        for q in ("p50_ms", "p99_ms"):
+            if r.get(q) is not None and b.get(q):
+                r[f"{q[:3]}_change"] = r[q] / b[q] - 1
         r["usd_per_billion_queries"] = (
-            r["sec_per_batch"] / n * 1e9 * THREADS / 3600 * usd_per_vcpu_hour if r["sec_per_batch"] else None
+            r["sec_per_batch"] / n * 1e9 * vcpus / 3600 * usd_per_vcpu_hour if r["sec_per_batch"] else None
         )
-    # zero-bias path vs Faiss at the same nprobe: Faiss time interpolated linearly in nprobe
     f_pts = sorted((int(k.split("@")[1]), v) for k, v in med.items() if k.startswith("faiss@"))
     f_np, f_sec = np.array([p for p, _ in f_pts], float), np.array([v for _, v in f_pts])
     overhead = {
@@ -460,37 +620,82 @@ def stage_report(sweep: dict[str, Any], timing: dict[str, Any], usd_per_vcpu_hou
         for k, v in med.items()
         if k.startswith("zero_bias@") and f_np[0] <= int(k.split("@")[1]) <= f_np[-1]
     }
+    sess_info = [
+        {
+            "session": t["session"],
+            "repeats": t["repeats"],
+            "load_before": t["load_before"],
+            "load_after": t["load_after"],
+            "flagged_repeats": t.get("flagged_repeats"),
+            "max_foreign_share": max((x["foreign_share"] for x in t.get("repeat_foreign_cpu", []) if x.get("kept")), default=None),
+            "date": t.get("provenance", {}).get("date"),
+            "guard_mode": t.get("idle_guard", {}).get("mode"),
+        }
+        for t in sessions
+    ]
     report = {
         "dataset": NAME,
         "index": {"sq8": f"IVF{NLIST},SQ8", "pq4": f"IVF{NLIST},PQ{PQ_M}x4fs"}[CONFIG]
         + " (inner product) + exact float rerank",
         "k_factor": sweep["k_factor"],
         "patience_chunk": CHUNK,
+        "pmax": sweep["pmax"],
         "rows": rows,
+        "sessions": sess_info,
         "zero_bias_time_overhead": overhead,
         "usd_per_vcpu_hour": usd_per_vcpu_hour,
-        "timing_env": timing["env"],
-        "load_before_after": [timing["load_before"], timing["load_after"]],
+        "timing_env": sessions[0]["env"],
+        "latency": None if latency is None else {"threads": latency["threads"], "cpus": latency["cpus"], "queries": latency["queries"], "load_before": latency["load_before"], "load_after": latency["load_after"]},
+        "provenance": provenance(T0, {"config": CONFIG}),
     }
     (RESULTS / f"impact-t2i-10M-{CONFIG}.json").write_text(json.dumps(report, indent=1) + "\n")
     pct = lambda x: "n/a" if x is None else f"{100 * x:+.1f}%"  # noqa: E731
+    ms = lambda x: "n/a" if x is None else f"{x:.2f}"  # noqa: E731
+    reps = sum(t["repeats"] for t in sessions)
     lines = [
         f"# T2I-10M, {report['index']}",
         "",
         f"10,000 held-out text queries, recall@10 after reranking {sweep['k_factor'] * K} candidates "
-        f"(k_factor {sweep['k_factor']}, chosen for plain Faiss on held-out fit queries). {THREADS} threads, "
-        f"median of {timing['repeats']} timed batches of 10,000 queries, idle machine. Every arm is read at "
-        "exactly the target recall by interpolating between the two settings that bracket it.",
+        f"(k_factor {sweep['k_factor']}, chosen for plain Faiss on held-out fit queries). Patience opens "
+        f"{CHUNK} lists per step and counts patience in steps (patience_chunk = {CHUNK}), up to {sweep['pmax']} lists. "
+        f"Throughput: {vcpus} threads, batches of 10,000 queries, median over {len(sessions)} session(s) x "
+        f"{sessions[0]['repeats']} repeats ({reps} batches per setting), idle-machine guard per session. "
+        "Every arm is read at exactly the target recall by interpolating between the two settings that bracket it. "
+        "zero_bias is ivf-tune's code path with zero biases at Faiss's own nprobe (same lists, same recall).",
         "",
-        "| Target | Arm | QPS | Time vs Faiss | Work vs Faiss | $ per 1B queries |",
-        "|---:|---|---:|---:|---:|---:|",
+    ]
+    if latency:
+        lines += [
+            f"Latency: batch 1, {latency['queries']:,} fixed test queries searched one at a time, {latency['threads']} "
+            f"thread pinned to CPU {latency['cpus'] or 'any'}; p50/p99 interpolated between the bracketing settings "
+            "like the other columns (a quantile of a mixture is not exactly this, so read them as indicative).",
+            "",
+        ]
+    lines += [
+        "| Target | Arm | QPS | Time vs Faiss | Session range | Work vs Faiss | p50 ms | p99 ms | p99 vs Faiss | $ per 1B queries |",
+        "|---:|---|---:|---:|---|---:|---:|---:|---:|---:|",
     ]
     for r in rows:
+        if r["sec_per_batch"] is None and r["work"] is None:
+            continue
         q = "n/a" if r["qps"] is None else f"{r['qps']:,.0f}"
         usd = "n/a" if r["usd_per_billion_queries"] is None else f"{r['usd_per_billion_queries']:,.2f}"
+        mm = r["time_change_session_min_max"]
+        rng_cell = "n/a" if not mm else f"{pct(mm[0])} to {pct(mm[1])}"
         lines.append(
-            f"| {r['target']:.2f} | {r['arm']} | {q} | {pct(r['time_change'])} "
-            f"| {pct(r['work_change'])} | {usd} |"
+            f"| {r['target']:.2f} | {r['arm']} | {q} | {pct(r['time_change'])} | {rng_cell} "
+            f"| {pct(r['work_change'])} | {ms(r.get('p50_ms'))} | {ms(r.get('p99_ms'))} | {pct(r.get('p99_change'))} | {usd} |"
+        )
+    lines += [
+        "",
+        "| Session | Finished | Guard mode | Repeats | Load before | Load after | Max foreign CPU per repeat | Flagged repeats |",
+        "|---|---|---|---:|---|---|---:|---:|",
+    ]
+    for si in sess_info:
+        mf = "n/a" if si["max_foreign_share"] is None else f"{si['max_foreign_share']:.1%}"
+        lines.append(
+            f"| {si['session']} | {si['date'] or 'n/a'} | {si['guard_mode'] or 'none'} | {si['repeats']} | {[round(x, 2) for x in si['load_before']]} "
+            f"| {[round(x, 2) for x in si['load_after']]} | {mf} | {si['flagged_repeats']} |"
         )
     lines += [
         "",
@@ -501,7 +706,7 @@ def stage_report(sweep: dict[str, Any], timing: dict[str, Any], usd_per_vcpu_hou
         "storage and the rest of a serving stack are not included, and the saving does not reduce RAM.",
         "",
         "Zero-bias code-path overhead vs index.search at the same nprobe: "
-        + ", ".join(f"{k.split('@')[1]}: {pct(v)}" for k, v in overhead.items()),
+        + ", ".join(f"{k.split('@')[1]}: {pct(v)}" for k, v in sorted(overhead.items(), key=lambda kv: int(kv[0].split('@')[1]))),
     ]
     (RESULTS / f"impact-t2i-10M-{CONFIG}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
@@ -510,11 +715,14 @@ def stage_report(sweep: dict[str, Any], timing: dict[str, Any], usd_per_vcpu_hou
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stages", default="truth,build,fit,sweep", help=f"comma list of {STAGES}")
-    ap.add_argument("--repeats", type=int, default=5)
+    ap.add_argument("--repeats", type=int, default=7)
+    ap.add_argument("--session", default="1", help="timing session id: timing-{config}.s{session}.json")
     ap.add_argument("--usd-per-vcpu-hour", type=float, default=0.0446)
     args = ap.parse_args()
     stages = args.stages.split(",")
     OUT.mkdir(parents=True, exist_ok=True)
+    if os.environ.get("IMPACT_CPUS"):
+        os.sched_setaffinity(0, {int(c) for c in os.environ["IMPACT_CPUS"].split(",")})
     t0 = time.perf_counter()
     log(f"config {CONFIG}, stages {stages}, {THREADS} threads, load {os.getloadavg()}")
     if "truth" in stages:
@@ -525,8 +733,8 @@ def main() -> None:
     if "fit" in stages:
         log(f"fit: {stage_fit()}")
     pipe = None
-    sweep = timing = None
-    if {"sweep", "time"} & set(stages):
+    sweep = None
+    if {"sweep", "time", "latency"} & set(stages):
         pipe = Pipeline()
     if "sweep" in stages:
         assert pipe is not None
@@ -535,12 +743,22 @@ def main() -> None:
     if "time" in stages:
         assert pipe is not None
         sweep = sweep or json.loads((OUT / f"sweep-{CONFIG}.json").read_text())
-        timing = stage_time(pipe, sweep, args.repeats)
-        log("timing done")
+        stage_time(pipe, sweep, args.repeats, args.session)
+        log(f"timing session {args.session} done")
+    if "latency" in stages:
+        assert pipe is not None
+        sweep = sweep or json.loads((OUT / f"sweep-{CONFIG}.json").read_text())
+        stage_latency(pipe, sweep)
+        log("latency done")
     if "report" in stages:
         sweep = sweep or json.loads((OUT / f"sweep-{CONFIG}.json").read_text())
-        timing = timing or json.loads((OUT / f"timing-{CONFIG}.json").read_text())
-        stage_report(sweep, timing, args.usd_per_vcpu_hour)
+        files = sorted(OUT.glob(f"timing-{CONFIG}.s*.json"))
+        if not files:  # legacy single session (timing-sq8.json, measured before the guard existed)
+            legacy = json.loads((OUT / f"timing-{CONFIG}.json").read_text())
+            files_data = [{**legacy, "session": "legacy"}]
+        else:
+            files_data = [json.loads(f.read_text()) for f in files]
+        stage_report(sweep, files_data, args.usd_per_vcpu_hour)
     log(f"all done in {time.perf_counter() - t0:.0f}s, peak RSS {peak_rss_gb():.1f} GB")
 
 

@@ -3,6 +3,8 @@
 heuristic  bias = -lam * log(list size), lam tuned on the fit queries: the cheap alternative
 fitsize    refit on 2,000 / 5,000 / 20,000 sample queries, 3 random subsets each (index seed 0)
 shift      T2I biases fitted on text queries, tested on 10,000 image vectors outside the index
+grid       28 pre-registered arms (tau_frac x gamma) fitted exactly as ivf_tune.fit fits its 8, scored on the
+           select slice (what fit would choose from) and on the test queries -> results/arm-grid.{json,md}
 """
 
 from __future__ import annotations
@@ -195,7 +197,10 @@ def run(workers: int, threads: int) -> None:
 def summarize() -> None:
     import numpy as np
     from common import CACHE, DATASETS, INDEX_SEEDS, NLIST, RESULTS, TARGETS, K, interp_rows, tag
-    from summarize import boot_counts, ci, fmt_pct
+    from summarize import boot_counts, fmt_pct, two_level_ci
+
+    def ci(per_seed: Any) -> list[float]:  # seed x query two-level interval
+        return two_level_ci(list(per_seed))["ci95_two_level"]
 
     def curve(hits: np.ndarray, work: np.ndarray, counts: np.ndarray | None) -> tuple[np.ndarray, np.ndarray]:
         h = hits.astype(np.float32)
@@ -236,7 +241,7 @@ def summarize() -> None:
             res = {
                 k: {
                     "change": float(np.mean(points[k])),
-                    "ci95": ci(np.mean(rows[k], axis=0)),
+                    "ci95": ci(rows[k]),
                     "seeds": points[k],
                 }
                 for k in rows
@@ -307,17 +312,14 @@ def summarize() -> None:
             )
             for z in shift
         ]
-        boots = np.mean(
-            [
-                change(
-                    curve(z["hits_centroids"], z["work_centroids"], counts),
-                    curve(z["hits_ivf_tune"], z["work_ivf_tune"], counts),
-                    t,
-                )
-                for z in shift
-            ],
-            axis=0,
-        )
+        boots = [
+            change(
+                curve(z["hits_centroids"], z["work_centroids"], counts),
+                curve(z["hits_ivf_tune"], z["work_ivf_tune"], counts),
+                t,
+            )
+            for z in shift
+        ]
         out["shift"][f"{t:.2f}"] = {"change": float(np.mean(pts)), "ci95": ci(boots), "seeds": pts}
         lo, hi = ci(boots)
         md.append(f"| {t:.2f} | {fmt_pct(float(np.mean(pts)))} | [{fmt_pct(lo)}, {fmt_pct(hi)}] |")
@@ -326,17 +328,209 @@ def summarize() -> None:
     (RESULTS / "ablations.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
+GRID_TAUS = (0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0)
+GRID_GAMMAS = (0.0, 0.5, 1.0, 2.0)
+GRID_VERSION = 1
+GRID_DATASETS = ("t2i-1M", "deep-1M", "turing-1M")  # the three where ivf-tune keeps biases
+
+
+def grid_job(name: str, seed: int, nlist: int, threads: int) -> str:
+    """Fit every grid arm on ivf_tune.fit's own fit rows; score each on select, check and test."""
+    import hashlib
+    from concurrent.futures import ThreadPoolExecutor
+
+    import faiss
+    import numpy as np
+    from common import CACHE, TARGETS, K, interp_rows, tag
+    from prepare import coverage_sweep
+    from stopping import load_queries
+    from summarize import boot_counts
+
+    import ivf_tune
+    from ivf_tune._eval import coverage_curve, interp_work
+    from ivf_tune._fit import Arm, candidates, fit_bias
+    from ivf_tune.api import _split
+
+    t = tag(name, seed, nlist)
+    arms = [Arm(a, g) for a in GRID_TAUS for g in GRID_GAMMAS]
+    key = hashlib.sha256(repr([(a.tau_frac, a.gamma, a.lam) for a in arms]).encode()).hexdigest()[:8]
+    out = CACHE / f"{t}.grid.v{GRID_VERSION}.{key}.npz"
+    if out.exists():
+        return f"{out.name}: cached"
+    t0 = time.perf_counter()
+    fit_q, test, _ = load_queries(name)
+    truth = np.load(CACHE / f"{name}.truth.npz")
+    index = faiss.read_index(str(CACHE / f"{t}.index"))
+    backend = ivf_tune.as_backend(index)
+    part = backend.partition
+    meta = json.loads((CACHE / f"{t}.meta.json").read_text())
+    labels = backend.owners(truth["fit"])
+    sel, chk, fit_rows = _split(len(fit_q), 6000, 50_000, seed)  # ivf_tune.fit defaults, seed = index seed
+    assert len(fit_rows) == meta["report"]["fit_queries"] and len(sel) == meta["report"]["select_queries"]
+    cands = candidates(part, fit_q[fit_rows], labels[fit_rows])
+    x_sel, l_sel, x_chk, l_chk = fit_q[sel], labels[sel], fit_q[chk], labels[chk]
+    l_test = backend.owners(truth["test"])
+    sweep = np.load(CACHE / f"{t}.sweep.npz")
+    counts = boot_counts(len(test))
+    n = len(test)
+    hc, wc = sweep["hits_centroids"], sweep["work_centroids"]
+    bc = (counts @ hc.astype(np.float32) / (n * K), counts @ wc / n)
+    fixed_boot = {tt: interp_rows(*bc, tt) for tt in TARGETS}
+    fixed_mean = {tt: float(interp_rows(hc.mean(0)[None] / K, wc.mean(0)[None], tt)[0]) for tt in TARGETS}
+    base_sel = interp_work(coverage_curve(part, x_sel, l_sel, part.zero_bias()), 0.95, part.nlist)
+    base_chk = interp_work(coverage_curve(part, x_chk, l_chk, part.zero_bias()), 0.95, part.nlist)
+
+    def one(arm: Any) -> tuple[Any, ...]:
+        b = fit_bias(cands, part.sizes, arm, 400)
+        sw = interp_work(coverage_curve(part, x_sel, l_sel, b), 0.95, part.nlist)
+        cw = interp_work(coverage_curve(part, x_chk, l_chk, b), 0.95, part.nlist)
+        h, w = coverage_sweep(part, test, l_test, b)
+        mean = {tt: float(interp_rows(h.mean(0)[None] / K, w.mean(0)[None], tt)[0]) for tt in TARGETS}
+        boot = np.stack(
+            [interp_rows(counts @ h.astype(np.float32) / (n * K), counts @ w / n, tt) / fixed_boot[tt] - 1 for tt in TARGETS]
+        ).astype(np.float32)
+        return b, sw, cw, mean, boot
+
+    with ThreadPoolExecutor(max_workers=threads) as pool:
+        res = list(pool.map(one, arms))
+    old = {(r["arm"]["tau_frac"], r["arm"]["gamma"]): r["select_work_interp"] for r in meta["report"]["arms"]}
+    rows = []
+    for arm, (_, sw, cw, mean, _) in zip(arms, res, strict=True):
+        rows.append(
+            {
+                "tau": arm.tau_frac,
+                "gamma": arm.gamma,
+                "select_change": sw / base_sel - 1,
+                "check_change": cw / base_chk - 1,
+                "test_change": {f"{tt:.2f}": mean[tt] / fixed_mean[tt] - 1 for tt in TARGETS},
+                "default_grid_select_work_cached": old.get((arm.tau_frac, arm.gamma)),
+                "select_work": sw,
+            }
+        )
+    repro = [abs(r["select_work"] / r["default_grid_select_work_cached"] - 1) for r in rows if r["default_grid_select_work_cached"]]
+    info = {
+        "index": t,
+        "arms_key": key,
+        "rows": rows,
+        "centroids_select_work": base_sel,
+        "cached_centroids_select_work": meta["report"]["centroids_select_work_interp"],
+        "default_arm_select_reproduction_max_rel_diff": max(repro),
+        "chosen_arm_cached": meta["report"]["chosen_arm"],
+        "routing_cached": meta["routing"],
+        "seconds": time.perf_counter() - t0,
+        "threads": threads,
+    }
+    tmp = out.with_suffix(".tmp.npz")
+    np.savez(tmp, meta=np.array(json.dumps(info)), biases=np.stack([r[0] for r in res]), boot=np.stack([r[4] for r in res]))
+    tmp.rename(out)
+    return f"{t}: grid of {len(arms)} arms in {info['seconds']:.0f}s, default-arm reproduction {max(repro):.1e}"
+
+
+def grid(names: list[str], seeds: list[int], workers: int, threads: int) -> None:
+    from common import NLIST
+
+    ctx = get_context("spawn")
+    t0 = time.perf_counter()
+    jobs_args = [(n, s) for n in names for s in seeds]
+    with ProcessPoolExecutor(workers, mp_context=ctx, initializer=_init_worker, initargs=(threads,)) as pool:
+        jobs = [pool.submit(grid_job, n, s, NLIST, threads) for n, s in jobs_args]
+        failed = 0
+        for f in as_completed(jobs):
+            try:
+                print(" ", f.result(), flush=True)
+            except Exception as error:
+                failed += 1
+                print("  FAILED:", error, flush=True)
+    if failed:
+        raise SystemExit(f"{failed} grid job(s) failed")
+    print(f"grid done in {time.perf_counter() - t0:.0f}s", flush=True)
+
+
+def grid_summarize() -> None:
+    import numpy as np
+    from common import CACHE, DATASETS, INDEX_SEEDS, RESULTS, TARGETS, provenance
+    from summarize import fmt_pct, rounded, two_level_ci
+
+    t0 = time.perf_counter()
+    out: dict[str, Any] = {"grid": {"tau_frac": GRID_TAUS, "gamma": GRID_GAMMAS, "lam": 1e-4}, "indexes": {}}
+    md = [
+        "# Temperature-grid sensitivity: 28 pre-registered arms",
+        "",
+        f"Grid fixed before any result: tau_frac {list(GRID_TAUS)} x gamma {list(GRID_GAMMAS)}, lam 1e-4, 400 Adam "
+        "steps, fitted on the same fit rows as ivf_tune.fit (api._split, seed = index seed). `Select` is the "
+        "fit-data number ivf_tune.fit picks its arm by (interpolated work at 0.95 on 3,000 held-out fit queries). "
+        "Test columns: work change vs centroids at equal test recall (0.95). Chosen = arm with the lowest select "
+        "work over the 28; its rank is among the 28 by test work at 0.95 (1 = best). Accepted = arms whose select "
+        "gain passes fit's 1% check.",
+        "",
+        "| Index | Default-8 choice: test | 28-grid choice (tau, gamma) | Its test change | Best test arm | Worst test arm | Rank of choice | Accepted arms |",
+        "|---|---:|---|---:|---:|---:|---:|---:|",
+    ]
+    chosen_boot: dict[str, dict[float, dict[int, Any]]] = {}
+    for f in sorted(CACHE.glob(f"*.grid.v{GRID_VERSION}.*.npz")):
+        z = np.load(f)
+        info = json.loads(str(z["meta"]))
+        rows = info["rows"]
+        default8 = [i for i, r in enumerate(rows) if r["default_grid_select_work_cached"] is not None]
+        c8 = min(default8, key=lambda i: rows[i]["select_change"])
+        c28 = min(range(len(rows)), key=lambda i: rows[i]["select_change"])
+        test95 = np.array([r["test_change"]["0.95"] for r in rows])
+        rank = int((test95 < test95[c28]).sum()) + 1
+        accepted = sum(r["select_change"] <= -0.01 for r in rows)
+        name, seed = info["index"].rsplit(".seed", 1)
+        chosen_boot.setdefault(name, {})
+        for j, tt in enumerate(TARGETS):
+            chosen_boot[name].setdefault(tt, {})[int(seed)] = z["boot"][c28, j]
+        out["indexes"][info["index"]] = {
+            **info,
+            "chosen8": {"tau": rows[c8]["tau"], "gamma": rows[c8]["gamma"], "test_change": rows[c8]["test_change"]},
+            "chosen28": {"tau": rows[c28]["tau"], "gamma": rows[c28]["gamma"], "test_change": rows[c28]["test_change"]},
+            "best_test_0.95": float(test95.min()),
+            "worst_test_0.95": float(test95.max()),
+            "rank_of_chosen28_by_test": rank,
+            "accepted_arms": accepted,
+        }
+        md.append(
+            f"| {info['index']} | {fmt_pct(rows[c8]['test_change']['0.95'])} | {rows[c28]['tau']}, {rows[c28]['gamma']} "
+            f"| {fmt_pct(test95[c28])} | {fmt_pct(float(test95.min()))} | {fmt_pct(float(test95.max()))} | {rank}/28 | {accepted}/28 |"
+        )
+    md += ["", "## 28-grid choice, mean over index seeds, two-level CI", "", "| Dataset | Target | Change | 95% CI |", "|---|---:|---:|---|"]
+    out["chosen28_pooled"] = {}
+    for name in DATASETS:
+        if name not in chosen_boot or len(chosen_boot[name][TARGETS[0]]) < len(INDEX_SEEDS):
+            continue
+        for tt in TARGETS:
+            pts = [out["indexes"][f"{name}.seed{s}"]["chosen28"]["test_change"][f"{tt:.2f}"] for s in INDEX_SEEDS]
+            c = two_level_ci(chosen_boot[name][tt])["ci95_two_level"]
+            out["chosen28_pooled"].setdefault(name, {})[f"{tt:.2f}"] = {"change": float(np.mean(pts)), "seeds": pts, "ci95_two_level": c}
+            md.append(f"| {name} | {tt:.2f} | {fmt_pct(float(np.mean(pts)))} | [{fmt_pct(c[0])}, {fmt_pct(c[1])}] |")
+    out["provenance"] = provenance(t0)
+    (RESULTS / "arm-grid.json").write_text(json.dumps(rounded(out), indent=1) + "\n")
+    (RESULTS / "arm-grid.md").write_text("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=("run", "summarize"))
+    ap.add_argument("action", choices=("run", "summarize", "grid", "grid-summarize"))
+    ap.add_argument("datasets", nargs="*", help="grid: datasets (default: the three with biases)")
+    ap.add_argument("--seeds", default="0,1,2", help="grid: index seeds")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--threads", type=int, default=0)
     args = ap.parse_args()
     if args.action == "run":
         run(args.workers, args.threads)
-    else:
+    elif args.action == "summarize":
         summarize()
+    elif args.action == "grid":
+        threads = args.threads or max(1, THREADS // args.workers)
+        for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "STOPPING_THREADS"):
+            os.environ[var] = str(threads)
+        grid(args.datasets or list(GRID_DATASETS), [int(x) for x in args.seeds.split(",")], args.workers, threads)
+        grid_summarize()
+    else:
+        grid_summarize()
 
 
 if __name__ == "__main__":

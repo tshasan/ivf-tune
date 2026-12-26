@@ -1,7 +1,8 @@
 """Statistics from prepare.py sweeps and timing.py runs: results/<dataset>.json and results/summary.md.
 
-Work at each target recall is interpolated along the full probe sweep. Intervals are a paired bootstrap
-over test queries: one resample is applied to both routers and every index seed. Timing changes are
+Work at each target recall is interpolated along the full probe sweep. Intervals are a two-level paired
+bootstrap: each resample draws the index seeds with replacement and one resample of the test queries,
+applied to both routers and every drawn seed (two_level_ci). Timing changes are
 paired within each repeat, since the arms ran interleaved in it.
 """
 
@@ -30,6 +31,29 @@ def boot_counts(n: int, seed: int = 0) -> np.ndarray:
 def ci(x: np.ndarray) -> list[float]:
     x = x[np.isfinite(x)]
     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))] if len(x) else [float("nan")] * 2
+
+
+def two_level_ci(per_seed_boot: dict[int, np.ndarray] | list[np.ndarray], seed: int = 1) -> dict[str, Any]:
+    """Hierarchical bootstrap over index seeds and test queries.
+
+    per_seed_boot[s][b] is seed s's statistic on query resample b (the same resample rows for every
+    seed, since the test queries are shared). Resample b draws len(seeds) seeds with replacement and
+    averages their statistic on query resample b, so both seed and query variance enter the interval.
+    With three seeds the seed level is coarse; the seed values and a 3-seed t-interval come with it."""
+    arr = np.stack(list(per_seed_boot.values()) if isinstance(per_seed_boot, dict) else per_seed_boot)
+    s, b = arr.shape
+    rng = np.random.default_rng(seed)
+    pick = rng.integers(0, s, size=(b, s))
+    vals = arr[pick, np.arange(b)[:, None]].mean(axis=1)
+    return {"ci95_two_level": ci(vals), "ci95_query_only": ci(arr.mean(axis=0))}
+
+
+def t_interval(x: list[float] | np.ndarray) -> list[float]:
+    """95% Student-t interval of the mean over index seeds (df = n - 1)."""
+    x = np.asarray(x, dtype=np.float64)
+    tq = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776}.get(len(x) - 1, 1.96)
+    h = tq * x.std(ddof=1) / np.sqrt(len(x)) if len(x) > 1 else float("nan")
+    return [float(x.mean() - h), float(x.mean() + h)]
 
 
 def work_at(rec: np.ndarray, wrk: np.ndarray, target: float) -> float:
@@ -79,17 +103,24 @@ def analyse_work(name: str, metas: dict[int, dict[str, Any]], counts: np.ndarray
     pooled = {}
     for t in TARGETS:
         changes = [per_seed[s]["at_recall"][f"{t:.2f}"]["change"] for s in INDEX_SEEDS]
+        two = two_level_ci(boot_changes[t])
         pooled[f"{t:.2f}"] = {
             "change": float(np.mean(changes)),
-            "ci95": ci(np.mean(boot_changes[t], axis=0)),
+            "ci95": two["ci95_two_level"],  # seed x query; the query-only interval follows
+            "ci95_query_only": two["ci95_query_only"],
             "seed_min": float(np.min(changes)),
             "seed_max": float(np.max(changes)),
         }
     return {"seeds": per_seed, "seeds_mean": pooled}
 
 
+def timing_suffix() -> str:
+    """v2 timing (idle guard, foreign-CPU accounting) supersedes the first run when present."""
+    return "-v2" if any((RESULTS / "raw").glob("timing-*t-v2")) else ""
+
+
 def analyse_timing(name: str, seed: int, threads: int) -> dict[str, Any] | None:
-    path = RESULTS / "raw" / f"timing-{threads}t" / f"{tag(name, seed)}.json"
+    path = RESULTS / "raw" / f"timing-{threads}t{timing_suffix()}" / f"{tag(name, seed)}.json"
     if not path.exists():
         return None
     raw = json.loads(path.read_text())
@@ -99,7 +130,13 @@ def analyse_timing(name: str, seed: int, threads: int) -> dict[str, Any] | None:
         for arm in ("faiss", "zero_bias", "ivf_tune")
     }
     measure = "cpu_seconds" if threads == 1 else "wall_seconds"
-    out: dict[str, Any] = {"measure": "CPU time" if threads == 1 else "wall time", "repeats": reps}
+    out: dict[str, Any] = {
+        "measure": "CPU time" if threads == 1 else "wall time",
+        "repeats": reps,
+        "source": str(path.relative_to(RESULTS)),
+        "flagged_repeats": raw.get("flagged_repeats"),
+        "loadavg_before": raw.get("loadavg_before"),
+    }
     for t in TARGETS:
         per_rep: dict[str, list[float]] = {a: [] for a in rec}
         for r in range(reps):
@@ -148,7 +185,10 @@ def fmt_pct(x: float | None) -> str:
 
 
 def main() -> None:
-    wide = max((int(d.name[7:-1]) for d in (RESULTS / "raw").glob("timing-*t")), default=1)
+    suffix = timing_suffix()
+    wide = max(
+        (int(d.name[7:].split("t")[0]) for d in (RESULTS / "raw").glob(f"timing-*t{suffix}")), default=1
+    )
     md = [
         "| Dataset | Biases kept | Work @0.90 | Work @0.95 | Work @0.99 | CPU 1 thread @0.95 "
         f"| Wall {wide} threads @0.95 | Deployed: nprobe, test recall, work (per seed) |",

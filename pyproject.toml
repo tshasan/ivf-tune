@@ -41,7 +41,7 @@ Paper = "https://github.com/tshasan/centroid-gap"
 
 [dependency-groups]
 dev = ["faiss-cpu>=1.8", "mypy>=1.13", "pytest>=8", "ruff>=0.8"]
-bench = ["faiss-cpu>=1.8", "h5py>=3.10", "matplotlib>=3.8"]
+bench = ["faiss-cpu>=1.8", "h5py>=3.10", "matplotlib>=3.8", "scikit-learn>=1.5"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ivf_tune"]
