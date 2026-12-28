@@ -30,16 +30,18 @@ On four of the seven public benchmarks the fit keeps the plain centroids. A bias
 
 ## What the ablations show
 
-Checks ([details](../benchmarks/results/ablations.md)):
+| Ablation | Result |
+|---|---|
+| One size penalty, `b = −λ·log(size)` with λ tuned the same way, instead of per-list biases | Saves nothing on any dataset |
+| 4,096 lists | −7.8% on Text-to-Image, −5.5% on DEEP |
+| Fit sample size | 2,000 queries: the fit declined on all 6 subsets tried; 5,000: 0–4% saved; 20,000: 5–7% saved |
+| Query shift | Biases fitted on Text-to-Image text queries save 3.0% on its image queries |
 
-- **Per-list biases matter.** One size penalty, `b = −λ·log(size)` with λ tuned the same way, saves nothing on any dataset.
-- **More lists.** At 4,096 lists: −7.8% on Text-to-Image, −5.5% on DEEP.
-- **Sample size.** With 2,000 queries the fit declined on all 6 subsets tried; 5,000 saved 0–4%; 20,000 saved 5–7%.
-- **Query shift.** Biases fitted on Text-to-Image text queries save 3.0% on its image queries.
+Details are in [ablations.md](../benchmarks/results/ablations.md).
 
 ## Early stopping
 
-A fixed probe count spends the same work on every query, and most of the waste in IVF search is there, not in the routing: an oracle that knew each query's best probe count would do 52–77% less work at 95% recall@10. ivf-tune's early stopping is a variant of the patience rule of [Busolin et al. (CIKM 2024)](https://arxiv.org/abs/2408.04981): it claims part of that by stopping once the top-k stops changing (here any change resets the count, which moves in steps of `chunk` lists). It runs as several Faiss calls per batch, so it pays off when scanning dominates; on 4-bit fast-scan PQ, where scanning is very cheap, it was slower than plain Faiss <!-- EXP-PENDING: no committed result file for the fast-scan PQ run -->. Moving the stop inside Faiss's scan loop would fix that.
+A fixed probe count spends the same work on every query, and most of the waste in IVF search comes from that fixed count rather than from the routing: an oracle that knew each query's best probe count would do 52–77% less work at 95% recall@10. ivf-tune's early stopping is a variant of the patience rule of [Busolin et al. (CIKM 2024)](https://arxiv.org/abs/2408.04981): it recovers part of that saving by stopping once the top-k stops changing (here any change resets the count, which moves in steps of `chunk` lists). It runs as several Faiss calls per batch, so it pays off when scanning dominates; on 4-bit fast-scan PQ, where scanning is very cheap, it was slower than plain Faiss <!-- EXP-PENDING: no committed result file for the fast-scan PQ run -->. Moving the stop inside Faiss's scan loop would fix that.
 
 ## Limits
 
