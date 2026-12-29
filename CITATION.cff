@@ -5,8 +5,8 @@ title: "ivf-tune: per-list routing biases and early stopping for IVF vector inde
 authors:
   - family-names: Hasan
     given-names: Taimur
-version: 0.3.0.dev0
-# date-released: set on release (YYYY-MM-DD)
+version: 0.3.0
+date-released: 2026-12-28
 # doi: 10.5281/zenodo.XXXXXXX  (add once the Zenodo archive of a release exists)
 license: Apache-2.0
 repository-code: "https://github.com/tshasan/ivf-tune"

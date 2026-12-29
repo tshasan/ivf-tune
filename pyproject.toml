@@ -63,6 +63,8 @@ only-include = ["src", "tests", "examples", "README.md", "LICENSE", "CHANGELOG.m
 [tool.ruff]
 line-length = 110
 target-version = "py310"
+# Research scripts: their source hash is recorded in the result files, so they stay as run.
+extend-exclude = ["benchmarks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "NPY", "RUF", "PT"]

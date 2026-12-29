@@ -25,7 +25,11 @@ import ivf_tune
 
 tuning = ivf_tune.fit(index, my_queries, target=0.95)  # your Faiss IVF index and 20,000+ real queries
 r = tuning.report  # measured on held-out check queries
-print(f"{r.work_change:+.1%} work at recall@{r.k} {r.tuned.check_recall:.3f}" if r.routing is ivf_tune.Routing.BIASES else f"no gain, index left unchanged: {r.reason}")
+print(
+    f"{r.work_change:+.1%} work at recall@{r.k} {r.tuned.check_recall:.3f}"
+    if r.routing is ivf_tune.Routing.BIASES
+    else f"no gain, index left unchanged: {r.reason}"
+)
 ```
 
 For IVF-Flat, `fit` computes the exact neighbors itself; for compressed indexes pass `base=` vectors or `truth=` ids (see [Supported indexes](#supported-indexes)). If it reports a saving, save the tuning and search with it:

@@ -2,7 +2,7 @@
 
 All notable changes to ivf-tune. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org/) (before 1.0, a minor release may change the API, with a deprecation first).
 
-## [Unreleased] - 0.3.0
+## [0.3.0] - 2026-12-28
 
 ### Added
 - `ivf_tune.apply(index, tuning)`: bakes a tuning into a plain `faiss.IndexIVFFlat` (L2 or inner product) that routes by the biases with ordinary `index.search`. It shares the original inverted lists, survives `faiss.write_index` / `read_index`, and needs no ivf-tune at query time. Compressed indexes (SQ, PQ, fast-scan) raise `ValueError` and keep using `ivf_tune.search`.
@@ -50,5 +50,5 @@ First release on PyPI.
 - Experimental per-query early stopping, `ivf_tune.stopping.search_patience`.
 - `ivf-tune` command line (`fit`, `show`); tuning files as pickle-free `.npz` (format 2).
 
-[Unreleased]: https://github.com/tshasan/ivf-tune/compare/v0.2.0...HEAD
+[0.3.0]: https://github.com/tshasan/ivf-tune/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/tshasan/ivf-tune/releases/tag/v0.2.0
