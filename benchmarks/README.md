@@ -7,7 +7,7 @@ benchmarks/download.sh                       # about 3.2 GB into benchmarks/data
 uv run --group bench python benchmarks/run.py
 ```
 
-About an hour on a 12-thread desktop. Each step is resumable. Leave the machine idle during `timing.py`.
+About an hour on a 12-thread desktop. Each step is resumable. Leave the machine idle during `timing.py`; the idle guard records its mode and any flagged repeats.
 
 ## Data
 
@@ -19,7 +19,7 @@ About an hour on a 12-thread desktop. Each step is resumable. Leave the machine 
 | MS SpaceV-1M | first 1M (int8) | the other 18,945 public queries, minus 371 duplicates of test queries | 10,000 random public queries |
 | SIFT, GloVe-100, NYTimes-256 | ann-benchmarks base, minus 50,000 random rows | those 50,000 rows | official test queries |
 
-Fit and test queries never overlap. [`common.py`](common.py) loads every dataset.
+Fit and test queries never overlap. [`common.py`](common.py) loads every dataset. Across the seven benchmarks the stored-vector counts run from 240,000 (NYTimes-256) to 1,133,514 (GloVe-100); SIFT-1M has 950,000 after the 50,000-row fit holdout, and the other four have 1,000,000.
 
 ## Method
 
@@ -31,7 +31,7 @@ Recall at p probes is the share of a query's true top 10 whose lists are among i
 
 Intervals are 95% two-level paired bootstraps (2,000 resamples): each resample draws the three index seeds with replacement and one resample of the test queries, shared by both routers and all methods. The older query-only interval (seeds averaged first) is kept beside it in the JSON. With three seeds the seed level is coarse; the per-seed values are listed too.
 
-Every timed stage waits for an idle machine: 1-minute load below 0.5 and other processes under 3-4% of all CPUs over 15 s, or, after 5 minutes, load below 1.0 with other processes under 2% over 30 s (the load average also counts the run's own just-finished work and short desktop bursts). It refuses after 20 minutes. Each timed repeat records the CPU seconds other processes used during it (`/proc/stat` minus the run's own); a repeat above 4% is redone after 30 s, up to 5 times, then kept and flagged. The guard mode, per-repeat foreign CPU and load are in each result file.
+Every timed stage waits for the idle-machine guard: 1-minute load below 0.5 and other processes under 3-4% of all CPUs over 15 s, or, after 5 minutes, load below 1.0 with other processes under 2% over 30 s (the load average also counts the run's own just-finished work and short desktop bursts). It refuses after 20 minutes. Each timed repeat records the CPU seconds other processes used during it (`/proc/stat` minus the run's own); a repeat above 4% is redone after 30 s, up to 5 times, then kept and flagged. The guard mode, per-repeat foreign CPU and load are in each raw timing file and in the impact reports.
 
 Timing runs alone, after all other work. It runs on one thread pinned to core 5 with its SMT sibling idle and BLAS at one thread, then on every thread. Each call searches one batch. Calls run in a fresh random order for each of 7 repeats, after a discarded warmup, with garbage collection off. A third arm runs ivf-tune's code path with zero biases, which separates the routing effect from code-path overhead.
 
@@ -44,7 +44,7 @@ Timing runs alone, after all other work. It runs on one thread pinned to core 5 
 | `timing.py` | CPU and wall time → `results/raw/timing-{1,12}t-v2/` (the first run, under load, stays in `timing-{1,12}t/`) |
 | `summarize.py` | Statistics → `results/<dataset>.json`, `results/summary.md` |
 | `plot.py` | `results/work-{light,dark}.svg` |
-| `stopping.py` | Per-query stopping rules on the cached 1M indexes → `results/stopping.{json,md}` |
+| `stopping.py` | Per-query stopping rules on the cached indexes → `results/stopping.{json,md}` |
 | `learned_stop.py` | LAET-style GBDT and QASP-LITE-style Lasso-poly budgets, trained on the fit rows → `results/learned-stop-nlist1024.{json,md}` (needs `--with scikit-learn`) |
 | `reanalyse.py` | Cache-only: two-level CIs (`ci`), deployable rules at achieved recall (`deployable`), arm spread (`arms`), legacy provenance (`adopt`) |
 | `hard_instances.py` | The paper's constructed instances in real Faiss IndexIVFFlat → `results/hard-instances.{json,md}` |
@@ -52,7 +52,7 @@ Timing runs alone, after all other work. It runs on one thread pinned to core 5 
 
 ## Per-query stopping
 
-`stopping.py` compares a fixed probe count with an oracle per-query budget, exact safe stops, and three tuned rules (patience, a relaxed radius, a score gap) on the 1M indexes above. Tuned rules are read at exactly the target recall along their own parameter, like fixed nprobe, and tuned separately on ivf-tune's check slice as a deployable check. Patience is simulated exactly from cached per-list scores, so it counts work but is not timed. About 7 minutes on 12 threads.
+`stopping.py` compares a fixed probe count with an oracle per-query budget, exact safe stops, and three tuned rules (patience, a relaxed radius, a score gap) on the cached indexes above. Tuned rules are read at exactly the target recall along their own parameter, like fixed nprobe, and tuned separately on ivf-tune's check slice as a deployable check. Patience is simulated exactly from cached per-list scores, so it counts work but is not timed. About 7 minutes on 12 threads.
 
 ## 10M, timed
 
@@ -67,7 +67,7 @@ IMPACT_CONFIG=sq8 uv run --group bench python benchmarks/impact.py --stages repo
 IMPACT_CONFIG=pq4 uv run --group bench python benchmarks/impact.py --stages time,report --session 1
 ```
 
-About 35 minutes for truth, build, fit and one sweep; each timing session is 7 repeats of 33 interleaved calls (about 10 minutes plus the idle wait), latency is 1,000 single queries per call on one pinned core. Patience opens 8 lists per step and counts patience in steps (`patience_chunk = 8`); the 1M simulation in `stopping.py` stops per list. The report takes the median over all sessions and repeats and lists each session's range. `zero_bias` is timed at Faiss's own bracketing nprobes, so it gives a row at each target. The pipeline caches the biased router per bias (ivf-tune 0.2.0 copies it on every biased call, about 0.5 ms at 16,384 lists, which would otherwise dominate batch-1 latency).
+About 35 minutes for truth, build, fit and one sweep; each timing session is 7 repeats of 33 interleaved calls (about 10 minutes plus the idle wait), latency is 1,000 single queries per call on one pinned core. Patience opens 8 lists per step and counts patience in steps (`patience_chunk = 8`); the simulation in `stopping.py` stops per list. The report takes the median over all sessions and repeats and lists each session's range. `zero_bias` is timed at Faiss's own bracketing nprobes, so it gives a row at each target. The pipeline caches the biased router per bias (ivf-tune 0.2.0 copies it on every biased call, about 0.5 ms at 16,384 lists, which would otherwise dominate batch-1 latency).
 
 ## Provenance
 

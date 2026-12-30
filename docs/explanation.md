@@ -24,6 +24,12 @@ The fit, step by step:
 
 One bias per list is the natural scalar extension of centroids: scores of this form are exactly the cells of a power diagram, which is what least-squares assignments with fixed list sizes produce. It costs 4 bytes per list and no extra vector work.
 
+## Related work and scope
+
+ivf-tune's correction is a learned, query-independent scalar per list. Learned list routing is prior art: [Vecchiato et al. (SIGIR 2024)](https://arxiv.org/abs/2404.11731) learn linear list routing for clustering-based ANN search; optimistic per-shard routing corrections are related to [Bruch et al.](https://arxiv.org/abs/2405.12207); and the patience rule is [Busolin et al. (CIKM 2024)](https://arxiv.org/abs/2408.04981). The power-diagram form is classical ([Aurenhammer, 1987](https://doi.org/10.1137/0216006)).
+
+This release claims a narrower contribution: a 4-byte-per-list retrofit for an existing IVF index, a held-out decline gate, native export for supported IVF-Flat indexes, and conditional/negative measurements. It is not an exhaustive novelty claim.
+
 ## Why it sometimes declines
 
 On four of the seven public benchmarks the fit keeps the plain centroids. A bias set is kept only if it passes three checks on queries the fit never saw: it saves at least 1% of the work, it doesn't add work on `shift_queries`, and it still saves at whole probe counts. Elsewhere the biases fail one of them, so applying them would only add risk. That is the intended behavior: trying ivf-tune on an index it can't help costs nothing at search time.
